@@ -11,6 +11,13 @@ backend services. Production: <https://pathogens.vm.cesnet.cz/> · staging: <htt
 
 The site works with **no backend at all**: chart data is committed as JSON and served as static files.
 
+**Purpose.** The portal exists to **show analyses — data and charts — to Czech organisations that
+need them as evidence**. It primarily **receives finished data and finished analyses** (public
+sources, data providers, situational reports). Producing its own analyses by running **nf-core**
+pipelines is a secondary role, and that computation runs **elsewhere**, never on the portal's
+servers; the portal does not store raw sequencing data (FASTA/FASTQ). Weigh new features against
+this order: presenting received analyses comes first.
+
 **Language:** site content is Czech (default) and English. Everything else — code, comments, docs,
 commit messages — is English.
 
