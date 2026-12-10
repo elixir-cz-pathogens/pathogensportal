@@ -5,6 +5,9 @@
 # it renders a human-readable overview and schema.org/DataCatalog (JSON-LD).
 #
 # Rules:
+#   - Optional spatial.identifier and spatial.name.{cs,en} describe a source's
+#     geographic coverage in dashboard Dataset JSON-LD. Dashboards without
+#     explicit coverage retain the Czechia default.
 #   - Write `licence.name` as the SOURCE states it. If the source states none,
 #     say so ("neuvedena") — an assumed licence is worse than an admitted gap.
 #     `licence.note` = conditions the name does not carry (what to credit, how
@@ -254,3 +257,36 @@
     cs: "Provozuje je třetí strana; portál neodpovídá za jejich obsah ani dostupnost. Fylogenetické stromy nejsou specifické pro ČR. Odpadní vody SZÚ nemají strojově čitelný export."
     en: "Run by third parties; the portal is not responsible for their content or availability. The phylogenetic trees are not specific to Czechia. SZÚ wastewater data have no machine-readable export."
   pages: ["/dashboards/nextstrain-sarscov2", "/dashboards/nextstrain-influenza", "/dashboards/wastewater-monitoring"]
+
+- id: insp-drc-bdbv-sitreps
+  spatial: &drc_spatial
+    identifier: "https://www.geonames.org/203312/"
+    name: {cs: "Demokratická republika Kongo", en: "Democratic Republic of the Congo"}
+  name: {cs: "Situační zprávy DRK o ohnisku způsobeném virem Bundibugyo", en: "DRC situation reports on the Bundibugyo virus disease outbreak"}
+  publisher: "INSP / COUSP, RDC"
+  coverage: {cs: "DRK, ohnisko 2026", en: "DRC, 2026 outbreak"}
+  url: "https://insp.cd/"
+  licence:
+    name: {cs: "neuvedena", en: "not stated"}
+    note: {cs: "Podmínky dalšího šíření tabulek nejsou ověřeny.", en: "Terms for onward redistribution of the tables remain unverified."}
+  format: "PDF"
+  grain: {cs: "den × zdravotní zóna", en: "day × health zone"}
+  frequency: {cs: "podle zveřejnění SitRepů", en: "as reports are published"}
+  limits: {cs: "Počty podle data hlášení mohou být zpětně upraveny.", en: "Counts by reporting date are subject to revision."}
+  pages: ["/dashboards/ebola-bundibugyo-2026", "/dashboards/ebola-graf-vyvoj"]
+
+- id: grid3-drc-health-zones
+  spatial: *drc_spatial
+  name: {cs: "GRID3 COD – zdravotní zóny v9.0", en: "GRID3 COD – Health Zones v9.0"}
+  coverage: {cs: "DRK, srpen 2026", en: "DRC, August 2026"}
+  publisher: "CIESIN, Columbia University"
+  url: "https://doi.org/10.7916/06qw-9y10"
+  licence:
+    name: "CC BY 4.0"
+    url: "https://creativecommons.org/licenses/by/4.0/"
+    note: {cs: "Pro zobrazení byly hranice zjednodušeny a opraveny neplatné geometrie.", en: "Boundaries were simplified and invalid geometries repaired for display."}
+  format: "GeoJSON"
+  grain: {cs: "zdravotní zóna", en: "health zone"}
+  frequency: {cs: "verzovaná vrstva", en: "versioned layer"}
+  limits: {cs: "Některé zóny uvedené ve zdravotních hlášeních nemají ve vrstvě vlastní hranice.", en: "Some reported health zones have no separate geometry in this layer."}
+  pages: ["/dashboards/ebola-bundibugyo-2026"]

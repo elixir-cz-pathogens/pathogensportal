@@ -119,11 +119,25 @@
     {{ with .iso }}{{ $data = merge $data (dict "dateModified" .) }}{{ end }}
   {{ end }}
 
-  {{/* Spatial coverage of the data — Czech Republic for all our sources. */}}
-  {{ $data = merge $data (dict "spatialCoverage" (dict
-      "@type" "Place"
-      "name" (cond (eq $lang "en") "Czechia" "Česko")
-      "identifier" "https://www.geonames.org/3077311/")) }}
+  {{/* Use the declared coverage of contributing sources, retaining the existing
+       Czech default on dashboards without an explicit geographic scope. */}}
+  {{ $places := slice }}
+  {{ range $sources }}
+    {{ with .spatial }}
+      {{ $places = $places | append (dict "@type" "Place" "identifier" .identifier
+          "name" (index .name $lang | default .name.cs)) }}
+    {{ end }}
+  {{ end }}
+  {{ $places = uniq $places }}
+  {{ if eq (len $places) 0 }}
+    {{ $places = slice (dict "@type" "Place" "identifier" "https://www.geonames.org/3077311/"
+        "name" (cond (eq $lang "en") "Czechia" "Česko")) }}
+  {{ end }}
+  {{ if eq (len $places) 1 }}
+    {{ $data = merge $data (dict "spatialCoverage" (index $places 0)) }}
+  {{ else }}
+    {{ $data = merge $data (dict "spatialCoverage" $places) }}
+  {{ end }}
 
   <script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>
   {{ end }}
