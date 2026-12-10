@@ -1,0 +1,2 @@
+# Preserve the published checksums of the INSP-derived CSV files on every checkout.
+frontend/static/data/ebola-zone-map/data/*.csv -text whitespace=trailing-space,space-before-tab,cr-at-eol

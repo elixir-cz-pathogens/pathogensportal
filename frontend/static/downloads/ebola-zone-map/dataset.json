@@ -1,0 +1,92 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "identifier": "urn:uuid:b7738b74-a6ef-4323-9eb3-0374990f6ebf",
+  "name": "DR Congo · confirmed Bundibugyo virus disease cases by health zone",
+  "description": "Confirmed cases by health zone, from reconciled INSP situation reports.",
+  "spatialCoverage": "Democratic Republic of the Congo",
+  "inLanguage": [
+    "cs",
+    "en"
+  ],
+  "isBasedOn": [
+    "sources.json",
+    "https://doi.org/10.7916/06qw-9y10"
+  ],
+  "usageInfo": "INSP counts: redistribution terms unverified. GRID3 v9 boundaries: CC BY 4.0. No dataset-wide open licence asserted.",
+  "measurementTechnique": "Directly reported counts in table 2. Blank daily cells contribute zero after provincial reconciliation. A first listing within the window counts as a complete debut if the positive daily count equals the cumulative count and the zone is listed through the end without gaps. Earlier days retain their unlisted status in raw observations.",
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "date",
+      "description": "Report data date (ISO 8601)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "sitrep",
+      "description": "INSP report number"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "page",
+      "description": "PDF page of the zone row (1-based)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "province",
+      "description": "Province as printed"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "zone",
+      "description": "Health zone as printed"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "zs_uid",
+      "description": "GRID3 DHIS2 zone identifier, empty for an unverified match"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "daily",
+      "description": "Newly confirmed cases reported in 24h; blank retains source blank"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "daily_cell",
+      "description": "reported = numeric source cell, blank_reconciled = empty cell with totals checked"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "cumulative",
+      "description": "Total confirmed cases from outbreak onset as of report date"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "recent",
+      "description": "Directly reported cases in a complete 21-day window, including verified mid-window debuts; null for an incomplete series."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "days",
+      "description": "Days the zone was listed in table 2"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "reported_in_available_days",
+      "description": "Sum of daily counts over listed dates"
+    }
+  ],
+  "creator": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0003-3059-6127",
+      "name": "Jan Pačes"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0003-3858-856X",
+      "name": "Michaela Liegertová"
+    }
+  ]
+}
