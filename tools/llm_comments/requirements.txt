@@ -1,0 +1,4 @@
+# The versions the loop was measured with (benchmarking_llm, December 2026).
+openai==3.35.1
+PyYAML==6.0.3
+pytest==9.2.0

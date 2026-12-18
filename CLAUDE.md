@@ -28,13 +28,14 @@ commit messages — is English.
 | `frontend/` | Hugo site: `hugo.toml`, `content/`, `layouts/`, `static/`, `data/`, `i18n/` |
 | `frontend/themes/hugo-pathogens-portal/` | theme, **git submodule** (external repo, do not edit — override in `frontend/layouts/`) |
 | `frontend/static/data/charts/*.json` | generated chart data, committed |
-| `frontend/static/js/` | `pp-charts.js` (all charts), `pp-flu.js` (influenza intensity), `pp-resp.js`, `pp-genomics.js`, `pp-isin.js` (blocks of one dashboard family each), `pp-events.js` (home-page events) |
+| `frontend/static/js/` | `pp-charts.js` (all charts), `pp-flu.js` (influenza intensity), `pp-resp.js`, `pp-genomics.js`, `pp-isin.js` (blocks of one dashboard family each), `pp-events.js` (home-page events), `pp-llm.js` (approved language-model comments over the template ones) |
 | `frontend/static/vendor/` | Bootstrap, jQuery, DataTables, Chart.js — hosted locally, not from a CDN |
 | `backend/` | FastAPI services, one directory = one container: `website-be`, `llm-agent-be`, `mcp` |
 | `deploy/` | `docker-compose.yml`, `docker-compose.dev.yml` (dev override), `.env.example` |
 | `pathogensportal-db/` | **git submodule** pinned to a release tag: scrapers, DB schema, `scripts/generate_json.py` |
 | `incoming/` | situational report deliveries before ingest (see `incoming/README.md`) |
 | `tools/ingest_report.py` | turns an `incoming/<report>/` delivery into portal pages and chart JSON |
+| `tools/llm_comments/` | data comments written by a language model (generator + critic loop), run by `llm-comments.yaml`; texts in `frontend/static/data/llm/comments.json` |
 | `tools/check_dcat_catalogue.py` | checks the built DCAT-AP-CZ catalogue (`frontend/public/dcat/`); run after `hugo`, runs in `hugo-build` |
 
 ## Commands
@@ -149,6 +150,10 @@ overview blocks, drawn by `pp-isin.js`), `if-data` (content shown only when a ch
   `check-content-sanitizer.yaml`, get a preview build (`preview-content.yml`) and a subject-matter
   review. `incoming/` + `tools/ingest_report.py` is the documented path for raw HTML deliveries.
   Never put a delivery directly into `frontend/static/` — Hugo publishes it verbatim and unsanitized.
+- **Language-model comments** (`frontend/static/data/llm/comments.json`) arrive as the content PR
+  `content/llm-comments` from `llm-comments.yaml`. A text is keyed by the facts fingerprint
+  (`facts.sha` in the chart JSON) and shown only while the data still have exactly those facts.
+  Do not hand-edit entries except to delete one a reviewer rejects (docs: `docs/vyvojari/llm.md`).
 - Everything else (dashboard text, layouts, styles) is edited here by hand.
 
 A page that needs a **new** chart JSON must build and read well before the file arrives: wrap the

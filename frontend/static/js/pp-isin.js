@@ -448,6 +448,11 @@
                  group: renderGroup, "group-age": renderGroupAge, other: renderOther };
   var loaded = [];
 
+  /* Approved language-model comments replace the template ones (pp-llm.js); without it, as before. */
+  function withModelComments(data) {
+    return window.ppLLM ? window.ppLLM.apply(data) : data;
+  }
+
   function init() {
     var cache = {};
     Array.prototype.slice.call(document.querySelectorAll("[data-pp-isin]")).forEach(function (root) {
@@ -456,7 +461,7 @@
         cache[src] = fetch(src).then(function (r) {
           if (!r.ok) throw new Error(r.status);
           return r.json();
-        });
+        }).then(withModelComments);
       }
       cache[src].then(function (data) {
         loaded.push({ root: root, part: part, data: data });

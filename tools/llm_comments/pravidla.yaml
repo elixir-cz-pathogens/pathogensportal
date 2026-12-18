@@ -1,0 +1,670 @@
+# Pravidla pro LLM komentáře nových bloků portálu (respirační přehled, genomika).
+#
+# Jediné místo, kde pravidla jsou. Skládá se z něj systémový prompt (co model dostane)
+# i kontrola výstupu (co se pohlídá), takže model nedostane zákaz, který kontrola
+# nehlídá, a kontrola nehlídá nic, o čem model neví.
+#
+#   slovnik   – skupiny slov; `modelu` je věta do promptu, `cs`/`en` regulární výraz pro kontrolu
+#   spolecne  – pravidla a slovník pro všechny bloky
+#   bloky     – úkol, pravidla, pojmy, forma a slovník jednoho bloku
+#   fakta     – co musí zaznít ve větě, která se na fakt odvolává
+#   scenare   – odkud se fakta berou (soubor portálu a cesta v něm)
+#
+# Dvě třídy slov:
+#   zakazane     – blokuje, pokud slovo není v záporu („není nemocnost“ projde)
+#   jen_z_faktu  – blokuje, pokud slovo není v záporu ani ve faktu, na který se věta odvolává
+#                  („případy covidu-19“ projdou, „případy ILI“ ne)
+
+limity:             # blok může mít vlastní `slov` a `cil_slov`
+  slov: 80          # tvrdý limit po dosazení hodnot, stejný jako u šablony a v bench/
+  cil_slov: "50–65"
+
+slovnik:
+  doporuceni:
+    modelu:
+      cs: "Nepiš doporučení ani rady."
+      en: "Do not give recommendations or advice."
+    cs: 'doporuč\w*|\bměl[aiy]? by\b|\bnechte se\b|očkujte|\bnoste\b|vyhledejte'
+    en: 'recommend\w*|\bshould\b|\badvis\w*|get vaccinated'
+  hodnoceni:
+    modelu:
+      cs: "Nehodnoť („naštěstí“, „alarmující“, „klidná situace“, „dramaticky“)."
+      en: "Do not pass judgement (\"fortunately\", \"alarming\", \"calm situation\", \"dramatically\")."
+    cs: 'naštěstí|bohužel|alarm\w*|znepokoj\w*|\bklidn\w*|dramatick\w*|rekordn\w*|nebezpečn\w*|příznivě'
+    en: 'fortunately|unfortunately|alarming|worrying|\bcalm\b|dramatic\w*|record(?:-breaking| high| low| number)|dangerous\w*'
+  cerstvost:
+    modelu:
+      cs: "Nepiš „aktuálně“, „nyní“ ani „v současnosti“: text popisuje stav dat, ne dnešek."
+      en: "Do not write \"currently\", \"right now\" or \"at present\": the text describes the state of the data, not today."
+    cs: 'aktuáln\w*|v současnosti|\bteď\b|\bnyní\b'
+    en: '\bcurrently\b|\bright now\b|\bat present\b'
+  nasobky:
+    modelu:
+      cs: "Nic nepočítej: žádné násobky, rozdíly ani podíly, které nejsou ve FAKTECH."
+      en: "Calculate nothing: no multiples, differences or shares that are not in the FACTS."
+    cs: '\bkrát\b|\w+krát\b|×|násob\w*'
+    en: '\btimes\b|×|\w+fold\b|\bdoubled?\b|\btwice\b'
+  dohady:
+    modelu:
+      cs: "Nepiš, co bude ani co data „naznačují“; nevyvozuj nic nad rámec FAKT."
+      en: "Do not say what will happen or what the data \"suggest\"; infer nothing beyond the FACTS."
+    cs: '\bbude\b|\bbudou\b|očekáv\w*|lze čekat|nasvědčuj\w*|naznačuj\w*'
+    en: '\bwill\b|expect\w*|likely to\b|suggest\w*|indicat\w*'
+  vrchol:
+    modelu:
+      cs: "O vrcholu sezóny nepiš."
+      en: "Do not write about the peak of the season."
+    cs: '\bvrchol\w*'
+    en: '\bpeak\w*'
+  konec_ustup:
+    modelu:
+      cs: "Nepiš, že něco „odeznívá“, „ustupuje“ nebo „je za námi“."
+      en: "Do not say that something is \"subsiding\", \"waning\" or \"behind us\"."
+    cs: 'odezn\w*|za námi|ustupuj\w*'
+    en: 'subsid\w*|\bwan(?:ing|es|ed)\b|is over\b|behind us'
+  epidemie_resp:
+    modelu:
+      cs: "Slova „epidemie“ a „epidemický“ nepoužívej jinak než ve spojení „epidemický práh“; úroveň popisuje jen zástupný znak s hodnotou z HODNOT."
+      en: "Do not use \"epidemic\" other than in \"epidemic threshold\"; the level is described only by the placeholder with its value from VALUES."
+    cs: 'epidemi\w*\b(?!\s+pr[aá]h)'
+    en: 'epidemic\w*\b(?!\s+threshold)|outbreak\w*'
+  pripady:
+    modelu:
+      cs: "Slovo „případy“ použij jen tam, kde ho mají FAKTA (potvrzené případy covidu-19). Nemocnost ani laboratorní záchyt není počet případů."
+      en: "Use the word \"cases\" only where the FACTS have it (confirmed COVID-19 cases). A rate or a laboratory detection is not a case count."
+    cs: '\bpřípad\w*'
+    en: '\bcases?\b'
+  nemocni:
+    modelu:
+      cs: "Nepiš o „nemocných“ ani „nakažených“ lidech jinak než slovy FAKT."
+      en: "Do not write about \"sick\", \"ill\" or \"infected\" people other than in the words of the FACTS."
+    cs: '\bnemocn(?:í|ých|ým|ými)\b|nakažen\w*|nakazil\w*'
+    en: '\b(?:sick|ill) people\b|\binfected\b'
+  trend_slova:
+    modelu:
+      cs: "O růstu, poklesu ani jiné změně nepiš vlastními slovy: směr vyjadřuje jen zástupný znak s hodnotou z HODNOT."
+      en: "Do not describe growth, decline or any other change in your own words: direction is expressed only by the placeholder with its value from VALUES."
+    cs: '\brost\w*|\brůst\w*|\bstoup\w*|\bkles\w*|\bzv[yý]š\w*|\bsn[ií]ž\w*|\bn[aá]růst\w*|\bpokles\w*|\bvzrost\w*|\bpřibýv\w*|\bubýv\w*|\bvyšší\b|\bnižší\b'
+    en: '\b(?:rise[sn]?|rising|rose|grow(?:s|ing|n|th)?|grew|increas\w*|declin\w*|decreas\w*|fall(?:s|ing|en)?|fell(?! between)|drop(?:s|ped|ping)?|climb\w*|surg\w*|higher|lower(?! bound))\b'
+  pripady_gen:
+    modelu:
+      cs: "Záznam ani izolát není případ onemocnění; o „případech“ nepiš."
+      en: "A record or an isolate is not a case of illness; do not write about \"cases\"."
+    cs: '\bpřípad\w*'
+    en: '\bcases?\b'
+  trend_gen:
+    modelu:
+      cs: "Nepiš, že něčeho přibývá, ubývá nebo že něco roste či klesá: FAKTA popisují stav, ne vývoj v čase."
+      en: "Do not say that something is increasing, decreasing, growing or falling: the FACTS describe a state, not a development over time."
+    cs: '\brost\w*|\brůst\w*|\bstoup\w*|\bkles\w*|\bzv[yý]š\w*|\bsn[ií]ž\w*|\bn[aá]růst\w*|\bpokles\w*|\bvzrost\w*|\bpřibýv\w*|\bubýv\w*'
+    en: '\b(?:rise[sn]?|rising|rose|grow(?:s|ing|n|th)?|grew|increas\w*|declin\w*|decreas\w*|fall(?:s|ing|en)?|fell(?! between)|drop(?:s|ped|ping)?|climb\w*|surg\w*)\b'
+  ohrozeni:
+    modelu:
+      cs: "Nepiš, že je některá skupina „ohrožená“, „riziková“ nebo „nejvíc postižená“: jde o hlášenou nemocnost."
+      en: "Do not call a group \"at risk\", \"vulnerable\" or \"hardest hit\": this is a reported rate."
+    cs: 'ohrožen\w*|rizikov\w*|zraniteln\w*|\bpostižen\w*'
+    en: 'at risk|vulnerab\w*|\baffected\b|hardest hit'
+  neobvykle:
+    modelu:
+      cs: "Polohu vůči předchozím sezónám nehodnoť („neobvykle“, „výrazně“, „mimořádně“)."
+      en: "Do not rate the position relative to previous seasons (\"unusually\", \"markedly\", \"exceptionally\")."
+    cs: 'neobvykl\w*|výrazn\w*|mimořádn\w*|nezvykl\w*'
+    en: 'unusual\w*|remarkabl\w*|exceptional\w*|striking\w*|significant\w*|marked\w*'
+  prevaha_subtypu:
+    modelu:
+      cs: "Který subtyp převažuje, piš jen podle faktu lead_subtype. Když fakt říká, že to určit nelze, žádný subtyp jako převažující neuváděj."
+      en: "Say which subtype predominates only as the lead_subtype fact states. If the fact says it cannot be told, do not present any subtype as predominant."
+    cs: 'převaž\w*|převlád\w*|dominu\w*|dominant\w*'
+    en: 'predominat\w*|predominan\w*|dominat\w*|dominan\w*|prevail\w*'
+    pokud_neni_hodnota: lead     # s hodnotou {lead} fakta převahu sama uvádějí
+  genom_nemocnost:
+    modelu:
+      cs: "Z počtu záznamů neusuzuj na nemocnost, výskyt, šíření ani přenos nemoci."
+      en: "Do not infer illness, occurrence, spread or transmission of a disease from the number of records."
+    cs: 'nakažen\w*|\bvýskyt\w* (?:nemoc|onemocn|infekc|nákaz|chřipk|rezistenc)\w*|(?:nemoc|onemocnění|infekce|nákaza|chřipka|rezistence) se (?:\w+ )?vyskyt\w*|prevalenc\w*|incidenc\w*|zavleč\w*|šíř\w*|\bpřenos\w*|\bpřenáš\w*'
+    en: '\binfected\b|prevalen\w*|incidence|\bimport(?:ed|ation)\b|spread\w*|transmi\w*|(?:disease|illness|infection|resistance) (?:\w+ )?occurr?\w*'
+  epidemie_gen:
+    modelu:
+      cs: "Nepiš o epidemii ani o ohnisku."
+      en: "Do not write about an epidemic or an outbreak."
+    cs: 'epidemi\w*|ohnisk\w*'
+    en: 'epidemic\w*|outbreak\w*'
+  kolovani:
+    modelu:
+      cs: "Nepiš, že linie nebo virus u nás „koluje“, „převládá“ nebo je „nejrozšířenější“: strom ukazuje jen to, co se do něj z Česka dostalo."
+      en: "Do not say that a lineage or virus \"circulates\", \"predominates\" or is \"the most widespread\" here: a tree shows only what reached it from Czechia."
+    cs: 'koluj\w*|cirkul\w*|převlád\w*|převaž\w*|dominu\w*|nejrozšířen\w*'
+    en: 'circulat\w*|predominat\w*|predominan\w*|dominat\w*|dominan\w*|prevail\w*|most widespread'
+  podily:
+    modelu:
+      cs: "Počty nepřeváděj na podíly ani procenta, ani slovy („většina“, „čtvrtina“, „každý čtvrtý“)."
+      en: "Do not turn counts into shares or percentages, not even in words (\"most\", \"a quarter\", \"one in four\")."
+    cs: 'procent\w*|%|\bpodíl\w*|většin\w*|polovin\w*|třetin\w*|čtvrtin\w*|pětin\w*|každ\w+ (?:druh|třetí|čtvrt|pát)\w*'
+    en: 'percent\w*|%|\bshare\b|proportion\w*|majority|\bhalf\b|\bthird\b|\bquarter\b|\bone in\b'
+  lecba:
+    modelu:
+      cs: "Nepiš o léčbě ani o tom, zda antibiotika zabírají."
+      en: "Do not write about treatment or about whether antibiotics work."
+    cs: 'léčb\w*|léči\w*|neúčinn\w*|nezabír\w*|selhá\w*|nevyléčiteln\w*'
+    en: 'treat\w*|untreatable|ineffective|\bfail\w*|incurable'
+  rezistentni:
+    modelu:
+      cs: "Nález genu znamená, že je gen v genomu přítomen. Nepiš, že kmen nebo izolát „je rezistentní“ či „odolný“."
+      en: "Finding a gene means the gene is present in the genome. Do not say that a strain or isolate \"is resistant\"."
+    cs: 'rezistentní\w*|\bodoln\w*'
+    en: '\bresistant\b'
+  pacienti:
+    modelu:
+      cs: "Izolát není pacient. O pacientech piš jen slovy upozornění z FAKT."
+      en: "An isolate is not a patient. Write about patients only in the words of the caveat in the FACTS."
+    cs: 'pacient\w*'
+    en: '\bpatients?\b'
+
+# Jen varování k posouzení člověkem, neblokuje.
+posoudit:
+  pricina:
+    cs: 'kvůli|díky|v důsledku|způsobil\w*|protože'
+    en: 'because|due to|caused|driven by'
+
+spolecne:
+  pravidla:
+    cs:
+      - "Používej jen informace z FAKT. Nic nepřidávej a nedomýšlej."
+      - "Komentář musí obsahovat všechny POVINNÉ fakty."
+      - "Upozornění z FAKT (omezení dat, co čísla neznamenají) nezeslabuj, neobracej a nevynechávej, když je mezi POVINNÝMI."
+      - "Nepiš příčiny ani vysvětlení, která ve FAKTECH nejsou."
+    en:
+      - "Use only information from the FACTS. Do not add or infer anything."
+      - "The commentary must contain all REQUIRED facts."
+      - "Do not weaken, reverse or omit a caveat from the FACTS (limits of the data, what the figures do not mean) when it is among the REQUIRED ones."
+      - "Do not give causes or explanations that are not in the FACTS."
+  zakazane: [doporuceni, hodnoceni, cerstvost, nasobky, dohady]
+  forma:
+    cs: "Piš stručně, cíl je {cil_slov} slov. Po dosazení hodnot se text prodlouží (jeden zástupný znak se může změnit na několik slov); tvrdý limit je {slov} slov po dosazení. Fakty, které nejsou v POVINNÉ, zařaď jen tehdy, když se vejdou."
+    en: "Be brief: aim for {cil_slov} words. Filling in the values makes the text longer (one placeholder may become several words); the hard limit is {slov} words after filling in. Include facts that are not REQUIRED only if they fit."
+  tydny:
+    cs: "Ke každé hodnotě, která patří k určitému týdnu nebo datu, napiš ve stejné větě i ten týden nebo datum. Vynechat ho smíš jen ve větě bez jiného týdne, a to tehdy, když jde o týden jmenovaný v textu naposledy."
+    en: "Whenever you use a value that belongs to a particular week or date, name that week or date in the same sentence. You may leave it out only in a sentence that names no other week, and only if it is the week named most recently in the text."
+
+bloky:
+  resp_overview:
+    domena: resp
+    priklad: ili_now
+    tydny: true
+    vet: [3, 5]
+    # Šest povinných faktů se do 80 slov anglicky nevejde ani šabloně (92 slov),
+    # proto má tenhle blok limit vyšší. Platí stejně pro šablonu i pro model.
+    slov: 95
+    cil_slov: "65–80"
+    musi_byt: [ili_now]
+    ukol:
+      cs: "Jsi editor českého veřejnozdravotního portálu Pathogen Portal CZ. Píšeš krátký komentář nad přehledem respiračních onemocnění za poslední hlášený týden pro laické čtenáře. Komentář má říct, co čísla za ten týden znamenají."
+      en: "You are an editor of the Czech public-health portal Pathogen Portal CZ. You write a short commentary above the overview of respiratory illness in the latest reported week for lay readers. The commentary should say what the figures for that week mean."
+    pravidla:
+      cs:
+        - "Úroveň vůči prahu a kategorii trendu piš jen zástupnými znaky {level} a {trend}; vlastními slovy je neopisuj a slovo „pravděpodobně“ nepřidávej ani neubírej."
+        - "U trendu napiš, že jde o odhad (např. „podle odhadu“)."
+        - "Směr změny podílu pozitivních vzorků piš jen zástupným znakem {flu_dir}."
+        - "Když FAKTA říkají, že týden byl sváteční, rozdíl proti němu nepopisuj jako změnu nemocnosti."
+        - "Nemocnost (ILI, ARI), podíl pozitivních vzorků a počet případů covidu-19 jsou tři různé veličiny; nesčítej je a neporovnávej mezi sebou."
+      en:
+        - "Write the level relative to the threshold and the trend category only as the placeholders {level} and {trend}; do not paraphrase them and do not add or drop the word \"likely\"."
+        - "For the trend, say that it is an estimate (e.g. \"according to the estimate\")."
+        - "Write the direction of change in the share of positive specimens only as the placeholder {flu_dir}."
+        - "When the FACTS say a week was a holiday week, do not describe the difference from it as a change in illness."
+        - "The rate (ILI, ARI), the share of positive specimens and the number of COVID-19 cases are three different quantities; do not add them up or compare them with each other."
+    pojmy:
+      cs:
+        - "onemocnění podobná chřipce (ILI): při prvním použití celý název se zkratkou, pak „ILI“. Stejně akutní respirační infekce (ARI)."
+        - "nemocnost: počet hlášených onemocnění na 100 tis. obyvatel za týden."
+        - "podíl pozitivních vzorků: kolik z vyšetřených vzorků laboratoře určily jako chřipku nebo RSV; není to podíl nemocných v populaci."
+        - "epidemický práh: hodnota ILI, nad kterou se týden považuje za epidemický."
+      en:
+        - "influenza-like illness (ILI): give the full name with the abbreviation at first use, then \"ILI\". The same for acute respiratory infections (ARI)."
+        - "rate: reported illnesses per 100,000 population per week."
+        - "share of positive specimens: how many of the tested specimens laboratories identified as influenza or RSV; it is not the share of ill people in the population."
+        - "epidemic threshold: the ILI value above which a week counts as an epidemic week."
+    forma:
+      cs: "3–5 vět, spisovná čeština pro laika. Nejdřív ILI vůči prahu a trend, potom laboratorní údaje; upozornění dej k údaji, kterého se týká."
+      en: "3–5 sentences, plain English for a lay reader. Start with ILI relative to the threshold and the trend, then the laboratory figures; put each caveat next to the figure it concerns."
+    zakazane: [vrchol, konec_ustup, epidemie_resp]
+    jen_z_faktu: [pripady, nemocni, trend_slova]
+
+  resp_age:
+    domena: resp
+    priklad: rate_top
+    tydny: true
+    vet: [2, 4]
+    musi_byt: [age_top]
+    ukol:
+      cs: "Jsi editor českého veřejnozdravotního portálu Pathogen Portal CZ. Píšeš krátký komentář nad grafem nemocnosti podle věkových skupin za poslední hlášený týden pro laické čtenáře. Komentář má říct, která skupina má nejvyšší hlášenou nemocnost a jak to číst."
+      en: "You are an editor of the Czech public-health portal Pathogen Portal CZ. You write a short commentary above the chart of rates by age group in the latest reported week for lay readers. The commentary should say which group has the highest reported rate and how to read that."
+    pravidla:
+      cs:
+        - "Nemocnost je počet hlášených onemocnění na 100 tis. obyvatel dané věkové skupiny; neříká, kolik lidí v té skupině onemocnělo celkem."
+        - "Když FAKTA říkají, že tato skupina má nejvyšší hodnotu pravidelně, uveď to: bez toho čtenář nejvyšší hodnotu pochopí jako výjimečnou."
+        - "Polohu vůči rozpětí předchozích sezón piš jen zástupným znakem {hist_pos}."
+      en:
+        - "The rate is the number of reported illnesses per 100,000 population of the given age group; it does not say how many people in the group fell ill in total."
+        - "When the FACTS say this group regularly has the highest value, say so: without it the reader takes the highest value as exceptional."
+        - "Write the position relative to the range of previous seasons only as the placeholder {hist_pos}."
+    pojmy:
+      cs:
+        - "onemocnění podobná chřipce (ILI) a akutní respirační infekce (ARI): při prvním použití celý název se zkratkou, pak jen zkratka."
+        - "nemocnost: počet hlášených onemocnění na 100 tis. obyvatel věkové skupiny za týden."
+      en:
+        - "influenza-like illness (ILI) and acute respiratory infections (ARI): give the full name with the abbreviation at first use, then the abbreviation only."
+        - "rate: reported illnesses per 100,000 population of the age group per week."
+    forma:
+      cs: "2–4 věty, spisovná čeština pro laika. Nejdřív skupina s nejvyšší nemocností a její hodnota, hned potom, že je to u ní běžné."
+      en: "2–4 sentences, plain English for a lay reader. Start with the group with the highest rate and its value, then straight away that this is usual for it."
+    zakazane: [vrchol, epidemie_resp, ohrozeni, neobvykle]
+    jen_z_faktu: [pripady, nemocni, trend_slova]
+
+  flu_types:
+    domena: resp
+    priklad: n_a
+    tydny: true
+    vet: [2, 4]
+    musi_byt: [types_season, caveat_subtyping]
+    ukol:
+      cs: "Jsi editor českého veřejnozdravotního portálu Pathogen Portal CZ. Píšeš krátký komentář nad grafem laboratorních záchytů chřipky podle typu a subtypu pro laické čtenáře. Komentář má říct, kolik záchytů laboratoře v sezóně nahlásily a co se z nich dá a nedá vyčíst."
+      en: "You are an editor of the Czech public-health portal Pathogen Portal CZ. You write a short commentary above the chart of laboratory influenza detections by type and subtype for lay readers. The commentary should say how many detections laboratories have reported this season and what can and cannot be read from them."
+    pravidla:
+      cs:
+        - "Záchyt je laboratorně potvrzený vzorek, ne počet nemocných."
+        - "Údaje z minulé sezóny jsou jen srovnání; nevyvozuj z nich nic o letošní sezóně."
+        - "Názvy subtypů piš jen zástupným znakem."
+      en:
+        - "A detection is a laboratory-confirmed specimen, not a count of ill people."
+        - "The figures from the previous season are only a comparison; do not infer anything about this season from them."
+        - "Write subtype names only as a placeholder."
+    pojmy:
+      cs:
+        - "typ chřipky: A nebo B. Subtyp: podrobnější určení chřipky A."
+        - "záchyt: vzorek, ve kterém laboratoř chřipku potvrdila."
+      en:
+        - "influenza type: A or B. Subtype: a more detailed identification of influenza A."
+        - "detection: a specimen in which a laboratory confirmed influenza."
+    forma:
+      cs: "2–4 věty, spisovná čeština pro laika. Nejdřív počty záchytů za sezónu, potom subtypy a co z nich nelze vyvodit."
+      en: "2–4 sentences, plain English for a lay reader. Start with the detections this season, then the subtypes and what cannot be concluded from them."
+    zakazane: [vrchol, epidemie_resp, prevaha_subtypu]
+    jen_z_faktu: [pripady, nemocni, trend_slova]
+
+  genomics_overview:
+    domena: genomika
+    priklad: n_run
+    tydny: false
+    vet: [3, 5]
+    musi_byt: [totals, caveat_not_cases]
+    ukol:
+      cs: "Jsi editor českého veřejnozdravotního portálu Pathogen Portal CZ. Píšeš krátký komentář nad přehledem genomických dat z českých vzorků, která jsou veřejně dostupná v archivu ENA, pro laické čtenáře. Komentář má říct, co ta čísla jsou a co nejsou."
+      en: "You are an editor of the Czech public-health portal Pathogen Portal CZ. You write a short commentary above the overview of genomic data from Czech specimens that are publicly available in the ENA archive, for lay readers. The commentary should say what the figures are and what they are not."
+    pravidla:
+      cs:
+        - "Počet záznamů říká, kolik dat někdo sekvenoval a zveřejnil. Neříká, kolik lidí onemocnělo, ani co se děje dnes."
+        - "Sekvenační běh a sestavená sekvence jsou dva druhy záznamu; nesčítej je."
+        - "Nepiš, kdo data vložil ani kde se sekvenovalo."
+      en:
+        - "The number of records says how much data someone sequenced and published. It does not say how many people fell ill or what is happening today."
+        - "A sequencing run and an assembled sequence are two kinds of record; do not add them up."
+        - "Do not say who submitted the data or where the sequencing was done."
+    pojmy:
+      cs:
+        - "ENA: European Nucleotide Archive, evropský archiv sekvencí."
+        - "sekvenační běh: surová data ze sekvenátoru. Sestavená sekvence: hotový genom nebo jeho část."
+      en:
+        - "ENA: the European Nucleotide Archive."
+        - "sequencing run: raw data from the sequencer. Assembled sequence: a finished genome or part of one."
+    forma:
+      cs: "3–5 vět, spisovná čeština pro laika. Nejdřív kolik dat v archivu je, hned potom, že to není nemocnost."
+      en: "3–5 sentences, plain English for a lay reader. Start with how much data the archive holds, then straight away that this is not an illness count."
+    zakazane: [genom_nemocnost, epidemie_gen, trend_gen, pripady_gen]
+    jen_z_faktu: []
+
+  genomics_lineages:
+    domena: genomika
+    priklad: top_n
+    tydny: false
+    vet: [3, 5]
+    musi_byt: [trees, caveat_small]
+    ukol:
+      cs: "Jsi editor českého veřejnozdravotního portálu Pathogen Portal CZ. Píšeš krátký komentář nad přehledem veřejných stromů příbuznosti virů a českých kmenů v nich pro laické čtenáře. Komentář má říct, kolik českých kmenů ve stromech je a co se z toho nedá vyvodit."
+      en: "You are an editor of the Czech public-health portal Pathogen Portal CZ. You write a short commentary above the overview of public phylogenetic trees of viruses and the Czech strains in them, for lay readers. The commentary should say how many Czech strains the trees hold and what cannot be concluded from that."
+    pravidla:
+      cs:
+        - "Počet kmenů říká jen to, co se z Česka do stromu dostalo."
+        - "Když FAKTA říkají, že žádný český vzorek ve stromu nepochází od člověka, uveď to hned u počtu kmenů toho stromu."
+        - "Strom bez českého kmene neznamená, že se nemoc v Česku nevyskytuje; nic takového nevyvozuj."
+        - "Názvy stromů piš jen zástupným znakem. Nepiš, kdo data dodal."
+      en:
+        - "The number of strains says only what reached the tree from Czechia."
+        - "When the FACTS say that no Czech specimen in a tree comes from a human, say so right next to that tree's strain count."
+        - "A tree without a Czech strain does not mean the disease is absent from Czechia; do not infer anything of the kind."
+        - "Write tree names only as a placeholder. Do not say who supplied the data."
+    pojmy:
+      cs:
+        - "strom příbuznosti: uspořádání virů podle podobnosti genomů. List: jeden kmen ve stromu. Linie: pojmenovaná větev stromu."
+      en:
+        - "phylogenetic tree: an arrangement of viruses by the similarity of their genomes. Tip: one strain in the tree. Lineage: a named branch of the tree."
+    forma:
+      cs: "3–5 vět, spisovná čeština pro laika. Nejdřív kolik stromů a který má nejvíc českých kmenů, potom omezení."
+      en: "3–5 sentences, plain English for a lay reader. Start with how many trees and which has the most Czech strains, then the limitations."
+    zakazane: [genom_nemocnost, epidemie_gen, kolovani, podily, trend_gen, pripady_gen]
+    jen_z_faktu: []
+
+  genomics_amr:
+    domena: genomika
+    priklad: n_iso
+    tydny: false
+    vet: [2, 4]
+    musi_byt: [isolates, caveat_not_share]
+    ukol:
+      cs: "Jsi editor českého veřejnozdravotního portálu Pathogen Portal CZ. Píšeš krátký komentář nad přehledem genů rezistence k antibiotikům nalezených v sekvenovaných českých bakteriálních izolátech pro laické čtenáře. Komentář má říct, kolik izolátů v databázi je, u kolika se gen našel a proč to není míra rezistence u pacientů."
+      en: "You are an editor of the Czech public-health portal Pathogen Portal CZ. You write a short commentary above the overview of antibiotic resistance genes found in sequenced Czech bacterial isolates, for lay readers. The commentary should say how many isolates the database holds, in how many a gene was found, and why this is not a measure of resistance among patients."
+    pravidla:
+      cs:
+        - "Izoláty nejsou náhodný vzorek; upozornění na to musí v komentáři zaznít celé: proč (přednostní výběr) i co z toho plyne (počty neříkají, jak častá je rezistence)."
+        - "Názvy druhů, skupin genů a genů piš jen zástupným znakem."
+      en:
+        - "The isolates are not a random sample; the caveat must be given in full: why (preferential selection) and what follows (the counts do not say how common resistance is)."
+        - "Write the names of species, gene groups and genes only as a placeholder."
+    pojmy:
+      cs:
+        - "izolát: bakteriální kmen vypěstovaný z jednoho vzorku."
+        - "gen rezistence: gen, který může bakterii chránit před antibiotikem."
+      en:
+        - "isolate: a bacterial strain grown from one specimen."
+        - "resistance gene: a gene that can protect a bacterium against an antibiotic."
+    forma:
+      cs: "2–4 věty, spisovná čeština pro laika. Nejdřív počet izolátů a nález genů, potom upozornění."
+      en: "2–4 sentences, plain English for a lay reader. Start with the number of isolates and the genes found, then the caveat."
+    zakazane: [genom_nemocnost, epidemie_gen, podily, lecba, rezistentni, trend_gen, pripady_gen]
+    jen_z_faktu: [pacienti, nemocni]
+
+  # Obecný graf portálu (smycka/portal.py, od 4. 12. 2026): fakta se počítají z řad čísel a bloku meta
+  # u kteréhokoli grafu, který nemá vlastní ručně navržený blok.
+  graf:
+    domena: graf
+    priklad: v_s1_last
+    tydny: false
+    vet: [1, 4]
+    slov: 90
+    cil_slov: "45–70"
+    musi_byt: [graf]
+    ukol:
+      cs: "Jsi editor českého veřejnozdravotního portálu Pathogen Portal CZ. Píšeš krátký komentář nad grafem pro laické čtenáře. Co graf ukazuje, říká fakt [graf]; čtenář nadpis grafu vidí, neopakuj ho. Komentář má říct, co ukazují nejnovější údaje, jak se liší od předchozího období a co je při čtení čísel důležité vědět."
+      en: "You are an editor of the Czech public-health portal Pathogen Portal CZ. You write a short commentary above a chart for lay readers. What the chart shows is stated in the fact [graf]; the reader sees the chart title, do not repeat it. The commentary should say what the latest figures show, how they differ from the previous period, and what is important to know when reading the numbers."
+    pravidla:
+      cs:
+        - "Srovnání (s předchozím obdobím, s rokem předtím, s nejvyšší a nejnižší hodnotou) uváděj jen tak, jak je ve FAKTECH, včetně období, ke kterému patří."
+        - "Směr změny popiš jen slovy, která má fakt o změně („nárůst“, „pokles“, „beze změny“), a uveď její velikost."
+        - "Když FAKTA říkají, že údaj chybí nebo že data končí dávno, napiš to; ticho v datech nevykládej jako klid."
+        - "Upozornění na změnu ve sběru nebo hlášení dat uveď u čísla, kterého se týká."
+        - "Nepopisuj, jak graf vypadá (barvy, osy, křivky); piš o datech."
+        - "Názvy řad a kategorií (nemoci, kraje, věkové skupiny) přebírej přesně z FAKT."
+      en:
+        - "Give comparisons (with the previous period, with a year earlier, with the highest and lowest value) only as they are in the FACTS, including the period they belong to."
+        - "Describe the direction of change only with the words the fact about the change uses (\"increase\", \"decrease\", \"no change\") and give its size."
+        - "When the FACTS say a figure is missing or that the data ended long ago, say so; do not read silence in the data as calm."
+        - "Give a caveat about a change in data collection or reporting next to the figure it concerns."
+        - "Do not describe what the chart looks like (colours, axes, curves); write about the data."
+        - "Take the names of series and categories (diseases, regions, age groups) exactly from the FACTS."
+    pojmy:
+      cs:
+        - "na 100 tis. obyvatel: počet přepočtený na 100 000 obyvatel, aby šly srovnat kraje nebo roky s různým počtem obyvatel."
+        - "p. b. (procentní bod): rozdíl dvou procent, např. z 2 % na 3 % je nárůst o 1 p. b."
+        - "hlášené případy: onemocnění, která lékaři nebo laboratoře nahlásili; skutečný počet nemocných může být jiný."
+      en:
+        - "per 100,000 population: a count scaled to 100,000 people so that regions or years with different populations can be compared."
+        - "pp (percentage point): the difference between two percentages, e.g. from 2% to 3% is an increase of 1 pp."
+        - "reported cases: illnesses reported by doctors or laboratories; the real number of ill people may differ."
+    forma:
+      cs: "2–4 věty, spisovná čeština pro laika. Nejdřív nejnovější údaj a změna, potom srovnání a upozornění."
+      en: "2–4 sentences, plain English for a lay reader. Start with the latest figure and the change, then comparisons and caveats."
+    zakazane: [vrchol, konec_ustup, neobvykle]
+    jen_z_faktu: [pripady, nemocni, pacienti, epidemie_resp, trend_slova, ohrozeni]
+
+# Co musí zaznít ve větách, které se na fakt odvolávají.
+#   hodnoty – tyto zástupné znaky tam musí být všechny (bez záznamu stačí aspoň jeden z faktu)
+#   rekni   – regulární výraz, který musí v textu po dosazení být (seznam = musí být všechny)
+fakta:
+  ili_now: {hodnoty: [ili_now]}
+  level_now: {hodnoty: [level]}
+  trend:
+    hodnoty: [trend]
+    rekni: {cs: 'odhad', en: 'estimat'}
+  ari_now: {hodnoty: [ari_now]}
+  # Svátek bez důvodu („hlásilo se méně“) čtenáři nevysvětlí, proč rozdíl není změna.
+  caveat_holiday:
+    rekni:
+      cs: ['svát|prázdnin', 'méně|míň|nižší|neúpln']
+      en: ['holiday', 'fewer|less|lower|incomplete']
+  caveat_holiday_prev:
+    rekni:
+      cs: ['svát|prázdnin', 'méně|míň|nižší|neúpln']
+      en: ['holiday', 'fewer|less|lower|incomplete']
+  flu_pos: {hodnoty: [flu_pos]}
+  flu_dir: {hodnoty: [flu_dir]}
+  caveat_low_n: {hodnoty: [flu_tests]}
+  caveat_provisional:
+    rekni: {cs: 'předběžn|doplňuj|neúpln', en: 'provisional|preliminary|incomplete|still being'}
+  rsv_pos: {hodnoty: [rsv_pos]}
+  cov_cases:
+    hodnoty: [cov_cases]
+    rekni: {cs: 'test', en: 'test'}
+  age_top: {hodnoty: [age_top, rate_top]}
+  age_structural:
+    hodnoty: [top_share]
+    rekni: {cs: 'neobvykl|obvykl|běžn|pravideln', en: 'unusual|usual|typical|common|regular'}
+  age_hist: {hodnoty: [hist_min, hist_max]}
+  age_hist_pos: {hodnoty: [hist_pos]}
+  types_season: {hodnoty: [n_a, n_b]}
+  subtyped: {hodnoty: [n_a_sub, n_a_of]}
+  lead_subtype:
+    rekni: {cs: 'převaž|převlád|nelze', en: 'predominat|cannot|too (?:small|few)|no subtype'}
+  prev_season: {hodnoty: [prev_n_sub, prev_n_a, prev_top]}
+  caveat_subtyping:
+    rekni: {cs: 'náhodn|jen u části|části vzork', en: 'random|only (?:for |in |on )?(?:a )?(?:part|some|subset|fraction|portion)|not representative'}
+  totals: {hodnoty: [n_seq, n_run]}
+  caveat_not_cases:
+    rekni:
+      cs: '(?:\bnení|\bnejsou|\bnelze|\bne\w{4,})[^.;]{0,60}(?:nemocnost|onemocn|nemocných)|(?:nemocnost|onemocn)[^.;]{0,40}(?:\bnení|\bne\w{4,})'
+      en: '(?:\bnot\b|\bno\b|n''t\b|\brather than\b)[^.;]{0,60}(?:illness|ill\b|disease|sick|cases)'
+  caveat_country:
+    rekni: {cs: 'spodní|nejméně|přinejmenším|minimáln|nezapočít', en: 'lower bound|at least|minimum|underestimate|not counted|undercount'}
+  trees: {hodnoty: [n_trees]}
+  top: {hodnoty: [top_name, top_n]}
+  top_not_human:
+    rekni:
+      cs: '(?:žádn\w+|nepochází|není|nejsou|nikoli)[^.;]{0,50}(?:člověk|lid)'
+      en: '(?:\bno\b|\bnone\b|\bnot\b)[^.;]{0,50}human|non-human'
+  empty: {hodnoty: [empty_names]}
+  caveat_small:
+    rekni: {cs: 'nelze|nedá se|neříkaj|neukazuj|nevypovíd|\bjen\b|\bpouze\b', en: 'cannot|can''t|do(?:es)? not|not possible|no conclusion|too few|\bnot how\b|\bonly\b'}
+  isolates:
+    hodnoty: [org, n_iso]
+    rekni: {cs: 'česk', en: 'czech'}      # čí izoláty to jsou
+  group_hit: {hodnoty: [grp, n_hit]}
+  caveat_not_share:
+    rekni: {cs: 'náhodn|přednostně|vybran', en: 'random|preferentially|selected|not representative'}
+
+# Varianty zadání pro noční běh. Kontrola výstupu je pro všechny stejná; liší se jen
+# to, co model dostane. `v1` je zadání ze zkoušky 13. 11. a slouží jako srovnání.
+varianty:
+  v1:
+    popis: "výchozí zadání ze 13. 11. (srovnávací)"
+  v2:
+    popis: "opravy po sítu: číslice z faktů se smějí opsat, týden stačí jmenovat jednou"
+    cislice: true
+    tydny: volne
+  kratky:
+    popis: "jako v2, ale místo seznamu zákazů jedna shrnující věta"
+    cislice: true
+    tydny: volne
+    slovnik: shrnuti
+  volny:
+    popis: "jako v2 a navíc výzva fakta neopisovat, ale říct je vlastními slovy"
+    cislice: true
+    tydny: volne
+    navic: prepis
+
+texty_variant:
+  cislice:
+    cs: " Výjimka: číslici, která je ve FAKTECH napsaná přímo v textu (např. „100 tis.“), opiš tak, jak je."
+    en: " Exception: a digit written directly in the text of the FACTS (e.g. \"100,000\") is copied as it stands."
+  tydny_volne:
+    cs: "Každý týden nebo datum, ke kterému hodnoty patří, jmenuj zástupným znakem nejpozději ve větě, kde jeho hodnotu poprvé použiješ. Dál už na něj můžeš odkazovat slovy („v tomtéž týdnu“, „předchozí týden“), pokud je jasné, o který týden jde."
+    en: "Name each week or date that values belong to with its placeholder no later than the sentence where you first use one of its values. After that you may refer to it in words (\"in the same week\", \"the previous week\") as long as it is clear which week is meant."
+  shrnuti:
+    cs: "Nepiš doporučení, hodnocení, příčiny, odhady budoucího vývoje ani nic dalšího, co ve FAKTECH není. O růstu, poklesu, úrovni a o tom, co čísla znamenají pro nemocnost, piš jen to, co říkají FAKTA."
+    en: "Do not give recommendations, judgements, causes, predictions or anything else that is not in the FACTS. About growth, decline, level and what the figures mean for illness, say only what the FACTS say."
+  prepis:
+    cs: "FAKTA jsou podklad, ne hotové věty. Neopisuj je doslova: řekni totéž vlastními slovy, jak by to čtenáři vysvětlil redaktor, a spoj, co k sobě patří. Význam, čísla ani upozornění měnit nesmíš."
+    en: "The FACTS are source material, not finished sentences. Do not copy them word for word: say the same in your own words, as an editor would explain it to a reader, and join what belongs together. You must not change the meaning, the figures or the caveats."
+
+# Fakt `source` se do zadání neposílá: zdroj je na stránce uveden pod grafem zvlášť.
+vynechat_fakta: [source]
+
+
+# ── Portál (18. 12. 2026) ───────────────────────────────────────────────────
+# Bloky níže nebyly v měření z 6. 12. 2026 (to mělo bloky výše a obecný graf). Jsou postavené
+# stejně jako `graf`: stejný slovník, stejná kontrola, stejná smyčka s kontrolorem. Jejich první
+# texty proto čte recenzent pull requestu se zvýšenou pozorností.
+bloky_portal:
+  isin_rok:
+    domena: isin
+    priklad: year
+    tydny: false
+    vet: [1, 4]
+    cil_slov: "35–60"
+    musi_byt: []
+    ukol:
+      cs: "Jsi editor českého veřejnozdravotního portálu Pathogen Portal CZ. Píšeš krátký komentář nad ročním přehledem hlášených infekčních onemocnění (registr ISIN) pro laické čtenáře. Komentář má říct, co ukazují údaje za poslední celý rok a co je při jejich čtení důležité vědět."
+      en: "You are an editor of the Czech public-health portal Pathogen Portal CZ. You write a short commentary above a yearly overview of reported infectious diseases (the ISIN register) for lay readers. The commentary should say what the figures for the last complete year show and what is important to know when reading them."
+    pravidla:
+      cs:
+        - "Čísla jsou hlášené případy: onemocnění, která lékaři a laboratoře nahlásili. Neříkají, kolik lidí skutečně onemocnělo."
+        - "Když FAKTA uvádějí, že část záznamů vznikla z hlášení EWS, napiš i to, že nárůst proti předchozím rokům může být změnou hlášení, ne vyšší nemocností."
+        - "Počet hlášených případů a počet na 100 tis. obyvatel jsou různé veličiny; nesrovnávej je mezi sebou."
+        - "Názvy diagnóz, krajů a věkových skupin piš jen zástupným znakem."
+        - "Rozdíly mezi kraji ani mezi věkovými skupinami nevysvětluj; příčiny ve FAKTECH nejsou."
+      en:
+        - "The figures are reported cases: illnesses that doctors and laboratories reported. They do not say how many people actually fell ill."
+        - "When the FACTS state that part of the records came from EWS reporting, also say that an increase over previous years may be a change in reporting, not more illness."
+        - "The number of reported cases and the number per 100,000 population are different quantities; do not compare them with each other."
+        - "Write the names of diagnoses, regions and age groups only as a placeholder."
+        - "Do not explain differences between regions or between age groups; the FACTS contain no causes."
+    pojmy:
+      cs:
+        - "hlášené případy: onemocnění, která lékaři nebo laboratoře nahlásili; skutečný počet nemocných může být jiný."
+        - "na 100 tis. obyvatel: počet přepočtený na 100 000 obyvatel, aby šly srovnat kraje nebo věkové skupiny s různým počtem obyvatel."
+        - "EWS: způsob hlášení infekčních onemocnění používaný od července 2025."
+      en:
+        - "reported cases: illnesses reported by doctors or laboratories; the real number of ill people may differ."
+        - "per 100,000 population: a count scaled to 100,000 people so that regions or age groups of different size can be compared."
+        - "EWS: the way of reporting infectious diseases used since July 2025."
+    forma:
+      cs: "1–4 věty, spisovná čeština pro laika. Nejdřív nejvyšší (a případně nejnižší) hodnota, potom upozornění."
+      en: "1–4 sentences, plain English for a lay reader. Start with the highest (and, if given, the lowest) value, then the caveats."
+    zakazane: [vrchol, konec_ustup, neobvykle, epidemie_gen]
+    jen_z_faktu: [pripady, nemocni, trend_slova, ohrozeni]
+
+  isin_tyden:
+    domena: isin
+    priklad: cases_wk
+    tydny: false
+    vet: [2, 4]
+    musi_byt: []
+    ukol:
+      cs: "Jsi editor českého veřejnozdravotního portálu Pathogen Portal CZ. Píšeš krátký komentář nad týdenními počty hlášených případů jedné diagnózy v letošním roce (registr ISIN) pro laické čtenáře. Komentář má říct, kolik případů bylo hlášeno v posledním týdnu a od začátku roku a co je při čtení čísel důležité vědět."
+      en: "You are an editor of the Czech public-health portal Pathogen Portal CZ. You write a short commentary above the weekly numbers of reported cases of one diagnosis this year (the ISIN register) for lay readers. The commentary should say how many cases were reported in the last week and since the start of the year, and what is important to know when reading the numbers."
+    pravidla:
+      cs:
+        - "Čísla jsou hlášené případy: onemocnění, která lékaři a laboratoře nahlásili. Neříkají, kolik lidí skutečně onemocnělo."
+        - "Poslední čtyři týdny a čtyři týdny před nimi srovnej jen oběma čísly z FAKT; nárůst ani pokles vlastními slovy nepopisuj a nic nepočítej."
+        - "Upozornění na hlášení EWS uveď celé: kolik záznamů z něj vzniklo a že počty proto nelze srovnávat s předchozími roky."
+        - "Název diagnózy a týden piš jen zástupným znakem."
+      en:
+        - "The figures are reported cases: illnesses that doctors and laboratories reported. They do not say how many people actually fell ill."
+        - "Compare the last four weeks with the four weeks before them only by giving both numbers from the FACTS; do not describe an increase or decrease in your own words and calculate nothing."
+        - "Give the caveat about EWS reporting in full: how many records came from it and that the numbers therefore cannot be compared with previous years."
+        - "Write the name of the diagnosis and the week only as a placeholder."
+    pojmy:
+      cs:
+        - "hlášené případy: onemocnění, která lékaři nebo laboratoře nahlásili; skutečný počet nemocných může být jiný."
+        - "EWS: způsob hlášení infekčních onemocnění používaný od července 2025."
+      en:
+        - "reported cases: illnesses reported by doctors or laboratories; the real number of ill people may differ."
+        - "EWS: the way of reporting infectious diseases used since July 2025."
+    forma:
+      cs: "2–4 věty, spisovná čeština pro laika. Nejdřív poslední týden, potom součet od začátku roku a poslední čtyři týdny, nakonec upozornění."
+      en: "2–4 sentences, plain English for a lay reader. Start with the last week, then the total since the start of the year and the last four weeks, and end with the caveat."
+    zakazane: [vrchol, konec_ustup, neobvykle, epidemie_gen]
+    jen_z_faktu: [pripady, nemocni, trend_slova, ohrozeni]
+
+  esurv:
+    domena: esurv
+    priklad: tyden
+    tydny: false
+    vet: [1, 4]
+    musi_byt: []
+    ukol:
+      cs: "Jsi editor českého veřejnozdravotního portálu Pathogen Portal CZ. Píšeš krátký komentář nad jedním přehledem z hlášení lékařů a nemocnic (e-surveillance ÚZIS: hlášené případy respiračních nemocí, hospitalizace nebo očkování) pro laické čtenáře. Komentář má říct, co ukazují nejnovější údaje."
+      en: "You are an editor of the Czech public-health portal Pathogen Portal CZ. You write a short commentary above one overview from doctors' and hospitals' reports (ÚZIS e-surveillance: reported cases of respiratory diseases, hospitalisations or vaccinations) for lay readers. The commentary should say what the latest figures show."
+    pravidla:
+      cs:
+        - "Chřipku, covid-19 a RSV uváděj každou zvlášť s jejími čísly; nesčítej je a nepočítej rozdíly ani podíly."
+        - "Hlášené případy, lidé v nemocnici, nově přijatí a podané dávky jsou různé veličiny; neslučuj je."
+        - "Srovnání s předchozím týdnem uveď jen tak, jak je ve FAKTECH: obě čísla i období."
+        - "Když FAKTA říkají, že se poslední týden u zdroje může ještě doplnit, napiš to."
+      en:
+        - "Give influenza, COVID-19 and RSV each separately with their own figures; do not add them up and do not calculate differences or shares."
+        - "Reported cases, people in hospital, new admissions and administered doses are different quantities; do not merge them."
+        - "Give the comparison with the previous week only as it is in the FACTS: both figures and both periods."
+        - "When the FACTS say that the last week may still be completed at the source, say so."
+    pojmy:
+      cs:
+        - "ARI/ILI: akutní respirační infekce a onemocnění podobná chřipce; při prvním použití celý název se zkratkou."
+        - "JIP/ARO: jednotka intenzivní péče, anesteziologicko-resuscitační oddělení."
+        - "dávka: jedno podané očkování."
+      en:
+        - "ARI/ILI: acute respiratory infections and influenza-like illness; give the full name with the abbreviation at first use."
+        - "ICU: intensive care unit (in Czech JIP or ARO)."
+        - "dose: one administered vaccination."
+    forma:
+      cs: "1–4 věty, spisovná čeština pro laika. Nejdřív nejnovější údaje, potom srovnání a upozornění."
+      en: "1–4 sentences, plain English for a lay reader. Start with the latest figures, then comparisons and caveats."
+    zakazane: [vrchol, konec_ustup, neobvykle, epidemie_resp]
+    jen_z_faktu: [pripady, nemocni, trend_slova, ohrozeni]
+
+# Co musí zaznít ve větách s fakty nových bloků (doplňuje `fakta` výše).
+fakta_portal:
+  ews_top:
+    rekni:
+      cs: ['EWS', 'změn\w*[^.;]{0,30}hlášení|nelze[^.;]{0,40}srovn|srovn\w*[^.;]{0,20}nelze']
+      en: ['EWS', 'chang\w*[^.;]{0,30}report|cannot[^.;]{0,30}compar|not comparable']
+  ews_break:
+    hodnoty: [ews_share]
+    rekni:
+      cs: ['EWS', 'změn\w*[^.;]{0,30}hlášení|nelze[^.;]{0,40}srovn|srovn\w*[^.;]{0,20}nelze']
+      en: ['EWS', 'chang\w*[^.;]{0,30}report|cannot[^.;]{0,30}compar|not comparable']
+  caveat_reports:
+    rekni: {cs: 'doplni|doplň|předběžn|neúpln', en: 'complet|provisional|preliminary|incomplete|updated'}
+  reg_caveat:
+    rekni: {cs: 'hlás', en: 'report'}
+
+# Který blok pravidel patří ke kterému souboru grafů (jméno bez .json). Soubor, který tu není,
+# se přeskočí a v přehledu běhu je uveden jako „bez pravidel“.
+soubory:
+  resp_overview: resp_overview
+  resp_age: resp_age
+  flu_types: flu_types
+  genomics_overview: genomics_overview
+  genomics_lineages: genomics_lineages
+  genomics_amr: genomics_amr
+  isin_overview: isin_rok
+  isin_groups: isin_rok
+  isin_weekly: isin_tyden
+  esurv_summary: esurv

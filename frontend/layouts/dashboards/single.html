@@ -129,6 +129,8 @@
   // Empty = same origin (production, behind Apache). In dev, HUGO_PARAMS_APIBASE sets it.
   window.PP_API_BASE = {{ .Site.Params.apibase | default "" }};
 </script>
+{{/* Before the renderers: approved language-model comments over the template ones (tools/llm_comments). */}}
+<script src="{{ "js/pp-llm.js" | relURL }}" data-store="{{ "data/llm/comments.json" | relURL }}"></script>
 <script src="{{ "js/pp-charts.js" | relURL }}"></script>
 {{/* Pages with influenza intensity have their own script — it is not loaded elsewhere. */}}
 {{ if .HasShortcode "flu" }}<script src="{{ "js/pp-flu.js" | relURL }}"></script>{{ end }}

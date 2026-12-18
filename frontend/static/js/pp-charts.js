@@ -1070,6 +1070,9 @@
     function field(name) { return root.querySelector('[data-f="' + name + '"]'); }
     return loadChartData(root.dataset.src)
       .then(function (result) {
+        return window.ppLLM ? window.ppLLM.apply(result.payload).then(function () { return result; }) : result;
+      })
+      .then(function (result) {
         var block = ((result.payload || {}).blocks || {})[root.getAttribute("data-pp-comment")];
         // An older data release without this block: the page looks as it did before.
         if (!block || !block.comment || !block.facts) { root.remove(); return; }

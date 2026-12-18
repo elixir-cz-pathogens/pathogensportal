@@ -517,11 +517,17 @@
   var RENDER = { overview: renderOverview, age: renderAge, types: renderTypes };
   var loaded = [];
 
+  /* Approved language-model comments replace the template ones (pp-llm.js); without it, as before. */
+  function withModelComments(data) {
+    return window.ppLLM ? window.ppLLM.apply(data) : data;
+  }
+
   function init() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-pp-resp]"), function (root) {
       var part = root.getAttribute("data-pp-resp");
       fetch(root.getAttribute("data-src"))
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(withModelComments)
         .then(function (data) {
           loaded.push({ root: root, part: part, data: data });
           RENDER[part](root, data);

@@ -12,8 +12,9 @@ weight: 55
   browser.
 - **Nothing the model writes is published on its own.** Every output arrives as a pull request into
   `main` and reaches the site only after a person approves it.
-- What exists today is the connection; the smoke-test workflow awaits the merge of PR #103. The first real use (text for
-  charts, see below) is still being built.
+- The first real use is the **comments above charts** (`tools/llm_comments`, workflow
+  `llm-comments.yaml`, see [Data comments](#data-comments)). The smoke-test workflow awaits the merge
+  of PR #103.
 
 ## How it is wired
 
@@ -41,7 +42,7 @@ It is the same path the situation reports already take: a content PR, a preview 
 |---|---|
 | Service | e-INFRA CZ, AI-as-a-service run by CERIT-SC; the models run on their hardware in the Czech Republic |
 | Interface | compatible with the OpenAI API (`/v1/models`, `/v1/chat/completions`), `Bearer` authorisation |
-| Model | `mistral-medium-3.5` (Mistral AI) |
+| Model | smoke test: `mistral-medium-3.5` (Mistral AI); data comments: `kimi-k3.1-pro` (writes) and `glm-5.3` (reviews) |
 | Time limit | 30 minutes per non-streaming request |
 | Documentation | [model catalogue](https://docs.cerit-sc.cz/en/docs/ai-as-a-service/llm-models), [API](https://docs.cerit-sc.cz/en/docs/ai-as-a-service/ai-api) |
 
@@ -130,41 +131,89 @@ Put `response.model` in the pull request description, so the reviewer knows what
 |---|---|
 | Key and the `llm` environment | set up |
 | Smoke-test workflow `llm-smoke.yaml` | prepared in PR #103 into `main`; started by hand once merged |
+| Data comments (`llm-comments.yaml`, `tools/llm_comments`) | ready; runs once the workflow is on `main` |
 | Containers `llm-agent-be` and `mcp` | running on staging, but only skeletons with a `/health` endpoint; they do not call the model yet |
 | Situation reports (Ebola) | the text is prepared by an AI agent outside the portal's infrastructure; it reaches the portal as content PRs with a preview and is approved by a subject-matter reviewer |
 
-## First task: text for charts
+## Data comments
 
-Goal: once a day, take fresh chart data and have the model rewrite the accompanying text on the
-dashboard pages (e.g. "Cases rose by 12 % over the last week…"). The output is a pull request into
-`main` with the same approval as the situation reports.
+Above the dashboard charts there is a short comment (the `comment` shortcode and the `resp`,
+`genomics` and `isin` blocks). `pathogensportal-db` composes it with a template from a list of facts
+(`scripts/facts.py`). A language model writes a more readable text from the same facts; the
+template stays as the fallback.
 
-Steps:
+### What is called when
 
-1. Run the smoke-test workflow on `main` and confirm that the model is available.
-2. Pick one dashboard and write a script that builds the instructions from its data in
-   `frontend/static/data/charts/` and writes the answer into the dashboard page (in Czech and
-   English — the site content is the same in both languages).
-3. A workflow that runs the script and opens a pull request from a `content/…` branch, so that a
-   preview is built.
-4. Extend it to more dashboards once the reviewer has approved the first outputs.
+- Every comment block carries a **facts fingerprint** `facts.sha` in the data (SHA-256 of the values,
+  facts and required facts, first 16 characters).
+- The `llm-comments.yaml` workflow runs after every staging deploy (so after every data refresh on
+  `dev`), after a data change on `main`, and by hand. It reads the data of both `dev` and `main`.
+- The model gets **only the blocks whose fingerprint has no text yet**. Unchanged data call nothing
+  and cost nothing. Each block is written in Czech and in English separately.
 
-Rules for the output:
+### The loop for one block and language
 
-- The model may work **only with numbers that are in the chart data**. No numbers "from memory";
-  the script should check that every number in the text is in the data.
-- Nothing that is not public goes into the instructions: no keys, passwords, database data or
-  information about people.
-- Every PR states the model (`response.model`), the date of the data and which dashboards it
-  changes.
+```
+facts ─► input check (missing values, injected instructions) ─► fails: template
+  ▼
+generator kimi-k3.1-pro writes sentences with placeholders ({ili_now}); code fills in the numbers
+  ▼
+machine check (numbers only from the facts, required facts, forbidden words, length)
+  + independent critic glm-5.3 in a new call without history
+  ▼
+finding? ─► fix by the generator (at most 2×) ─► both checks again
+  ▼
+passed everything ─► model text · otherwise ─► template
+```
 
-## Open questions before the first deployment
+The rules, prompts and checks are in `tools/llm_comments/pravidla.yaml` and `prompts/`. They come
+from the measurement in December 2026: published texts had errors in 59 % of texts with the
+template, 15 % with the generator alone and 8 % with generator and critic. The ISIN and
+e-surveillance blocks were not in that measurement; they have rules of the same kind
+(`bloky_portal`) and their first texts deserve a careful read.
+
+The models are in the code (`client.py`) by exact name, not in the `LLM_MODEL` variable: what was
+measured is the pair of models and their settings. Changing a model is a code change with a new
+measurement and is agreed with the administrator.
+
+### Where the texts live and how they reach the site
+
+- The texts are in `frontend/static/data/llm/comments.json`, keyed by the facts fingerprint. They are
+  not written into the chart JSON: those belong to the data pipeline and every run rewrites them.
+- The workflow writes them to the branch `content/llm-comments` and opens or updates a **pull
+  request into `main`** with a report: model text, template, findings of the checks. The log of all
+  calls (prompts, answers, the models' reasoning) is in the run's artifact.
+- On the site, `static/js/pp-llm.js` replaces the template with the model text **only when the
+  fingerprint matches the facts in the current chart file exactly**. New data with other facts →
+  the template again, until a new text passes another PR. The badge next to the comment says who
+  wrote it.
+- Old texts whose facts are on neither `dev` nor `main` are dropped by the workflow.
+
+### How to review the PR
+
+Open the preview and expand "What this text is based on" under each comment. The numbers in the
+text come from the facts (code fills them in); check the meaning: nothing added, no caveat weakened,
+nothing stated more firmly than the facts allow. When a text is not right, delete its entry from
+`comments.json` in the PR, or close the PR; the page then shows the template.
+
+### By hand and locally
+
+```bash
+pip install -r tools/llm_comments/requirements.txt
+python -m pytest -q tools/llm_comments                                    # no network
+python -m tools.llm_comments plan --charts frontend/static/data/charts    # what would be written
+python -m tools.llm_comments run --fake --charts frontend/static/data/charts --store /tmp/c.json
+LLM_API_KEY=… python -m tools.llm_comments run --charts frontend/static/data/charts --store /tmp/c.json
+```
+
+## Open questions
 
 - **Which identity opens the PR.** A pull request opened with `GITHUB_TOKEN` triggers neither the
-  checks nor the preview. It needs a GitHub App or a separate account; to be decided together with
-  the administrator.
+  checks nor the preview. The workflow therefore uses the secret `LLM_PR_TOKEN` (a GitHub App or a
+  bot account with contents and pull-requests rights) when it exists; without it, close and reopen
+  the PR by hand once. The repository setting "Allow GitHub Actions to create and approve pull
+  requests" must be on. When the `CONTENT_AUTHOR` variable is set, it must match the identity that
+  opens the PR, otherwise no preview is built.
 - **Isolating the agent.** If the model is to do more than write text (run tools, read files), it
-  needs a separate environment with no access to the network, secrets or the database. For text for
-  charts alone, the GitHub Actions run described above is enough.
-- **Where the code lives.** A plain script in a workflow, or the `llm-agent-be` service. For the
-  first task a script is enough.
+  needs a separate environment with no access to the network, secrets or the database. For the data
+  comments the model only writes; the code runs from `main`, and only data are read from `dev`.

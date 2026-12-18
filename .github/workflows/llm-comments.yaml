@@ -1,0 +1,202 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Data comments written by a language model → content PR into main
+#
+#  Every comment block in the chart JSON (`facts` + `comment`, from pathogensportal-db)
+#  is identified by `facts.sha`, a fingerprint of its facts. This job looks at the
+#  data of `dev` (staging) and `main` (production), and sends to the model ONLY the
+#  blocks whose fingerprint has no text yet. Unchanged data cost nothing.
+#
+#  Loop per block and language (tools/llm_comments, measured in December 2026):
+#  generator kimi-k3.1-pro → independent critic glm-5.3 → at most two fixes; the
+#  text is used only when the machine check passed and the critic approved it.
+#  Otherwise the page keeps the template.
+#
+#  Nothing the model writes is published by itself. The texts go to
+#  frontend/static/data/llm/comments.json on the rolling branch content/llm-comments
+#  and a PR into main, where a person reads them in the preview and approves.
+#  On the site, frontend/static/js/pp-llm.js shows a text only while the chart file
+#  still has exactly the facts it was written from.
+#
+#  When it runs
+#    - after every "Deploy: Staging (dev)" run, i.e. after every push to dev,
+#      including the data pipeline's refreshes (data are read from dev, whatever
+#      the deploy's result);
+#    - after a push to main that changes chart data (a data release);
+#    - by hand (Actions → Run workflow).
+#  `workflow_run` and `push` to main both run this file as it is on main, so the
+#  `llm` environment, which releases the key only to main, lets the job in. Code
+#  always comes from main; dev contributes only data.
+#
+#  Required
+#    environment `llm`: secret LLM_API_KEY, variable LLM_BASE_URL (optional)
+#    Settings → Actions → "Allow GitHub Actions to create and approve pull requests"
+#  Optional
+#    secret LLM_PR_TOKEN: a token of a GitHub App or bot account with contents and
+#      pull-requests write. A PR pushed with the default GITHUB_TOKEN does not start
+#      other workflows (preview, required checks); without LLM_PR_TOKEN, close and
+#      reopen the PR by hand to start them.
+# ─────────────────────────────────────────────────────────────────────────────
+name: "AUTOMATION: LLM data comments"
+
+on:
+  workflow_run:
+    workflows: ["Deploy: Staging (dev)"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["frontend/static/data/charts/**"]
+  workflow_dispatch:
+    inputs:
+      retry_template:
+        description: "Ask again also where the loop kept the template for unchanged facts"
+        type: boolean
+        default: false
+      max_texts:
+        description: "Write at most this many texts (empty = all)"
+        required: false
+
+# One run at a time; a newer trigger waits (GitHub keeps one pending run). A run
+# in progress is never cancelled: it has already paid for the texts it wrote.
+concurrency:
+  group: llm-comments
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  BRANCH: content/llm-comments
+  STORE: frontend/static/data/llm/comments.json
+
+jobs:
+  comments:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'dev'
+    runs-on: ubuntu-latest
+    environment: llm
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+          submodules: false
+          token: ${{ secrets.LLM_PR_TOKEN || github.token }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install and test the tool (offline)
+        run: |
+          pip install -r tools/llm_comments/requirements.txt
+          python -m pytest -q tools/llm_comments
+
+      - name: Gather data of dev and main, and texts not yet merged
+        id: gather
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin dev
+          mkdir -p "$RUNNER_TEMP/dev"
+          git archive origin/dev frontend/static/data/charts | tar -x -C "$RUNNER_TEMP/dev"
+          echo "dev_sha=$(git rev-parse --short origin/dev)" >> "$GITHUB_OUTPUT"
+          echo "main_sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+
+          # The rolling branch is rebuilt on top of main every run. Texts it holds
+          # that are not merged yet are carried over, so they are not paid for twice.
+          mkdir -p "$(dirname "$STORE")"
+          test -f "$STORE" || printf '{"schema": 1, "comments": {}}\n' > "$STORE"
+          if git fetch --no-tags origin "$BRANCH" 2>/dev/null; then
+            git show "origin/$BRANCH:$STORE" > "$RUNNER_TEMP/pending.json" 2>/dev/null || true
+          fi
+          if [ -s "$RUNNER_TEMP/pending.json" ]; then
+            python - "$STORE" "$RUNNER_TEMP/pending.json" <<'EOF'
+          import json, sys
+          main, pending = (json.load(open(p, encoding="utf-8")) for p in sys.argv[1:3])
+          main["comments"].update(pending.get("comments", {}))
+          json.dump(main, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          EOF
+          fi
+
+          python -m tools.llm_comments plan \
+            --charts "$RUNNER_TEMP/dev/frontend/static/data/charts" \
+            --charts frontend/static/data/charts \
+            --store "$STORE" ${{ inputs.retry_template && '--retry-template' || '' }} | tee "$RUNNER_TEMP/plan.txt"
+
+      - name: Write the texts (model calls only for changed facts)
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+        run: |
+          set -euo pipefail
+          test -n "$LLM_API_KEY" || { echo "::error::LLM_API_KEY is missing in the llm environment."; exit 1; }
+          python -m tools.llm_comments run \
+            --charts "$RUNNER_TEMP/dev/frontend/static/data/charts" \
+            --charts frontend/static/data/charts \
+            --store "$STORE" --budget-min 300 \
+            ${{ inputs.retry_template && '--retry-template' || '' }} \
+            ${{ inputs.max_texts && format('--max-texts {0}', inputs.max_texts) || '' }} \
+            --log "$RUNNER_TEMP/calls.jsonl" --report "$RUNNER_TEMP/report.md"
+
+      # Prompts, answers and reasoning of every call, for whoever reviews or audits
+      # the texts. No key is in them: the key is only ever an HTTP header.
+      - name: Keep the call log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: llm-comments-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/calls.jsonl
+            ${{ runner.temp }}/report.md
+            ${{ runner.temp }}/plan.txt
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Open or update the content PR
+        env:
+          GH_TOKEN: ${{ secrets.LLM_PR_TOKEN || github.token }}
+          DEV_SHA: ${{ steps.gather.outputs.dev_sha }}
+          MAIN_SHA: ${{ steps.gather.outputs.main_sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          pr=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
+
+          if git diff --quiet HEAD -- "$STORE" && [ -z "$(git status --porcelain -- "$STORE")" ]; then
+            echo "The texts are the same as on main; nothing to propose."
+            if [ -n "$pr" ]; then
+              gh pr close "$pr" --delete-branch --comment "Nothing left to propose: main already has these texts, or their facts are gone."
+            fi
+            exit 0
+          fi
+
+          # Same texts as the open PR already proposes: leave it alone (no new preview, no new review).
+          if [ -n "$pr" ] && git cat-file -e "origin/$BRANCH:$STORE" 2>/dev/null \
+             && git show "origin/$BRANCH:$STORE" | cmp -s - "$STORE"; then
+            echo "The open PR #$pr already has these texts."
+            exit 0
+          fi
+
+          git config user.name "pathogensportal llm-comments"
+          git config user.email "noreply@github.com"
+          git checkout -B "$BRANCH"
+          git add "$STORE"
+          git commit -q -m "content: language-model data comments (data dev@${DEV_SHA}, main@${MAIN_SHA})"
+          git push --force origin "$BRANCH"
+
+          {
+            echo "Texts above the charts written by a language model for the facts that changed."
+            echo "They replace the template only after this PR is merged, and only while the facts stay the same."
+            echo
+            echo "Run: $RUN_URL (the artifact has every prompt and answer)."
+            echo
+            if [ -s "$RUNNER_TEMP/report.md" ]; then head -c 60000 "$RUNNER_TEMP/report.md"; fi
+          } > "$RUNNER_TEMP/body.md"
+
+          if [ -n "$pr" ]; then
+            # Without a new report (only carried-over texts) the description stays as it was.
+            if [ -s "$RUNNER_TEMP/report.md" ]; then gh pr edit "$pr" --body-file "$RUNNER_TEMP/body.md"; fi
+          else
+            gh pr create --base main --head "$BRANCH" \
+              --title "content: language-model data comments" --body-file "$RUNNER_TEMP/body.md"
+          fi

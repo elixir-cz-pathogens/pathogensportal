@@ -11,8 +11,9 @@ weight: 55
 - Model se volá **jen z GitHub Actions**, ne ze serveru a ne z prohlížeče návštěvníka.
 - **Nic, co model napíše, se nepublikuje samo.** Každý výstup přichází jako pull request do `main`
   a na web se dostane až po schválení člověkem.
-- Dnes je hotové napojení; zkušební workflow čeká na sloučení PR #103. První skutečné použití (texty ke grafům, viz níže)
-  se teprve staví.
+- První skutečné použití jsou **komentáře nad grafy** (`tools/llm_comments`, workflow
+  `llm-comments.yaml`, viz [Komentáře k datům](#komentáře-k-datům)). Zkušební workflow čeká na
+  sloučení PR #103.
 
 ## Jak je to zapojené
 
@@ -40,7 +41,7 @@ Je to stejná cesta, jakou už dnes chodí situační reporty: obsahový PR, ná
 |---|---|
 | Služba | e-INFRA CZ, AI-as-a-service provozovaná CERIT-SC; modely běží na jejich hardwaru v ČR |
 | Rozhraní | kompatibilní s OpenAI API (`/v1/models`, `/v1/chat/completions`), autorizace `Bearer` |
-| Model | `mistral-medium-3.5` (Mistral AI) |
+| Model | zkušební workflow: `mistral-medium-3.5` (Mistral AI); komentáře k datům: `kimi-k3.1-pro` (píše) a `glm-5.3` (kontroluje) |
 | Časový limit | 30 minut na jeden požadavek bez streamování |
 | Dokumentace | [katalog modelů](https://docs.cerit-sc.cz/en/docs/ai-as-a-service/llm-models), [API](https://docs.cerit-sc.cz/en/docs/ai-as-a-service/ai-api) |
 
@@ -129,39 +130,85 @@ print(response.choices[0].message.content)
 |---|---|
 | Klíč a prostředí `llm` | nastavené |
 | Zkušební workflow `llm-smoke.yaml` | připravený v PR #103 do `main`; po sloučení se spouští ručně |
+| Komentáře k datům (`llm-comments.yaml`, `tools/llm_comments`) | hotové; běží, jakmile workflow leží na `main` |
 | Kontejnery `llm-agent-be` a `mcp` | běží na stagingu, ale jsou to jen kostry s endpointem `/health`; model zatím nevolají |
 | Situační reporty (Ebola) | texty připravuje AI agent mimo infrastrukturu portálu; na portál přicházejí jako obsahové PR s náhledem a schvaluje je odborný recenzent |
 
-## První úkol: texty ke grafům
+## Komentáře k datům
 
-Cíl: jednou denně vzít čerstvá data grafů a nechat model přepsat doprovodný text na stránkách
-panelů (např. „Počet případů za poslední týden vzrostl o 12 %…“). Výstup je pull request do
-`main` se stejným schvalováním jako situační reporty.
+Nad grafy panelů je krátký komentář (shortcode `comment` a bloky `resp`, `genomics`, `isin`).
+`pathogensportal-db` ho skládá šablonou ze seznamu faktů (`scripts/facts.py`). Jazykový model
+z týchž faktů napíše čtivější text; šablona zůstává jako záloha.
 
-Postup:
+### Co se kdy volá
 
-1. Spustit zkušební workflow na `main` a ověřit, že je model dostupný.
-2. Vybrat jeden panel a napsat skript, který z jeho dat ve `frontend/static/data/charts/`
-   sestaví zadání a zapíše odpověď do stránky panelu (česky i anglicky — obsah webu je v obou
-   jazycích stejný).
-3. Workflow, který skript spustí a otevře pull request z větve `content/…`, aby vznikl náhled.
-4. Rozšířit na další panely, až recenzent první výstupy schválí.
+- Každý blok s komentářem má v datech **otisk faktů** `facts.sha` (SHA-256 z hodnot, faktů a
+  povinných faktů, prvních 16 znaků).
+- Workflow `llm-comments.yaml` běží po každém nasazení stagingu (tedy po každém obnovení dat na
+  `dev`), po změně dat na `main` a ručně. Čte data z `dev` i z `main`.
+- Model dostane **jen bloky, jejichž otisk ještě nemá text**. Beze změny dat se nic nevolá a nic
+  neplatí. Každý blok se píše česky i anglicky zvlášť.
 
-Pravidla pro výstup:
+### Smyčka pro jeden blok a jazyk
 
-- Model smí pracovat **jen s čísly, která jsou v datech grafu**. Žádná čísla „z hlavy“; skript
-  má ověřit, že každé číslo v textu je v datech.
-- Do zadání nepatří nic, co není veřejné: žádné klíče, hesla, data z databáze ani údaje
-  o lidech.
-- Každý PR uvádí model (`response.model`), datum dat a které panely mění.
+```
+fakta ─► vstupní kontrola (chybějící hodnoty, vložené pokyny) ─► neprojde: šablona
+  ▼
+generátor kimi-k3.1-pro píše věty se zástupnými znaky ({ili_now}); čísla dosadí kód
+  ▼
+strojová kontrola (čísla jen z faktů, povinné fakty, zakázaná slova, délka)
+  + nezávislý kontrolor glm-5.3 v novém volání bez historie
+  ▼
+nález? ─► oprava generátorem (nejvýš 2×) ─► znovu obě kontroly
+  ▼
+prošlo vším ─► text modelu · jinak ─► šablona
+```
 
-## Otevřené otázky před prvním nasazením
+Pravidla, zadání a kontroly jsou v `tools/llm_comments/pravidla.yaml` a `prompts/`. Jsou převzaté
+z měření v prosinci 2026: chyby ve zveřejněném textu měla šablona v 59 % textů, samotný generátor
+v 15 %, generátor s kontrolorem v 8 %. Bloky ISIN a e-surveillance v měření nebyly; mají pravidla
+stejného druhu (`bloky_portal`) a jejich první texty je třeba číst pozorně.
 
-- **Pod jakou identitou PR otevírat.** Pull request otevřený s `GITHUB_TOKEN` nespustí
-  kontroly ani náhled. Potřeba je GitHub App nebo samostatný účet; rozhodne se společně se
-  správcem.
+Modely jsou v kódu (`client.py`) přesným jménem, ne v proměnné `LLM_MODEL`: změřená je dvojice
+modelů a jejich nastavení. Změna modelu je změna kódu s novým měřením a domlouvá se se správcem.
+
+### Kde texty jsou a jak se dostanou na web
+
+- Texty jsou ve `frontend/static/data/llm/comments.json`, klíčem je otisk faktů. Do grafových JSON
+  se nezapisují: ty patří datové pipeline a každý běh je přepíše.
+- Workflow je zapíše na větev `content/llm-comments` a otevře nebo aktualizuje **pull request do
+  `main`** s přehledem: text modelu, šablona, nálezy kontrol. Záznam všech volání (zadání,
+  odpovědi, úvahy modelů) je v artefaktu běhu.
+- Na webu `static/js/pp-llm.js` nahradí šablonu textem modelu **jen tehdy, když otisk faktů
+  v aktuálním grafovém souboru přesně sedí**. Nová data s jinými fakty → zase šablona, dokud nový
+  text neprojde dalším PR. Štítek u komentáře ukazuje, kdo text napsal.
+- Staré texty, jejichž fakta už nejsou na `dev` ani na `main`, workflow ze souboru vyřadí.
+
+### Jak recenzovat PR
+
+Otevři náhled a u každého komentáře rozbal „Z čeho text vychází“. Čísla v textu pocházejí
+z faktů (dosazuje je kód); kontroluj význam: nic nepřidáno, žádné upozornění zeslabené, nic
+přehnaně jisté. Když text nesedí, smaž jeho záznam z `comments.json` v PR, nebo PR zavři; stránka
+pak ukáže šablonu.
+
+### Ručně a lokálně
+
+```bash
+pip install -r tools/llm_comments/requirements.txt
+python -m pytest -q tools/llm_comments                                    # bez sítě
+python -m tools.llm_comments plan --charts frontend/static/data/charts    # co by se psalo
+python -m tools.llm_comments run --fake --charts frontend/static/data/charts --store /tmp/c.json
+LLM_API_KEY=… python -m tools.llm_comments run --charts frontend/static/data/charts --store /tmp/c.json
+```
+
+## Otevřené otázky
+
+- **Pod jakou identitou PR otevírat.** Pull request otevřený s `GITHUB_TOKEN` nespustí kontroly
+  ani náhled. Workflow proto použije tajemství `LLM_PR_TOKEN` (GitHub App nebo účet robota
+  s právy contents a pull-requests), když existuje; bez něj je potřeba PR jednou zavřít a znovu
+  otevřít ručně. V nastavení repozitáře musí být povoleno „Allow GitHub Actions to create and
+  approve pull requests“. Když je nastavená proměnná `CONTENT_AUTHOR`, musí odpovídat identitě,
+  pod kterou PR vzniká, jinak se náhled nepostaví.
 - **Izolace agenta.** Pokud má model víc než psát text (spouštět nástroje, číst soubory),
-  potřebuje oddělené prostředí bez přístupu k síti, tajemstvím a databázi. Pro samotné texty
-  ke grafům stačí běh v GitHub Actions popsaný výše.
-- **Kde bude kód žít.** Jednoduchý skript ve workflow, nebo služba `llm-agent-be`. Pro první
-  úkol stačí skript.
+  potřebuje oddělené prostředí bez přístupu k síti, tajemstvím a databázi. Komentáře k datům
+  model jen píší; kód běží z `main`, z `dev` se čtou jen data.
