@@ -27,8 +27,8 @@ na zdroj nepodaří, datum kontroly se neposune.
 {{% /if-data %}}
 
 Zpracování může proběhnout dnes a přesto obsahovat data za starší období. Například otevřený
-export dat ISIN zatím končí prosincem 2025, takže [Signály](/signals/) vyhodnocují prosinec 2025,
-i když je údaj „Aktualizace“ novější. Jak často se mění jednotlivé zdroje, shrnuje stránka
+export dat ISIN zatím končí prosincem 2025, takže pohled Všechny nemoci na stránce
+[Signály](/signals/) vyhodnocuje prosinec 2025, i když je údaj „Aktualizace“ novější. Jak často se mění jednotlivé zdroje, shrnuje stránka
 [Aktuálnost dat](/docs/ctenari/aktualnost-dat/).
 
 ## Původ dat

@@ -18,4 +18,8 @@ Deployment to both servers runs the backend tests first; a failing test stops th
 
 After every merge into `main`, `main` is automatically merged back into `dev`.
 
+Chart data take their own path. The server pipeline commits them to `dev` by itself (commits
+"refresh generated data…"); they reach production only through a PR opened by the manually run
+workflow `release-data-candidate.yml`. Details in [Architecture](/en/docs/developers/architecture/).
+
 A detailed description of the workflows is in the repository in `.github/workflows/WORKFLOWS_GUIDE.md`.

@@ -5,7 +5,7 @@ description: "Virological surveillance of influenza and respiratory viruses in t
 image: "/images/cards/flu.webp"
 highlight: true
 tags: ["influenza", "RSV", "surveillance", "NIPH", "Czech Republic"]
-data_source: '<a href="https://szu.gov.cz/publikace-szu/data/akutni-respiracni-infekce-chripka/" target="_blank">NIPH — National Reference Laboratory for Influenza</a> · positivity: <a href="https://www.who.int/tools/flunet" target="_blank">WHO FluNet</a>, <a href="https://erviss.org/" target="_blank">ECDC ERVISS</a>'
+data_source: '<a href="https://szu.gov.cz/publikace-szu/data/akutni-respiracni-infekce-chripka/" target="_blank">NIPH — National Reference Laboratory for Influenza</a> · positivity: <a href="https://www.who.int/tools/flunet" target="_blank">WHO FluNet</a>, <a href="https://erviss.org/" target="_blank">ECDC ERVISS</a> · reported cases and hospitals: <a href="https://www.nzip.cz/data/2860-respiracni-infekce-denni-reporting-esurveillance-datovy-souhrn" target="_blank">ÚZIS e-surveillance</a>'
 update_from: "flu_weekly.json"
 update_read: "week"
 ---
@@ -47,7 +47,7 @@ The chart shows weekly detections in the running and the previous season; the ba
 
 ### Seasonal influenza overview
 
-Laboratory-confirmed influenza A and B cases across the seasons 2012/13–2025/26.
+Laboratory-confirmed influenza A and B cases across the seasons from 2012/13 to the current one.
 The decline in the 2020/21 and 2021/22 seasons coincides in time with the COVID-19
 countermeasures (masks, contact restrictions). The running season is updated
 continuously, so its column keeps growing during the winter.
@@ -61,7 +61,7 @@ continuously, so its column keeps growing during the winter.
 Laboratory detections by calendar week, from the NRL's weekly PDF reports —
 updated every week, including over the summer.
 
-{{< chart id="fluWeekly" src="/data/charts/flu_weekly.json" type="line" title="Weekly detections — season 2025/26" height="340" note="Absolute counts of laboratory detections per calendar week, whole country. Influenza A includes the H1N1pdm and H3N2 subtypes." >}}
+{{< chart id="fluWeekly" src="/data/charts/flu_weekly.json" type="line" title="Weekly detections — current season" height="340" note="Absolute counts of laboratory detections per calendar week, whole country. Influenza A includes the H1N1pdm and H3N2 subtypes." >}}
 
 ---
 
@@ -75,8 +75,8 @@ seasons to be compared.
 
 {{< chart id="fluPositivitySeasons" src="/data/charts/flu_positivity_seasons.json" type="line" title="Influenza positivity by week of the season" height="360" note="Share of specimens positive for influenza among those tested in the laboratory (non-sentinel system), in percent; each line is one season, the X axis runs from week 40 to week 20. Seasons from 2021/22 — before that, a few hundred hand-picked specimens were tested and the percentages are not comparable. Weeks with fewer than 30 specimens are not shown." >}}
 
-The weekly series shows the three main respiratory viruses side by side, each with its
-own number of specimens tested. Hover over a point or tap it to see how many specimens
+The weekly series shows the three main respiratory viruses side by side. Influenza and RSV are
+computed from the same specimens tested, SARS-CoV-2 had its own number of specimens. Hover over a point or tap it to see how many specimens
 the percentage comes from.
 
 {{< chart id="fluPositivityWeekly" src="/data/charts/flu_positivity_weekly.json" type="line" title="Weekly positivity — influenza, RSV, SARS-CoV-2" height="340" note="Share of positive specimens among those tested, in percent, whole country, ECDC ERVISS data. The series starts in week 1/2025, since when ERVISS continuously reports the number of specimens tested for RSV. SARS-CoV-2 ends in week 33/2026: from the following week a different number of tested specimens is reported and the figures do not continue the series. The last 2–3 weeks are missing until the laboratories report their results." >}}
@@ -111,13 +111,13 @@ Monitored pathogens:
 ### Further influenza resources
 
 - [SZÚ — current influenza/ARI reports](https://szu.gov.cz/publikace-szu/data/akutni-respiracni-infekce-chripka/)
-- [WHO FluNet — Europe](https://www.who.int/europe/emergencies/surveillance/flunet)
-- [ECDC — seasonal influenza surveillance](https://www.ecdc.europa.eu/en/seasonal-influenza/surveillance-and-disease-data)
+- [WHO FluNet](https://www.who.int/tools/flunet)
+- [ECDC — seasonal influenza](https://www.ecdc.europa.eu/en/seasonal-influenza)
 - [Influenza phylogeny (Nextstrain)](/en/dashboards/nextstrain-influenza/) — strain evolution and vaccine strain selection
 
 <p class="stat-source">
   Source: <a href="https://szu.gov.cz" target="_blank">SZÚ Prague</a> · NRL influenza ·
-  seasons 2012/13–2025/26 · category: laboratory detections (PCR/IF)
+  seasons from 2012/13 to the current one · category: laboratory detections (PCR/IF)
 </p>
 <p class="stat-source">
   Positivity: WHO, FluNet, 2026, data accessed at the latest dashboard refresh; underlying data provided by Czechia (<a href="https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions" target="_blank">WHO terms</a>) ·

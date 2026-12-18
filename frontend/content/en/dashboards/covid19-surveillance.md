@@ -84,10 +84,11 @@ or falling in recent weeks. Hover over or tap a point to see how many tests the 
 
 {{< comment src="/data/charts/covid_comments.json" block="positivity" >}}
 
-{{< chart id="covidTest" src="/data/charts/covid_testing.json" title="COVID-19 test positivity (%)" height="300"  note="Share of positive results among tests performed per calendar week, separately for PCR and antigen tests — each test type has its own denominator. Since mid-August 2026 only tens of PCR tests a week are reported, so PCR positivity fluctuates; weeks with fewer than 30 tests are not shown." period="page" >}}
+{{< chart id="covidTest" src="/data/charts/covid_testing.json" title="COVID-19 test positivity (%)" height="300"  note="Share of positive results among tests performed per calendar week, separately for PCR and antigen tests — each test type has its own denominator. Since mid-August 2026 far fewer PCR tests are reported than before (around 70 a week in late August, roughly 100–330 since September), so PCR positivity fluctuates; weeks with fewer than 30 tests are not shown." period="page" >}}
 
 Positivity in the laboratory surveillance of respiratory viruses according to the ECDC —
-SARS-CoV-2 next to influenza and RSV, each virus with its own number of specimens tested.
+SARS-CoV-2 next to influenza and RSV. Influenza and RSV are computed from the same specimens tested,
+SARS-CoV-2 had its own number of specimens.
 
 {{< chart id="covidPositivityErviss" src="/data/charts/flu_positivity_weekly.json" type="line" title="Weekly positivity — SARS-CoV-2, influenza, RSV" height="320" note="Share of positive specimens among those tested, in percent, whole country, ECDC ERVISS data. SARS-CoV-2 ends in week 33/2026: from the following week ERVISS reports a different number of tested specimens (the same as for influenza) and the figures do not continue the series." >}}
 

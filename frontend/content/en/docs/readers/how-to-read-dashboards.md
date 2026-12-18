@@ -26,8 +26,8 @@ When the source cannot be reached, the check date does not move.
 {{% /if-data %}}
 
 Processing can run today and still contain data for an older period. For example, the open ISIN
-data export currently ends in December 2025, so [Signals](/en/signals/) evaluate December 2025 even
-though the "Updated" date is more recent. How often each source changes is summarised on the page
+data export currently ends in December 2025, so the All diseases view on the [Signals](/en/signals/)
+page evaluates December 2025 even though the "Updated" date is more recent. How often each source changes is summarised on the page
 [Data freshness](/en/docs/readers/data-freshness/).
 
 ## Data origin

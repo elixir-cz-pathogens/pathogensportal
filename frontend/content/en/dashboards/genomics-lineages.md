@@ -30,9 +30,10 @@ with Czechia selected.
   European SARS-CoV-2 tree was last recomputed in October 2025. The date is therefore shown for
   each one separately.
 - **Avian influenza is a disease of birds** and falls under veterinary supervision, not under
-  the National Institute of Public Health. No Czech specimen in that tree comes from a human.
-- **Zero is a finding.** The measles and RSV trees are refreshed regularly and rest on fully
-  open data that anyone can contribute to.
+  the National Institute of Public Health. No Czech specimen with a known host in that tree comes from a human; for some
+  specimens the tree gives no host.
+- **Zero is a finding.** The RSV tree is refreshed continuously, the measles tree less often
+  (the date is shown with each tree); both rest on fully open data that anyone can contribute to.
 - The underlying data of the influenza, COVID-19 and avian influenza trees come from the GISAID
   database. Its terms forbid distributing the data or making them available through a separate
   portal, so only aggregate counts and a link are used; no sequences are downloaded.

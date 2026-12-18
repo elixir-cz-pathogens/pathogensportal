@@ -5,7 +5,7 @@ description: "Virologická surveillance chřipky a respiračních virů v Česk�
 image: "/images/cards/flu.webp"
 highlight: true
 tags: ["chřipka", "RSV", "surveillance", "SZÚ", "ČR"]
-data_source: '<a href="https://szu.gov.cz/publikace-szu/data/akutni-respiracni-infekce-chripka/" target="_blank">SZÚ — Národní referenční laboratoř pro chřipku</a> · pozitivita: <a href="https://www.who.int/tools/flunet" target="_blank">WHO FluNet</a>, <a href="https://erviss.org/" target="_blank">ECDC ERVISS</a>'
+data_source: '<a href="https://szu.gov.cz/publikace-szu/data/akutni-respiracni-infekce-chripka/" target="_blank">SZÚ — Národní referenční laboratoř pro chřipku</a> · pozitivita: <a href="https://www.who.int/tools/flunet" target="_blank">WHO FluNet</a>, <a href="https://erviss.org/" target="_blank">ECDC ERVISS</a> · hlášené případy a nemocnice: <a href="https://www.nzip.cz/data/2860-respiracni-infekce-denni-reporting-esurveillance-datovy-souhrn" target="_blank">ÚZIS e-surveillance</a>'
 update_from: "flu_weekly.json"
 update_read: "week"
 ---
@@ -46,7 +46,7 @@ Graf ukazuje týdenní záchyty v běžící a v minulé sezóně, pruhy pod ní
 
 ### Sezónní přehled chřipky
 
-Počet laboratorně potvrzených případů chřipky A a B napříč sezónami 2012/13–2025/26.
+Počet laboratorně potvrzených případů chřipky A a B napříč sezónami od 2012/13 po běžící sezónu.
 Pokles v sezónách 2020/21 a 2021/22 se časově shoduje s protiepidemickými opatřeními
 (roušky, omezení kontaktů). Běžící sezóna se doplňuje průběžně, její sloupec proto
 během zimy roste.
@@ -60,7 +60,7 @@ během zimy roste.
 Laboratorní záchyty po kalendářních týdnech, z týdenních PDF hlášení NRL —
 aktualizuje se každý týden včetně letního období.
 
-{{< chart id="fluWeekly" src="/data/charts/flu_weekly.json" type="line" title="Týdenní detekce — sezóna 2025/26" height="340" note="Absolutní počty laboratorních záchytů za kalendářní týden, celá ČR. Influenza A zahrnuje i subtypy H1N1pdm a H3N2." >}}
+{{< chart id="fluWeekly" src="/data/charts/flu_weekly.json" type="line" title="Týdenní detekce — běžící sezóna" height="340" note="Absolutní počty laboratorních záchytů za kalendářní týden, celá ČR. Influenza A zahrnuje i subtypy H1N1pdm a H3N2." >}}
 
 ---
 
@@ -73,8 +73,8 @@ mezi vyšetřenými vzorky, na objemu testování závisí méně, a umožňuje 
 
 {{< chart id="fluPositivitySeasons" src="/data/charts/flu_positivity_seasons.json" type="line" title="Pozitivita chřipky po týdnech sezóny" height="360" note="Podíl pozitivních na chřipku mezi laboratorně vyšetřenými vzorky (nesentinelový systém), v procentech; každá čára je jedna sezóna, osa X jde od týdne 40 do týdne 20. Sezóny od 2021/22 — dřív se vyšetřovaly stovky cíleně vybraných vzorků a procenta nejsou srovnatelná. Týden s méně než 30 vzorky se neuvádí." >}}
 
-Týdenní řada ukazuje tři hlavní respirační viry vedle sebe, každý s vlastním počtem
-vyšetřených vzorků. Po najetí myší nebo klepnutí na bod se zobrazí, z kolika vzorků procento vzniklo.
+Týdenní řada ukazuje tři hlavní respirační viry vedle sebe. Chřipka a RSV se počítají ze
+stejných vyšetřených vzorků, SARS-CoV-2 měl vlastní počet vzorků. Po najetí myší nebo klepnutí na bod se zobrazí, z kolika vzorků procento vzniklo.
 
 {{< chart id="fluPositivityWeekly" src="/data/charts/flu_positivity_weekly.json" type="line" title="Týdenní pozitivita — chřipka, RSV, SARS-CoV-2" height="340" note="Podíl pozitivních mezi vyšetřenými vzorky v procentech, celá ČR, data ECDC ERVISS. Řada začíná 1/2025, od kdy ERVISS souvisle uvádí počet vzorků vyšetřených na RSV. SARS-CoV-2 končí týdnem 33/2026: od dalšího týdne se hlásí jiný počet vyšetřených a čísla na řadu nenavazují. Poslední 2–3 týdny chybějí, dokud laboratoře nenahlásí výsledky." >}}
 
@@ -107,13 +107,13 @@ Sledované patogeny:
 ### Další zdroje k chřipce
 
 - [SZÚ — aktuální zprávy chřipka/ARI](https://szu.gov.cz/publikace-szu/data/akutni-respiracni-infekce-chripka/)
-- [WHO FluNet — Evropa](https://www.who.int/europe/emergencies/surveillance/flunet)
-- [ECDC — surveillance sezónní chřipky](https://www.ecdc.europa.eu/en/seasonal-influenza/surveillance-and-disease-data)
+- [WHO FluNet](https://www.who.int/tools/flunet)
+- [ECDC — sezónní chřipka](https://www.ecdc.europa.eu/en/seasonal-influenza)
 - [Fylogeneze chřipky (Nextstrain)](/dashboards/nextstrain-influenza/) — evoluce kmenů a výběr vakcinačních kmenů
 
 <p class="stat-source">
   Zdroj: <a href="https://szu.gov.cz" target="_blank">SZÚ Praha</a> · NRL chřipka ·
-  sezóny 2012/13–2025/26 · kategorie: laboratorní detekce (PCR/IF)
+  sezóny od 2012/13 po běžící · kategorie: laboratorní detekce (PCR/IF)
 </p>
 <p class="stat-source">
   Pozitivita: WHO, FluNet, 2026, data stažena při posledním obnovení panelu; podkladová data poskytla Česká republika (<a href="https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions" target="_blank">podmínky WHO</a>) ·

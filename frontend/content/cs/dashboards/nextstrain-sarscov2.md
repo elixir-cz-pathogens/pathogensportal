@@ -6,11 +6,14 @@ image: "/images/cards/covid.webp"
 highlight: false
 tags: ["SARS-CoV-2", "genomika", "fylogeneze", "Nextstrain"]
 data_source: '<a href="https://nextstrain.org" target="_blank">Nextstrain</a> · sekvence z <a href="https://gisaid.org" target="_blank">GISAID</a>'
-update_freq: "Denně (Nextstrain server)"
+update_freq: "Nepravidelně (Nextstrain server)"
 redirect_url: "https://nextstrain.org/ncov/gisaid/europe"
 ---
 
 Tento panel otevírá **Nextstrain**, široce používanou platformu pro průběžnou fylogenetickou analýzu patogenů. Nextstrain je open-source projekt, který založili Trevor Bedford (Fred Hutch) a Richard Neher (Univerzita v Basileji).
+
+Evropský strom z dat GISAID Nextstrain v poslední době obnovuje jen občas. Kdy naposledy,
+ukazuje stránka [Linie ve stromech příbuznosti](/dashboards/genomics-lineages/).
 
 ### Co Nextstrain zobrazuje
 

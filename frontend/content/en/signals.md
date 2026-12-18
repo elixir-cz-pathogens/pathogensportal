@@ -13,7 +13,7 @@ description: "Automated screening of 1,200+ notified infectious disease time ser
 image: "/images/cards/signals.svg"
 highlight: true
 tags: ["anomaly detection", "surveillance", "early warning", "ÚZIS", "statistics"]
-data_source: '<a href="https://datanzis.uzis.gov.cz" target="_blank">ÚZIS CZ — ISIN Open Data (CC BY 4.0)</a>'
+data_source: '<a href="https://datanzis.uzis.gov.cz" target="_blank">ÚZIS CZ — ISIN Open Data (CC BY 4.0)</a> · this-year view: <a href="https://www.nzip.cz/data/2620-infekcni-nemoci-mezirocni-srovnani-datovy-souhrn" target="_blank">ÚZIS CZ — weekly data summary</a>'
 # The date of the last run comes from generated_at in this JSON, not from here.
 update_from: "anomaly_signals.json"
 update_read: "stamp"
@@ -43,8 +43,9 @@ The new EWS reporting does not affect all diseases the same way, and they are tr
 - **Reports only moved.** Doctors and laboratories report the same cases through the new route and
   the total stayed at the level of previous years (salmonellosis, campylobacteriosis, chickenpox).
   These diseases are evaluated as before.
-- **EWS captured cases that used to go unreported.** There are two to five times more reported
-  cases than in previous years without more people being ill (shingles, Lyme disease,
+- **EWS captured cases that used to go unreported.** There are tens of percent to several times more
+  reported cases than in previous years, mainly because of the new way of reporting, not because more
+  people are ill (shingles, Lyme disease,
   mononucleosis, scabies). They cannot be compared with previous years and are not evaluated; the
   tile shows only the trend.
 - **The level rose and EWS is a minority.** The rise may be an epidemic or the new channel; a signal
@@ -58,11 +59,15 @@ Which case a disease belongs to is computed from the data again every month. Mon
 Monthly counts here are sums of weeks; a week across two months is split by working days. They
 usually differ from the official monthly counts by 1–2 %. In 2026, 1–10 % of the records also lack a
 region, so the regional series are slightly lower than reality; the national ones are complete.
+
+<p class="stat-source">
+  This-year view: Šanca O., Májek T., Davidová H., Rázková K., Klimeš D., Kubát J., Blaha M., Jarkovský J. Meziroční srovnání počtu infekčních nemocí po týdnech v ČR. Národní zdravotnický informační portál [online]. Praha: Ministerstvo zdravotnictví ČR a Ústav zdravotnických informací a statistiky ČR, 2026. Dostupné z: <a href="https://www.nzip.cz/data/2620-infekcni-nemoci-mezirocni-srovnani-datovy-souhrn" target="_blank">https://www.nzip.cz/data/2620-infekcni-nemoci-mezirocni-srovnani-datovy-souhrn</a>. ISSN 2695-0340. The source states no licence; its terms apply. Modifications: monthly totals from weeks and signal detection computed by the portal.
+</p>
 {{% view-end %}}
 {{% /if-data %}}
 
 {{% view id="vsechny" title="All diseases: open ISIN data" %}}
-The open ISIN data form more than **1,200 time series** (114 diagnoses × 14 regions plus national
+The open ISIN data form more than <strong>1,200 time series</strong> (114 diagnoses × 14 regions plus national
 totals). They are refreshed once a year, so the month evaluated here is the last one they contain.
 
 {{< signals-period src="/data/charts/anomaly_signals.json" >}}
@@ -89,8 +94,8 @@ Example (evaluation for 12/2025): hepatitis A in the South Moravian Region. It u
 ### The new reporting channel: why some signals "cannot be decided"
 
 Since July 2025 ÚZIS has also accepted cases through a new route, EWS notifications. For some
-diseases most cases now arrive this way (as of 12/2025): 62% for herpes zoster, 59% for Lyme
-borreliosis ("other spirochaetal infections"), 51% for infectious mononucleosis. The number of
+diseases most cases now arrive this way (in December 2025): about 84% for herpes zoster, 59% for Lyme
+borreliosis ("other spirochaetal infections"), 73% for infectious mononucleosis. The number of
 reported cases has jumped as a result, **without this necessarily reflecting a higher occurrence of
 the disease**.
 

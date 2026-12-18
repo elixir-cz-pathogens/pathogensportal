@@ -16,7 +16,7 @@ weight: 10
 ## Data flow
 
 ```
-sources (ÚZIS, SZÚ, Ministry of Health, WHO, ECDC, Czech Statistical Office)
+sources (ÚZIS, SZÚ, Ministry of Health, WHO, ECDC, Czech Statistical Office, ENA, NCBI, Nextstrain)
   → pathogensportal-db: download, checks, processing
   → JSON files in frontend/static/data/charts/ (part of the website repository)
   → Hugo builds a static website
@@ -26,6 +26,17 @@ sources (ÚZIS, SZÚ, Ministry of Health, WHO, ECDC, Czech Statistical Office)
 The website is **static**: the chart data are JSON files right in the website repository, and the
 site works without any backend at all. New data reach the website as changes in the repository;
 the site is then rebuilt and deployed.
+
+The staging and production websites get their data in two different ways:
+
+- **Staging (branch `dev`):** every push to the `dev` branch of `pathogensportal-db` starts the data
+  pipeline on the server (workflow `trigger-datapipeline.yml`), and the server also runs it on its
+  own schedule. The pipeline uses the current `dev` branch, not the submodule, and commits new
+  data to the website's `dev` branch (commits "refresh generated data from pathogensportal-db@…").
+- **Production (branch `main`):** data are refreshed only by hand, with the workflow
+  `release-data-candidate.yml`. It regenerates the data from the latest release of
+  `pathogensportal-db` and opens a PR to `main`. Production can therefore have data weeks older
+  than staging.
 
 ## Backend
 

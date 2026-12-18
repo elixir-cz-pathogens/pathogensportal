@@ -178,8 +178,8 @@
   grain: { cs: "den; podle sady věk, kraj, stav očkování", en: "day; by dataset age, region, vaccination status" }
   frequency: { cs: "denně", en: "daily" }
   limits:
-    cs: "Testovací strategie se v čase měnila, takže počty případů z různých období nejsou srovnatelné. Část sad je archivní. Od poloviny srpna 2026 se hlásí jen desítky PCR testů týdně; většina pozitivních případů pochází z antigenních testů."
-    en: "Testing strategy changed over time, so case counts from different periods are not comparable. Some datasets are archival. Since mid-August 2026 only tens of PCR tests a week are reported; most positive cases come from antigen tests."
+    cs: "Testovací strategie se v čase měnila, takže počty případů z různých období nejsou srovnatelné. Část sad je archivní. Od poloviny srpna 2026 se hlásí mnohem méně PCR testů než dřív (koncem srpna kolem 70 týdně, od září zhruba 100–330); většina pozitivních případů pochází z antigenních testů."
+    en: "Testing strategy changed over time, so case counts from different periods are not comparable. Some datasets are archival. Since mid-August 2026 far fewer PCR tests are reported than before (around 70 a week in late August, roughly 100–330 since September); most positive cases come from antigen tests."
   pages: ["/dashboards/covid19-surveillance", "/dashboards/covid-demographics"]
 
 - id: szu-respiratory
@@ -349,8 +349,8 @@
   url: "https://nextstrain.org/"
   download: "https://data.nextstrain.org/"
   licence:
-    name: { cs: "kód AGPL, snímky CC BY 4.0; podkladová data podle jednotlivých stromů", en: "code AGPL, screenshots CC BY 4.0; underlying data per individual tree" }
-    url: "https://nextstrain.org/terms"
+    name: { cs: "kód AGPL-3.0 nebo MIT, snímky CC BY 4.0; podkladová data podle jednotlivých stromů", en: "code AGPL-3.0 or MIT, screenshots CC BY 4.0; underlying data per individual tree" }
+    url: "https://docs.nextstrain.org/en/latest/learn/about-nextstrain.html"
     note:
       cs: "Stromy chřipky, covidu a ptačí chřipky stojí na datech z GISAID, jehož podmínky zakazují data šířit a zpřístupňovat přes jiný portál. Portál proto přebírá jen souhrnné počty českých kmenů a odkaz; sekvence nestahuje."
       en: "The influenza, COVID-19 and avian influenza trees rest on GISAID data, whose terms forbid distributing the data or making them available through a separate portal. The portal therefore takes only aggregate counts of Czech strains and a link; it downloads no sequences."

@@ -11,7 +11,7 @@ weight: 55
 - Model se volá **jen z GitHub Actions**, ne ze serveru a ne z prohlížeče návštěvníka.
 - **Nic, co model napíše, se nepublikuje samo.** Každý výstup přichází jako pull request do `main`
   a na web se dostane až po schválení člověkem.
-- Dnes je hotové napojení a zkušební workflow. První skutečné použití (texty ke grafům, viz níže)
+- Dnes je hotové napojení; zkušební workflow čeká na sloučení PR #103. První skutečné použití (texty ke grafům, viz níže)
   se teprve staví.
 
 ## Jak je to zapojené
