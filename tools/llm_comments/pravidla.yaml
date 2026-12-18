@@ -551,12 +551,14 @@ bloky_portal:
         - "Když FAKTA uvádějí, že část záznamů vznikla z hlášení EWS, napiš i to, že nárůst proti předchozím rokům může být změnou hlášení, ne vyšší nemocností."
         - "Počet hlášených případů a počet na 100 tis. obyvatel jsou různé veličiny; nesrovnávej je mezi sebou."
         - "Názvy diagnóz, krajů a věkových skupin piš jen zástupným znakem."
+        - "Hodnota s počtem často končí slovy „hlášených případů“ a nesmí se skloňovat: piš ji za dvojtečku nebo do závorky, nikdy za předložku („s“, „o“, „k“) ani za slovo „počet“."
         - "Rozdíly mezi kraji ani mezi věkovými skupinami nevysvětluj; příčiny ve FAKTECH nejsou."
       en:
         - "The figures are reported cases; do not present them as the number of everyone who fell ill."
         - "When the FACTS state that part of the records came from EWS reporting, also say that an increase over previous years may be a change in reporting, not more illness."
         - "The number of reported cases and the number per 100,000 population are different quantities; do not compare them with each other."
         - "Write the names of diagnoses, regions and age groups only as a placeholder."
+        - "Values with a count often already end with the words \"reported cases\": do not repeat \"reported\" or \"cases\" next to them."
         - "Do not explain differences between regions or between age groups; the FACTS contain no causes."
     pojmy:
       cs:
@@ -588,11 +590,15 @@ bloky_portal:
         - "Poslední čtyři týdny a čtyři týdny před nimi srovnej jen oběma čísly z FAKT; nárůst ani pokles vlastními slovy nepopisuj a nic nepočítej."
         - "Upozornění na hlášení EWS uveď celé: kolik záznamů z něj vzniklo a že počty proto nelze srovnávat s předchozími roky."
         - "Název diagnózy a týden piš jen zástupným znakem."
+        - "Hodnota {name} začíná velkým písmenem: dej ji na začátek věty, např. „{name}: …“."
+        - "Hodnota s počtem často končí slovy „hlášených případů“ a nesmí se skloňovat: piš ji za dvojtečku nebo do závorky, nikdy za předložku („s“, „o“, „k“) ani za slovo „počet“."
       en:
         - "The figures are reported cases; do not present them as the number of everyone who fell ill."
         - "Compare the last four weeks with the four weeks before them only by giving both numbers from the FACTS; do not describe an increase or decrease in your own words and calculate nothing."
         - "Give the caveat about EWS reporting in full: how many records came from it and that the numbers therefore cannot be compared with previous years."
         - "Write the name of the diagnosis and the week only as a placeholder."
+        - "The value {name} starts with a capital letter: put it at the start of a sentence, e.g. \"{name}: …\"."
+        - "Values with a count often already end with the words \"reported cases\": do not repeat \"reported\" or \"cases\" next to them."
     pojmy:
       cs:
         - "hlášené případy: onemocnění, která lékaři nebo laboratoře nahlásili; skutečný počet nemocných může být jiný."
@@ -618,11 +624,15 @@ bloky_portal:
     pravidla:
       cs:
         - "Chřipku, covid-19 a RSV uváděj každou zvlášť s jejími čísly; nesčítej je a nepočítej rozdíly ani podíly."
+        - "Neříkej, že jedna skupina je součástí jiné („z toho“, „včetně“), když to FAKTA neříkají."
+        - "K číslům nepřidávej přívlastky, které ve FAKTECH nejsou (např. „potvrzené“, „laboratorně ověřené“)."
         - "Hlášené případy, lidé v nemocnici, nově přijatí a podané dávky jsou různé veličiny; neslučuj je."
         - "Srovnání s předchozím týdnem uveď jen tak, jak je ve FAKTECH: obě čísla i období."
         - "Když FAKTA říkají, že se poslední týden u zdroje může ještě doplnit, napiš to."
       en:
         - "Give influenza, COVID-19 and RSV each separately with their own figures; do not add them up and do not calculate differences or shares."
+        - "Do not say that one group is part of another (\"of which\", \"including\") unless the FACTS say so."
+        - "Do not add qualifiers to the figures that are not in the FACTS (e.g. \"confirmed\", \"laboratory-verified\")."
         - "Reported cases, people in hospital, new admissions and administered doses are different quantities; do not merge them."
         - "Give the comparison with the previous week only as it is in the FACTS: both figures and both periods."
         - "When the FACTS say that the last week may still be completed at the source, say so."
