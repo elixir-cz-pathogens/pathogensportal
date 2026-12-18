@@ -178,8 +178,8 @@
   grain: { cs: "den; podle sady věk, kraj, stav očkování", en: "day; by dataset age, region, vaccination status" }
   frequency: { cs: "denně", en: "daily" }
   limits:
-    cs: "Testovací strategie se v čase měnila, takže počty případů z různých období nejsou srovnatelné. Část sad je archivní. Od poloviny srpna 2026 se hlásí jen desítky PCR testů týdně; většina pozitivních případů pochází z antigenních testů."
-    en: "Testing strategy changed over time, so case counts from different periods are not comparable. Some datasets are archival. Since mid-August 2026 only tens of PCR tests a week are reported; most positive cases come from antigen tests."
+    cs: "Testovací strategie se v čase měnila, takže počty případů z různých období nejsou srovnatelné. Část sad je archivní. Od poloviny srpna 2026 se hlásí mnohem méně PCR testů než dřív (koncem srpna kolem 70 týdně, od září zhruba 100–330); většina pozitivních případů pochází z antigenních testů."
+    en: "Testing strategy changed over time, so case counts from different periods are not comparable. Some datasets are archival. Since mid-August 2026 far fewer PCR tests are reported than before (around 70 a week in late August, roughly 100–330 since September); most positive cases come from antigen tests."
   pages: ["/dashboards/covid19-surveillance", "/dashboards/covid-demographics"]
 
 - id: szu-respiratory

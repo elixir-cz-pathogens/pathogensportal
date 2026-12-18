@@ -84,7 +84,7 @@ or falling in recent weeks. Hover over or tap a point to see how many tests the 
 
 {{< comment src="/data/charts/covid_comments.json" block="positivity" >}}
 
-{{< chart id="covidTest" src="/data/charts/covid_testing.json" title="COVID-19 test positivity (%)" height="300"  note="Share of positive results among tests performed per calendar week, separately for PCR and antigen tests — each test type has its own denominator. Since mid-August 2026 only tens of PCR tests a week are reported, so PCR positivity fluctuates; weeks with fewer than 30 tests are not shown." period="page" >}}
+{{< chart id="covidTest" src="/data/charts/covid_testing.json" title="COVID-19 test positivity (%)" height="300"  note="Share of positive results among tests performed per calendar week, separately for PCR and antigen tests — each test type has its own denominator. Since mid-August 2026 far fewer PCR tests are reported than before (around 70 a week in late August, roughly 100–330 since September), so PCR positivity fluctuates; weeks with fewer than 30 tests are not shown." period="page" >}}
 
 Positivity in the laboratory surveillance of respiratory viruses according to the ECDC —
 SARS-CoV-2 next to influenza and RSV, each virus with its own number of specimens tested.

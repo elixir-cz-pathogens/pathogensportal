@@ -82,7 +82,7 @@ Po najetí myší nebo klepnutí na bod se zobrazí, z kolika testů procento vz
 
 {{< comment src="/data/charts/covid_comments.json" block="positivity" >}}
 
-{{< chart id="covidTest" src="/data/charts/covid_testing.json" title="Pozitivita testů na covid-19 (%)" height="300"  note="Podíl pozitivních mezi provedenými testy za kalendářní týden, zvlášť pro PCR a antigenní testy — každý typ testu má vlastní jmenovatel. Od poloviny srpna 2026 se hlásí jen desítky PCR testů týdně, pozitivita PCR je proto rozkolísaná; týden s méně než 30 testy se neuvádí." period="page" >}}
+{{< chart id="covidTest" src="/data/charts/covid_testing.json" title="Pozitivita testů na covid-19 (%)" height="300"  note="Podíl pozitivních mezi provedenými testy za kalendářní týden, zvlášť pro PCR a antigenní testy — každý typ testu má vlastní jmenovatel. Od poloviny srpna 2026 se hlásí mnohem méně PCR testů než dřív (koncem srpna kolem 70 týdně, od září zhruba 100–330), pozitivita PCR je proto rozkolísaná; týden s méně než 30 testy se neuvádí." period="page" >}}
 
 Pozitivita v laboratorní surveillance respiračních virů podle ECDC — SARS-CoV-2 vedle
 chřipky a RSV, každý virus s vlastním počtem vyšetřených vzorků.

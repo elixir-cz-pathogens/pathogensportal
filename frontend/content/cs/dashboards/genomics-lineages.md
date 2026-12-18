@@ -27,9 +27,10 @@ přepočítán. Odkaz u každého stromu vede rovnou na pohled s vybraným Česk
 - **Stáří stromu je u každého jiné.** Chřipkové stromy se přepočítávají denně až týdně,
   evropský strom SARS-CoV-2 naposledy v říjnu 2025. Datum je proto uvedené u každého zvlášť.
 - **Ptačí chřipka je nákaza ptáků** a spadá pod veterinární dozor, ne pod SZÚ. Žádný český
-  vzorek v tom stromu není od člověka.
-- **Nula je zjištění.** Spalničkový i RSV strom se obnovují pravidelně a stojí na zcela
-  otevřených datech, do kterých může přispět kdokoli.
+  vzorek se známým hostitelem v tom stromu není od člověka; u části vzorků hostitel ve stromu
+  uvedený není.
+- **Nula je zjištění.** RSV strom se obnovuje průběžně, spalničkový méně často (datum je
+  u stromu); oba stojí na zcela otevřených datech, do kterých může přispět kdokoli.
 - Podkladová data stromů chřipky, covidu a ptačí chřipky pocházejí z databáze GISAID. Její
   podmínky zakazují data šířit a zpřístupňovat přes jiný portál, proto se z nich přebírají
   jen souhrnné počty a odkaz; sekvence se nestahují.
