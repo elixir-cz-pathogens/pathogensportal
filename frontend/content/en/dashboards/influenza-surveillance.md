@@ -47,7 +47,7 @@ The chart shows weekly detections in the running and the previous season; the ba
 
 ### Seasonal influenza overview
 
-Laboratory-confirmed influenza A and B cases across the seasons 2012/13–2025/26.
+Laboratory-confirmed influenza A and B cases across the seasons from 2012/13 to the current one.
 The decline in the 2020/21 and 2021/22 seasons coincides in time with the COVID-19
 countermeasures (masks, contact restrictions). The running season is updated
 continuously, so its column keeps growing during the winter.
@@ -61,7 +61,7 @@ continuously, so its column keeps growing during the winter.
 Laboratory detections by calendar week, from the NRL's weekly PDF reports —
 updated every week, including over the summer.
 
-{{< chart id="fluWeekly" src="/data/charts/flu_weekly.json" type="line" title="Weekly detections — season 2025/26" height="340" note="Absolute counts of laboratory detections per calendar week, whole country. Influenza A includes the H1N1pdm and H3N2 subtypes." >}}
+{{< chart id="fluWeekly" src="/data/charts/flu_weekly.json" type="line" title="Weekly detections — current season" height="340" note="Absolute counts of laboratory detections per calendar week, whole country. Influenza A includes the H1N1pdm and H3N2 subtypes." >}}
 
 ---
 
@@ -117,7 +117,7 @@ Monitored pathogens:
 
 <p class="stat-source">
   Source: <a href="https://szu.gov.cz" target="_blank">SZÚ Prague</a> · NRL influenza ·
-  seasons 2012/13–2025/26 · category: laboratory detections (PCR/IF)
+  seasons from 2012/13 to the current one · category: laboratory detections (PCR/IF)
 </p>
 <p class="stat-source">
   Positivity: WHO, FluNet, 2026, data accessed at the latest dashboard refresh; underlying data provided by Czechia (<a href="https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions" target="_blank">WHO terms</a>) ·

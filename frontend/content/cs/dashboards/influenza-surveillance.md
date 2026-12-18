@@ -46,7 +46,7 @@ Graf ukazuje týdenní záchyty v běžící a v minulé sezóně, pruhy pod ní
 
 ### Sezónní přehled chřipky
 
-Počet laboratorně potvrzených případů chřipky A a B napříč sezónami 2012/13–2025/26.
+Počet laboratorně potvrzených případů chřipky A a B napříč sezónami od 2012/13 po běžící sezónu.
 Pokles v sezónách 2020/21 a 2021/22 se časově shoduje s protiepidemickými opatřeními
 (roušky, omezení kontaktů). Běžící sezóna se doplňuje průběžně, její sloupec proto
 během zimy roste.
@@ -60,7 +60,7 @@ během zimy roste.
 Laboratorní záchyty po kalendářních týdnech, z týdenních PDF hlášení NRL —
 aktualizuje se každý týden včetně letního období.
 
-{{< chart id="fluWeekly" src="/data/charts/flu_weekly.json" type="line" title="Týdenní detekce — sezóna 2025/26" height="340" note="Absolutní počty laboratorních záchytů za kalendářní týden, celá ČR. Influenza A zahrnuje i subtypy H1N1pdm a H3N2." >}}
+{{< chart id="fluWeekly" src="/data/charts/flu_weekly.json" type="line" title="Týdenní detekce — běžící sezóna" height="340" note="Absolutní počty laboratorních záchytů za kalendářní týden, celá ČR. Influenza A zahrnuje i subtypy H1N1pdm a H3N2." >}}
 
 ---
 
@@ -113,7 +113,7 @@ Sledované patogeny:
 
 <p class="stat-source">
   Zdroj: <a href="https://szu.gov.cz" target="_blank">SZÚ Praha</a> · NRL chřipka ·
-  sezóny 2012/13–2025/26 · kategorie: laboratorní detekce (PCR/IF)
+  sezóny od 2012/13 po běžící · kategorie: laboratorní detekce (PCR/IF)
 </p>
 <p class="stat-source">
   Pozitivita: WHO, FluNet, 2026, data stažena při posledním obnovení panelu; podkladová data poskytla Česká republika (<a href="https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions" target="_blank">podmínky WHO</a>) ·

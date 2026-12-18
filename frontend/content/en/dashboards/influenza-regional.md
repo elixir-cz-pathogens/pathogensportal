@@ -13,11 +13,11 @@ update_read: "week"
 ### Season totals by region
 
 Summary of laboratory tests for respiratory viruses by region for the running
-season (since calendar week 40/2025). Prague and Central Bohemia share
+season (since calendar week 40). Prague and Central Bohemia share
 virological laboratories and report jointly; the Zlín region has no separate virological
 laboratory in the reports.
 
-{{< chart id="fluRegionalOverview" src="/data/charts/flu_regional_overview.json" type="bar" title="Laboratory tests by region — season 2025/26" height="420" note="Absolute counts per season: positive detections and samples tested. Regional differences mainly reflect laboratory capacity, not just disease occurrence." >}}
+{{< chart id="fluRegionalOverview" src="/data/charts/flu_regional_overview.json" type="bar" title="Laboratory tests by region — current season" height="420" note="Absolute counts per season: positive detections and samples tested. Regional differences mainly reflect laboratory capacity, not just disease occurrence." >}}
 
 ---
 
@@ -26,7 +26,7 @@ laboratory in the reports.
 Positive detections by calendar week in the six regions with the highest totals.
 Data accrue every week, including over the summer.
 
-{{< chart id="fluRegionalWeekly" src="/data/charts/flu_regional_weekly.json" type="line" title="Positive detections by week — season 2025/26" height="380" note="Absolute counts of positive laboratory tests per calendar week. Not adjusted for population or for the number of samples tested." >}}
+{{< chart id="fluRegionalWeekly" src="/data/charts/flu_regional_weekly.json" type="line" title="Positive detections by week — current season" height="380" note="Absolute counts of positive laboratory tests per calendar week. Not adjusted for population or for the number of samples tested." >}}
 
 ---
 
@@ -34,10 +34,10 @@ Data accrue every week, including over the summer.
 
 Every week the SZÚ website publishes a report (PDF) with laboratory results by virological
 site. The figures are taken over from these reports automatically and assembled into a time
-series. Published reports are not corrected retrospectively, so the values taken over do not
-change afterwards. They are checked against the cumulative totals given in the report.
+series. SZÚ occasionally publishes a corrected table for a past week (on 16 November 2026, for
+example, week 45 again); the corrected table replaces the earlier figures, so past weeks can change. They are checked against the cumulative totals given in the report.
 
 <p class="stat-source">
   Source: <a href="https://szu.gov.cz/publikace-szu/data/akutni-respiracni-infekce-chripka/" target="_blank">SZÚ — weekly ARI/influenza reports</a> ·
-  laboratory tests (PCR/IF) · season 2025/26, since week 40/2025
+  laboratory tests (PCR/IF) · current season, since week 40
 </p>
