@@ -31,8 +31,9 @@ evaluated there once ÚZIS publishes further data.
 {{< /faq >}}
 
 {{< faq q="May I use the data and charts in a publication or presentation?" >}}
-Yes. The portal's texts and processed data are under the CC BY 4.0 licence; data taken over from
-elsewhere are under the licence of the original source. Details are on the page
+Yes, with attribution. The portal's texts and processed data are under the CC BY 4.0 licence, except
+charts from sources with restrictive or unstated terms (e.g. SZÚ, ÚZIS data summaries, WHO), where the
+source's terms apply; data taken over from elsewhere are under the licence of the original source. Details are on the page
 [Downloads and licences](/en/docs/readers/downloads-and-licences/).
 {{< /faq >}}
 

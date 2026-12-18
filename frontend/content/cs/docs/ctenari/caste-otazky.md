@@ -30,8 +30,9 @@ vyhodnotí, až ÚZIS zveřejní další data.
 {{< /faq >}}
 
 {{< faq q="Mohu data a grafy použít v publikaci nebo prezentaci?" >}}
-Ano. Texty a zpracovaná data portálu jsou pod licencí CC BY 4.0; převzatá data mají licenci
-původního zdroje. Podrobnosti jsou na stránce [Stažení dat a licence](/docs/ctenari/citace-a-data/).
+Ano, s uvedením zdroje. Texty a zpracovaná data portálu jsou pod licencí CC BY 4.0, kromě grafů
+ze zdrojů s omezujícími nebo neuvedenými podmínkami (např. SZÚ, datové souhrny ÚZIS, WHO), kde
+platí podmínky zdroje; převzatá data mají licenci původního zdroje. Podrobnosti jsou na stránce [Stažení dat a licence](/docs/ctenari/citace-a-data/).
 {{< /faq >}}
 
 {{< faq q="Proč jsou u chřipky Praha a Středočeský kraj spolu?" >}}

@@ -24,11 +24,13 @@ the source's value applies. Please [report](#report-an-error) the difference.
 ## Licence
 
 - **Texts, charts and processing on the portal:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) —
-  they may be shared and adapted provided the author, the licence and any changes are indicated.
+  they may be shared and adapted provided the author, the licence and any changes are indicated. This
+  does not apply to charts and series from sources that do not allow free reuse or state no licence
+  (e.g. SZÚ, ÚZIS data summaries, WHO); for those the terms of the source listed in the catalogue apply.
 - **Source data:** the licence of the original source applies, as listed in the catalogue. Where
   the source states none, the catalogue says so explicitly. Terms of further use must be checked
   with the provider.
-- **Code:** [MIT](https://opensource.org/license/mit) licence; all of the portal's source code is public in the
+- **Code:** [MIT](https://opensource.org/license/mit) licence; the source code of the website and of the data processing is public in the
   [elixir-cz-pathogens organisation on GitHub](https://github.com/elixir-cz-pathogens).
 
 ## Machine-readable data
@@ -60,14 +62,16 @@ influenza season intensity thresholds from WHO and ECDC data) are left out until
 settled; they stay available on the portal under the terms of the source.
 
 Data taken over from elsewhere are **not** in this catalogue. Their originators (ÚZIS, SZÚ, the
-Ministry of Health, the Czech Statistical Office, WHO, ECDC) publish them, and they can be found in
-the [Czech National Open Data Catalogue](https://data.gov.cz); the portal links to them in the
-overview above.
+Ministry of Health, the Czech Statistical Office, WHO, ECDC) publish them; Czech open datasets can be found in
+the [Czech National Open Data Catalogue](https://data.gov.cz), the others on the originators' websites. The portal links
+to them in the overview above.
 
 {{% if-intake %}}
 ## Provide data {#provide-data}
 
-The portal also accepts data directly from institutions: aggregated CSV files without personal data. [Contribute data](/en/about/contribute/).
+We are preparing to accept data directly from institutions: aggregated CSV files without personal
+data. The feature is still in a pilot version and we are currently not accepting data.
+[More about contributing](/en/about/contribute/).
 {{% /if-intake %}}
 
 ## Report an error {#report-an-error}

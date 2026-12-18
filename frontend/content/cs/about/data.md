@@ -23,11 +23,13 @@ Rozdíl prosím [nahlaste](#nahlasit-chybu).
 ## Licence
 
 - **Texty, grafy a zpracování na portálu:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) —
-  lze je sdílet a upravovat za podmínky uvedení autora, licence a případných změn.
+  lze je sdílet a upravovat za podmínky uvedení autora, licence a případných změn. Neplatí to pro
+  grafy a řady ze zdrojů, které volné další užití nedovolují nebo licenci neuvádějí (např. SZÚ,
+  datové souhrny ÚZIS, WHO); u nich platí podmínky zdroje uvedené v katalogu.
 - **Převzatá data:** platí licence původního zdroje, uvedená v katalogu. Pokud zdroj
   licenci neuvádí, katalog to výslovně uvádí. Podmínky dalšího užití je nutné ověřit
   u poskytovatele.
-- **Kód:** licence [MIT](https://opensource.org/license/mit); veškerý zdrojový kód portálu je veřejný v organizaci [elixir-cz-pathogens na GitHubu](https://github.com/elixir-cz-pathogens).
+- **Kód:** licence [MIT](https://opensource.org/license/mit); zdrojový kód webu i datového zpracování je veřejný v organizaci [elixir-cz-pathogens na GitHubu](https://github.com/elixir-cz-pathogens).
 
 ## Strojově čitelná data
 
@@ -56,13 +58,14 @@ SZÚ, prahy intenzity chřipkové sezóny z dat WHO a ECDC) v něm do vyjasněn�
 portálu zůstávají dostupné a platí pro ně podmínky zdroje.
 
 Přebíraná data v tomto katalogu **nejsou**. Publikovali je jejich původci (ÚZIS, SZÚ, MZČR, ČSÚ,
-WHO, ECDC) a najdete je v [Národním katalogu otevřených dat](https://data.gov.cz); portál na ně
-odkazuje v přehledu výš.
+WHO, ECDC); české otevřené sady najdete v [Národním katalogu otevřených dat](https://data.gov.cz),
+ostatní na stránkách původců. Portál na ně odkazuje v přehledu výš.
 
 {{% if-intake %}}
 ## Poskytnout data {#poskytnout-data}
 
-Portál přijímá i data přímo od institucí: agregované soubory CSV bez osobních údajů. [Chci přispět](/about/prispet/).
+Připravujeme příjem dat přímo od institucí: agregované soubory CSV bez osobních údajů. Funkce je
+zatím v pilotní verzi a data v současné době nepřijímáme. [Více o příspěvcích](/about/prispet/).
 {{% /if-intake %}}
 
 ## Nahlásit chybu {#nahlasit-chybu}

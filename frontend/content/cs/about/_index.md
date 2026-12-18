@@ -9,7 +9,7 @@ menu:
     weight: 1
 layout: about_navbar
 ---
-**Pathogen Portal CZ** shromažďuje na jednom místě data o výskytu infekčních nemocí v České republice: hlášené případy, výsledky laboratorních vyšetření, měření z odpadních vod a genetické analýzy patogenů. Slouží výzkumníkům, pracovníkům ochrany veřejného zdraví i veřejnosti.
+**Pathogen Portal CZ** shromažďuje na jednom místě data o výskytu infekčních nemocí v České republice: hlášené případy, výsledky laboratorních vyšetření a genetické analýzy patogenů; na monitoring odpadních vod odkazuje. Slouží výzkumníkům, pracovníkům ochrany veřejného zdraví i veřejnosti.
 
 ## Co na portálu najdete
 
