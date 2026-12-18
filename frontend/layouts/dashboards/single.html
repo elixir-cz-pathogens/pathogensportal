@@ -74,6 +74,51 @@
   {{ end }}
   {{ end }}
 
+  {{/* Warning when the source has not been checked for too long. The site is
+       static: when the pipeline stops, nothing is rebuilt, so the age is
+       computed in the browser against today, not at build time. The ÚZIS
+       e-surveillance stood for three weeks (11–12/2026) with only the dates
+       in the header to show it.
+
+       Date used: "source last checked" when shown, otherwise the day the
+       pipeline ran (update_read "stamp"). Data dates of weekly or annual
+       series are NOT used — those are old by nature. Threshold in days:
+       front matter `stale_after` (default 7; daily sources set 3). */}}
+  {{ $fresh := "" }}
+  {{ with $u }}
+    {{ with .checked }}{{ $fresh = .iso }}{{ else }}{{ if eq ($.Params.update_read | default "stamp") "stamp" }}{{ $fresh = $u.iso }}{{ end }}{{ end }}
+  {{ end }}
+  {{ if findRE `^\d{4}-\d{2}-\d{2}$` $fresh }}
+  <div class="alert alert-warning pp-stale" role="status" hidden
+       data-pp-fresh="{{ $fresh }}" data-pp-stale-after="{{ .Params.stale_after | default 7 }}">
+    {{ if $en -}}
+    <strong>The data on this dashboard may not be current.</strong> The portal last managed to check
+    the data source on <span data-pp-fresh-date></span>. The source or the processing on the portal may
+    be having an outage; the figures below are as of the date in the header.
+    {{- else -}}
+    <strong>Data na tomto panelu nemusí být aktuální.</strong> Zdroj dat se portálu naposledy podařilo
+    zkontrolovat <span data-pp-fresh-date></span>. Zdroj nebo zpracování na portálu může mít výpadek;
+    čísla níže platí k datu uvedenému v záhlaví.
+    {{- end }}
+  </div>
+  <script>
+  (function () {
+    var el = document.currentScript.previousElementSibling;
+    var iso = el.getAttribute("data-pp-fresh");
+    var limit = parseInt(el.getAttribute("data-pp-stale-after"), 10) || 7;
+    var then = Date.parse(iso + "T00:00:00Z");
+    if (isNaN(then)) return;
+    var days = Math.floor((Date.now() - then) / 86400000);
+    if (days <= limit) return;
+    var p = iso.split("-");
+    el.querySelector("[data-pp-fresh-date]").textContent = {{ $en }}
+      ? new Date(then).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+      : (+p[2]) + ". " + (+p[1]) + ". " + p[0];
+    el.hidden = false;
+  })();
+  </script>
+  {{ end }}
+
   <div class="pp-dash-body{{ if .Params.report }} pp-report{{ end }}">
     {{ .Content }}
   </div>

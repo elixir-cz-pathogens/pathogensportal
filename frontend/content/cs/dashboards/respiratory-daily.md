@@ -8,6 +8,8 @@ data_source: '<a href="https://www.nzip.cz/data/2860-respiracni-infekce-denni-re
 # The date comes from posledni_datum in this JSON (state as of the previous day), not from here.
 update_from: "esurv_summary.json"
 update_read: "stamp"
+# Daily source: warn readers when it has not been checked for more than 3 days.
+stale_after: 3
 ---
 
 Tento panel ukazuje respirační infekce v České republice den po dni: kolik případů chřipky,
