@@ -529,6 +529,8 @@ vynechat_fakta: [source]
 
 
 # ── Portál (18. 12. 2026) ───────────────────────────────────────────────────
+# 18. 12. 2026 po prvním ostrém běhu: model k číslům přidával věty vysvětlující pojmy a „neříká, kolik
+# lidí onemocnělo“ (z pravidla 1); pravidlo je proto zákaz, ne věc k napsání, a forma to říká výslovně.
 # Bloky níže nebyly v měření z 6. 12. 2026 (to mělo bloky výše a obecný graf). Jsou postavené
 # stejně jako `graf`: stejný slovník, stejná kontrola, stejná smyčka s kontrolorem. Jejich první
 # texty proto čte recenzent pull requestu se zvýšenou pozorností.
@@ -545,13 +547,13 @@ bloky_portal:
       en: "You are an editor of the Czech public-health portal Pathogen Portal CZ. You write a short commentary above a yearly overview of reported infectious diseases (the ISIN register) for lay readers. The commentary should say what the figures for the last complete year show and what is important to know when reading them."
     pravidla:
       cs:
-        - "Čísla jsou hlášené případy: onemocnění, která lékaři a laboratoře nahlásili. Neříkají, kolik lidí skutečně onemocnělo."
+        - "Čísla jsou hlášené případy; nepiš o nich jako o počtu všech, kdo onemocněli."
         - "Když FAKTA uvádějí, že část záznamů vznikla z hlášení EWS, napiš i to, že nárůst proti předchozím rokům může být změnou hlášení, ne vyšší nemocností."
         - "Počet hlášených případů a počet na 100 tis. obyvatel jsou různé veličiny; nesrovnávej je mezi sebou."
         - "Názvy diagnóz, krajů a věkových skupin piš jen zástupným znakem."
         - "Rozdíly mezi kraji ani mezi věkovými skupinami nevysvětluj; příčiny ve FAKTECH nejsou."
       en:
-        - "The figures are reported cases: illnesses that doctors and laboratories reported. They do not say how many people actually fell ill."
+        - "The figures are reported cases; do not present them as the number of everyone who fell ill."
         - "When the FACTS state that part of the records came from EWS reporting, also say that an increase over previous years may be a change in reporting, not more illness."
         - "The number of reported cases and the number per 100,000 population are different quantities; do not compare them with each other."
         - "Write the names of diagnoses, regions and age groups only as a placeholder."
@@ -566,8 +568,8 @@ bloky_portal:
         - "per 100,000 population: a count scaled to 100,000 people so that regions or age groups of different size can be compared."
         - "EWS: the way of reporting infectious diseases used since July 2025."
     forma:
-      cs: "1–4 věty, spisovná čeština pro laika. Nejdřív nejvyšší (a případně nejnižší) hodnota, potom upozornění."
-      en: "1–4 sentences, plain English for a lay reader. Start with the highest (and, if given, the lowest) value, then the caveats."
+      cs: "1–4 věty, spisovná čeština pro laika. Nejdřív nejvyšší (a případně nejnižší) hodnota, potom upozornění. Pojmy výše jsou pro tebe: do textu je nevysvětluj a nepřidávej věty, které nejsou ve FAKTECH."
+      en: "1–4 sentences, plain English for a lay reader. Start with the highest (and, if given, the lowest) value, then the caveats. The terms above are for you: do not explain them in the text and add no sentence that is not in the FACTS."
     zakazane: [vrchol, konec_ustup, neobvykle, epidemie_gen]
     jen_z_faktu: [pripady, nemocni, trend_slova, ohrozeni]
 
@@ -582,12 +584,12 @@ bloky_portal:
       en: "You are an editor of the Czech public-health portal Pathogen Portal CZ. You write a short commentary above the weekly numbers of reported cases of one diagnosis this year (the ISIN register) for lay readers. The commentary should say how many cases were reported in the last week and since the start of the year, and what is important to know when reading the numbers."
     pravidla:
       cs:
-        - "Čísla jsou hlášené případy: onemocnění, která lékaři a laboratoře nahlásili. Neříkají, kolik lidí skutečně onemocnělo."
+        - "Čísla jsou hlášené případy; nepiš o nich jako o počtu všech, kdo onemocněli."
         - "Poslední čtyři týdny a čtyři týdny před nimi srovnej jen oběma čísly z FAKT; nárůst ani pokles vlastními slovy nepopisuj a nic nepočítej."
         - "Upozornění na hlášení EWS uveď celé: kolik záznamů z něj vzniklo a že počty proto nelze srovnávat s předchozími roky."
         - "Název diagnózy a týden piš jen zástupným znakem."
       en:
-        - "The figures are reported cases: illnesses that doctors and laboratories reported. They do not say how many people actually fell ill."
+        - "The figures are reported cases; do not present them as the number of everyone who fell ill."
         - "Compare the last four weeks with the four weeks before them only by giving both numbers from the FACTS; do not describe an increase or decrease in your own words and calculate nothing."
         - "Give the caveat about EWS reporting in full: how many records came from it and that the numbers therefore cannot be compared with previous years."
         - "Write the name of the diagnosis and the week only as a placeholder."
@@ -599,8 +601,8 @@ bloky_portal:
         - "reported cases: illnesses reported by doctors or laboratories; the real number of ill people may differ."
         - "EWS: the way of reporting infectious diseases used since July 2025."
     forma:
-      cs: "2–4 věty, spisovná čeština pro laika. Nejdřív poslední týden, potom součet od začátku roku a poslední čtyři týdny, nakonec upozornění."
-      en: "2–4 sentences, plain English for a lay reader. Start with the last week, then the total since the start of the year and the last four weeks, and end with the caveat."
+      cs: "2–4 věty, spisovná čeština pro laika. Nejdřív poslední týden, potom součet od začátku roku a poslední čtyři týdny, nakonec upozornění. Pojmy výše jsou pro tebe: do textu je nevysvětluj a nepřidávej věty, které nejsou ve FAKTECH."
+      en: "2–4 sentences, plain English for a lay reader. Start with the last week, then the total since the start of the year and the last four weeks, and end with the caveat. The terms above are for you: do not explain them in the text and add no sentence that is not in the FACTS."
     zakazane: [vrchol, konec_ustup, neobvykle, epidemie_gen]
     jen_z_faktu: [pripady, nemocni, trend_slova, ohrozeni]
 
@@ -628,14 +630,12 @@ bloky_portal:
       cs:
         - "ARI/ILI: akutní respirační infekce a onemocnění podobná chřipce; při prvním použití celý název se zkratkou."
         - "JIP/ARO: jednotka intenzivní péče, anesteziologicko-resuscitační oddělení."
-        - "dávka: jedno podané očkování."
       en:
         - "ARI/ILI: acute respiratory infections and influenza-like illness; give the full name with the abbreviation at first use."
         - "ICU: intensive care unit (in Czech JIP or ARO)."
-        - "dose: one administered vaccination."
     forma:
-      cs: "1–4 věty, spisovná čeština pro laika. Nejdřív nejnovější údaje, potom srovnání a upozornění."
-      en: "1–4 sentences, plain English for a lay reader. Start with the latest figures, then comparisons and caveats."
+      cs: "1–4 věty, spisovná čeština pro laika. Nejdřív nejnovější údaje, potom srovnání a upozornění. Pojmy výše jsou pro tebe: do textu je nevysvětluj a nepřidávej věty, které nejsou ve FAKTECH."
+      en: "1–4 sentences, plain English for a lay reader. Start with the latest figures, then comparisons and caveats. The terms above are for you: do not explain them in the text and add no sentence that is not in the FACTS."
     zakazane: [vrchol, konec_ustup, neobvykle, epidemie_resp]
     jen_z_faktu: [pripady, nemocni, trend_slova, ohrozeni]
 
