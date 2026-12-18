@@ -12,7 +12,7 @@ weight: 55
   browser.
 - **Nothing the model writes is published on its own.** Every output arrives as a pull request into
   `main` and reaches the site only after a person approves it.
-- What exists today is the connection and a smoke-test workflow. The first real use (text for
+- What exists today is the connection; the smoke-test workflow awaits the merge of PR #103. The first real use (text for
   charts, see below) is still being built.
 
 ## How it is wired
