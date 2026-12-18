@@ -23,7 +23,9 @@ Podle zdroje: některé denně, jiné týdně nebo jednou ročně. Přehled je n
 {{< /faq >}}
 
 {{< faq q="Proč Signály ukazují starý měsíc?" >}}
-Vycházejí z otevřeného exportu dat ISIN, který zatím končí prosincem 2025. Novější měsíce se
+Stránka má dva pohledy. Výchozí pohled Letos vychází z týdenního souhrnu ÚZIS pro 11 častých
+nemocí a vyhodnocuje poslední ukončený měsíc. Pohled Všechny nemoci stojí na otevřeném exportu
+dat ISIN, který vychází jednou ročně (zatím končí prosincem 2025); novější měsíce se v něm
 vyhodnotí, až ÚZIS zveřejní další data.
 {{< /faq >}}
 

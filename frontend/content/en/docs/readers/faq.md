@@ -24,8 +24,10 @@ It depends on the source: some daily, others weekly or once a year. An overview 
 {{< /faq >}}
 
 {{< faq q="Why do Signals show an old month?" >}}
-They are based on the open ISIN data export, which currently ends in December 2025. Later months will
-be evaluated once ÚZIS publishes further data.
+The page has two views. The default This year view uses the weekly ÚZIS summary for 11 frequent
+diseases and evaluates the last completed month. The All diseases view rests on the open ISIN data
+export, which is published once a year (it currently ends in December 2025); later months will be
+evaluated there once ÚZIS publishes further data.
 {{< /faq >}}
 
 {{< faq q="May I use the data and charts in a publication or presentation?" >}}

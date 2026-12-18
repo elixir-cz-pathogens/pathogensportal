@@ -13,7 +13,7 @@ description: "Automatické vyhledávání překročení očekávané hladiny v 1
 image: "/images/cards/signals.svg"
 highlight: true
 tags: ["detekce anomálií", "surveillance", "včasné varování", "ÚZIS", "statistika"]
-data_source: '<a href="https://datanzis.uzis.gov.cz" target="_blank">ÚZIS ČR — Otevřená data ISIN (CC BY 4.0)</a>'
+data_source: '<a href="https://datanzis.uzis.gov.cz" target="_blank">ÚZIS ČR — Otevřená data ISIN (CC BY 4.0)</a> · pohled Letos: <a href="https://www.nzip.cz/data/2620-infekcni-nemoci-mezirocni-srovnani-datovy-souhrn" target="_blank">ÚZIS ČR — týdenní datový souhrn</a>'
 # The date of the last run comes from generated_at in this JSON, not from here.
 update_from: "anomaly_signals.json"
 update_read: "stamp"
@@ -42,8 +42,9 @@ Nové hlášení EWS nepůsobí na všechny nemoci stejně, a podle toho se s ni
 - **Hlášení se jen přesunula.** Lékaři a laboratoře hlásí stejné případy novou cestou a celkový
   počet zůstal na úrovni minulých let (salmonelóza, kampylobakterióza, plané neštovice). Tyto
   nemoci se hodnotí jako dřív.
-- **EWS zachytil případy, které se dřív nehlásily.** Hlášených případů je dvakrát až pětkrát víc
-  než v minulých letech, aniž by přibylo nemocných (pásový opar, borelióza, mononukleóza, svrab).
+- **EWS zachytil případy, které se dřív nehlásily.** Hlášených případů je o desítky procent až několikanásobně
+  víc než v minulých letech, převážně kvůli novému způsobu hlášení, ne proto, že by přibylo nemocných
+  (pásový opar, borelióza, mononukleóza, svrab).
   S minulými roky je srovnávat nelze, proto se nehodnotí; dlaždice ukazuje jen vývoj.
 - **Úroveň vzrostla a EWS tvoří menšinu.** Nárůst může být epidemie i nový kanál; signál platí,
   jen když je nad mezí normy i bez případů z EWS.
@@ -56,11 +57,15 @@ kašel v roce 2024) se do obvyklé úrovně nepočítají.
 Měsíční počty tu vznikají sečtením týdnů; týden na přelomu měsíce se dělí podle pracovních dnů.
 Od oficiálních měsíčních počtů se tak liší obvykle o 1–2 %. Za rok 2026 navíc u 1–10 % záznamů
 chybí kraj, takže krajské řady jsou o něco nižší než skutečnost; celostátní jsou úplné.
+
+<p class="stat-source">
+  Pohled Letos: Šanca O., Májek T., Davidová H., Rázková K., Klimeš D., Kubát J., Blaha M., Jarkovský J. Meziroční srovnání počtu infekčních nemocí po týdnech v ČR. Národní zdravotnický informační portál [online]. Praha: Ministerstvo zdravotnictví ČR a Ústav zdravotnických informací a statistiky ČR, 2026. Dostupné z: <a href="https://www.nzip.cz/data/2620-infekcni-nemoci-mezirocni-srovnani-datovy-souhrn" target="_blank">https://www.nzip.cz/data/2620-infekcni-nemoci-mezirocni-srovnani-datovy-souhrn</a>. ISSN 2695-0340. Zdroj licenci neuvádí, platí jeho podmínky. Úpravy: měsíční součty z týdnů a detekce signálů vypočítal portál.
+</p>
 {{% view-end %}}
 {{% /if-data %}}
 
 {{% view id="vsechny" title="Všechny nemoci: otevřená data ISIN" %}}
-Otevřená data ISIN tvoří přes **1 200 časových řad** (114 diagnóz × 14 krajů plus celostátní
+Otevřená data ISIN tvoří přes <strong>1 200 časových řad</strong> (114 diagnóz × 14 krajů plus celostátní
 součty). Obnovují se jednou ročně, proto se tu hodnotí poslední měsíc, který v nich je.
 
 {{< signals-period src="/data/charts/anomaly_signals.json" >}}
@@ -87,8 +92,8 @@ Příklad (vyhodnocení za 12/2025): hepatitida A v Jihomoravském kraji. Obvykl
 ### Nový kanál hlášení: proč u části signálů „nelze rozhodnout“
 
 Od července 2025 přijímá ÚZIS případy i novou cestou, přes hlášení EWS. U některých
-nemocí tudy přichází většina případů (stav k 12/2025): u pásového oparu 62 %, u lymeské
-boreliózy („jiné spirochetové infekce“) 59 %, u infekční mononukleózy 51 %. Počet hlášených
+nemocí tudy přichází většina případů (v prosinci 2025): u pásového oparu zhruba 84 %, u lymeské
+boreliózy („jiné spirochetové infekce“) 59 %, u infekční mononukleózy 73 %. Počet hlášených
 případů tím skokově vzrostl, **aniž by to nutně odráželo vyšší výskyt onemocnění**.
 
 Případy z nového kanálu nelze jednoduše odečíst. Část hlášení se do nového kanálu přesunula
