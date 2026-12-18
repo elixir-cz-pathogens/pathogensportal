@@ -1,0 +1,12 @@
+{{ $en := eq .Page.Language.Lang "en" }}
+{{ $dir := "data/ebola-zone-map/" | relURL }}
+<link rel="stylesheet" href="{{ "css/bdbv-map.css" | relURL }}">
+<section id="bdbv-map" data-summary-date="{{ .Get "summaryDate" }}" data-base="{{ $dir }}" data-geo="{{ "data/geo/drc-health-zones-grid3-v9.geojson" | relURL }}" aria-labelledby="zone-map">
+<h2 id="zone-map">{{ if $en }}Confirmed cases by health zone in the DRC{{ else }}Potvrzené případy podle zdravotních zón v DRK{{ end }}</h2>
+<p id="bdbv-date"></p>
+<noscript><a href="{{ $dir }}data/summary.csv">{{ if $en }}Download zone counts (CSV){{ else }}Stáhnout počty podle zón (CSV){{ end }}</a></noscript>
+<section class="panel"><div class="top"><div><h3 id="bdbv-period"></h3><p id="bdbv-metric"></p></div><div class="controls"><button aria-pressed="true" id="bdbv-recent" type="button"></button><button aria-pressed="false" id="bdbv-cumulative" type="button"></button></div></div>
+<div class="layout"><div class="mapbox"><svg aria-labelledby="bdbv-map-title bdbv-map-desc" id="bdbv-geometry" role="img" viewBox="0 0 640 520"><title id="bdbv-map-title"></title><desc id="bdbv-map-desc"></desc><g id="bdbv-shapes"></g></svg><button id="bdbv-extent" type="button"></button></div><aside><h4 id="bdbv-legendtitle"></h4><div id="bdbv-legend"></div><label for="bdbv-zone" id="bdbv-zonelabel"></label><select id="bdbv-zone"></select><p aria-live="polite" id="bdbv-detail"></p></aside></div>
+<p class="foot" id="bdbv-foot"></p></section><details><summary id="bdbv-tabletitle"></summary><div class="scroll"><table><thead id="bdbv-thead"></thead><tbody id="bdbv-tbody"></tbody></table></div></details><details><summary>{{ if $en }}Data and methods{{ else }}Data a postup{{ end }}</summary><p id="bdbv-method"></p><div id="bdbv-links"></div><p id="bdbv-source"></p></details>
+</section>
+<script src="{{ "js/bdbv-map.js" | relURL }}" defer></script>

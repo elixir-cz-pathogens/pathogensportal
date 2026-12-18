@@ -1,0 +1,70 @@
+province,zone,zs_uid,cumulative,recent,days,reported_in_available_days
+Ituri,Adja,CLboGR4F3lj,11,0,21,0
+Ituri,Aru,v8PqffapuVl,28,1,21,1
+Ituri,Ariwara,fM8IqjhdeyL,11,0,21,0
+Ituri,Aungba,DFcltLEKLxj,12,0,21,0
+Ituri,Bambu,Uc3GqWS8C0w,223,3,21,3
+Ituri,Boga,rLadlFjzCh7,2,0,21,0
+Ituri,Bunia,GPi6i83o7l6,2281,105,21,105
+Ituri,Damas,ApdB8z3Wrxt,41,0,21,0
+Ituri,Drodro,OIhgsXcZf6x,19,2,21,2
+Ituri,Fataki,FDNwbfrJhkA,99,9,21,9
+Ituri,Gethy,X8zFJ7DJlRD,11,0,21,0
+Ituri,Kambala,SkEKQLSulmp,4,1,21,1
+Ituri,Kilo,sbyWSsdZ3tj,47,3,21,3
+Ituri,Komanda,i2mtQy4nTmD,199,3,21,3
+Ituri,Lita,xGWcGHazqtw,392,31,21,31
+Ituri,Logo,qqGoQGSp1Dw,14,0,21,0
+Ituri,Lolwa,xp3Y1OXHZLj,50,13,21,13
+Ituri,Mahagi,seNn0NUsKYn,7,1,21,1
+Ituri,Mambasa,RjHZChl5gJQ,218,40,21,40
+Ituri,Mandima,YpXUkTbtAPA,804,103,21,103
+Ituri,Mangala,YTZmP8g33YJ,506,38,21,38
+Ituri,Mongbwalu,nv8tx681Gjd,769,24,21,24
+Ituri,Nia-Nia,tWlaqwSUheI,351,3,21,3
+Ituri,Nizi,TCE5waEW7Fi,945,42,21,42
+Ituri,Nyankunde,mGTaa8TFifO,146,0,21,0
+Ituri,Rimba,a2aJcbwnjoK,31,2,21,2
+Ituri,Rwampara,vPxN2nZnBXK,1340,83,21,83
+Ituri,Tchomia,rhj4btTd3i0,86,0,21,0
+Nord-Kivu,Beni,msg2MyMGhKv,1404,385,21,385
+Nord-Kivu,Biena,TtaXlLIpy8b,34,3,21,3
+Nord-Kivu,Butembo,foR0DRLqtdJ,382,16,21,16
+Nord-Kivu,Goma,t8tjGKVhkl3,1,0,21,0
+Nord-Kivu,Kalunguta,XoJ3dLz68aj,155,26,21,26
+Nord-Kivu,Katwa,woJBeEpIZdy,790,71,21,71
+Nord-Kivu,Kayna,ZLgC2OOesbS,3,0,21,0
+Nord-Kivu,Kyondo,amGiV9h9C2I,79,21,21,21
+Nord-Kivu,Kibirizi,OKMskHnAdPh,1,0,21,0
+Nord-Kivu,Lubero,oTtGHeQSotN,58,8,21,8
+Nord-Kivu,Mabalako,svtAZQ9nVl0,194,44,21,44
+Nord-Kivu,Alimbongo,GLky3WLKZTi,6,0,21,0
+Nord-Kivu,Manguredjipa,IyDb5geWMDN,16,0,21,0
+Nord-Kivu,Masereka,kQCMPbHKQ93,80,15,21,15
+Nord-Kivu,Musienene,VooLsNf0dDB,222,39,21,39
+Nord-Kivu,Mutwanga,TnjfqDbxtwP,233,88,21,88
+Nord-Kivu,Oicha,zOOAshOz4Cz,245,74,21,74
+Nord-Kivu,Vuhovi,EsZ68sGXB5Y,79,11,21,11
+Haut-Uélé,Boma Mangbetu,qwBasnNFRFW,57,5,21,5
+Haut-Uélé,Dungu,GkqfQB4CBwt,1,0,21,0
+Haut-Uélé,Gombari,h1dItcsoHRw,3,0,21,0
+Haut-Uélé,Isiro,lW6NlTXqGcv,131,2,21,2
+Haut-Uélé,Watsa,mS2mByLHkzL,34,22,21,22
+Haut-Uélé,Pawa,ZxQY9szHMx5,164,10,21,10
+Haut-Uélé,Rungu,EGoMVOvVUAp,12,1,21,1
+Haut-Uélé,Wamba,ET5R8zSN3gm,211,12,21,12
+Tshopo,Bafwasende,pLBZiohnxFC,19,0,21,0
+Tshopo,Kabondo,Al5GBxzCgMe,33,3,21,3
+Tshopo,Lubunga,I9d1F9TGn33,1,0,21,0
+Tshopo,Makiso-Kisangani,ZHIrX4z487c,50,7,21,7
+Tshopo,Mangobo,wOWB7WbNuSN,11,0,21,0
+Tshopo,Tshopo,IMkgSD6FVjc,6,0,21,0
+Tshopo,Wanie-Rukula,RowlA1nBHee,1,0,21,0
+Sud-Kivu,Miti-Murhesa,cXkCT53xxfk,3,0,21,0
+Bas Uélé,Buta,pggZxV6O3iF,1,0,21,0
+Bas Uélé,Viadana,joxrJQ6anPt,6,0,21,0
+Bas Uélé,Dakwa,,1,0,21,0
+Bas Uélé,Ganga,QU7amTjhWlQ,5,0,21,0
+Sud Ubangi,Bulu,uCYafBxBtO8,2,0,21,0
+Nord Ubangi,Wapinda,CSvyaLZJiEt,7,0,21,0
+Nord Ubangi,Yakoma,Bou7OgEKEp1,4,0,21,0

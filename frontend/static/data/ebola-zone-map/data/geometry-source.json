@@ -1,0 +1,14 @@
+{
+  "url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/ArcGIS/rest/services/GRID3_COD_health_zones_v9_0/FeatureServer/0/query?where=1%3D1&outFields=province%2Czonesante%2Czs_uid%2Cgrid3id&returnGeometry=true&outSR=4326&maxAllowableOffset=0.005&geometryPrecision=4&resultRecordCount=2000&f=geojson",
+  "sha256": "8f7dd7d5678ac4631eac31c94b7f04905a911735568ff0396d38bd108d24b377",
+  "source": "https://doi.org/10.7916/06qw-9y10",
+  "license": "CC BY 4.0",
+  "repaired_zs_uid": [
+    "BdGu22qs6aS",
+    "dwBRSfVBpk6",
+    "cw1CZyDiPyA",
+    "UkT2MUS83YY",
+    "MOESL4KbKoV"
+  ],
+  "processing": "WGS84; ArcGIS generalization 0.005 degrees, 4 decimal places; make_valid for invalid shapes, polygonal components retained."
+}
