@@ -73,8 +73,8 @@ mezi vyšetřenými vzorky, na objemu testování závisí méně, a umožňuje 
 
 {{< chart id="fluPositivitySeasons" src="/data/charts/flu_positivity_seasons.json" type="line" title="Pozitivita chřipky po týdnech sezóny" height="360" note="Podíl pozitivních na chřipku mezi laboratorně vyšetřenými vzorky (nesentinelový systém), v procentech; každá čára je jedna sezóna, osa X jde od týdne 40 do týdne 20. Sezóny od 2021/22 — dřív se vyšetřovaly stovky cíleně vybraných vzorků a procenta nejsou srovnatelná. Týden s méně než 30 vzorky se neuvádí." >}}
 
-Týdenní řada ukazuje tři hlavní respirační viry vedle sebe, každý s vlastním počtem
-vyšetřených vzorků. Po najetí myší nebo klepnutí na bod se zobrazí, z kolika vzorků procento vzniklo.
+Týdenní řada ukazuje tři hlavní respirační viry vedle sebe. Chřipka a RSV se počítají ze
+stejných vyšetřených vzorků, SARS-CoV-2 měl vlastní počet vzorků. Po najetí myší nebo klepnutí na bod se zobrazí, z kolika vzorků procento vzniklo.
 
 {{< chart id="fluPositivityWeekly" src="/data/charts/flu_positivity_weekly.json" type="line" title="Týdenní pozitivita — chřipka, RSV, SARS-CoV-2" height="340" note="Podíl pozitivních mezi vyšetřenými vzorky v procentech, celá ČR, data ECDC ERVISS. Řada začíná 1/2025, od kdy ERVISS souvisle uvádí počet vzorků vyšetřených na RSV. SARS-CoV-2 končí týdnem 33/2026: od dalšího týdne se hlásí jiný počet vyšetřených a čísla na řadu nenavazují. Poslední 2–3 týdny chybějí, dokud laboratoře nenahlásí výsledky." >}}
 

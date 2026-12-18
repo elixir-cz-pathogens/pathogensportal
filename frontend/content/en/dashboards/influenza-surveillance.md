@@ -75,8 +75,8 @@ seasons to be compared.
 
 {{< chart id="fluPositivitySeasons" src="/data/charts/flu_positivity_seasons.json" type="line" title="Influenza positivity by week of the season" height="360" note="Share of specimens positive for influenza among those tested in the laboratory (non-sentinel system), in percent; each line is one season, the X axis runs from week 40 to week 20. Seasons from 2021/22 — before that, a few hundred hand-picked specimens were tested and the percentages are not comparable. Weeks with fewer than 30 specimens are not shown." >}}
 
-The weekly series shows the three main respiratory viruses side by side, each with its
-own number of specimens tested. Hover over a point or tap it to see how many specimens
+The weekly series shows the three main respiratory viruses side by side. Influenza and RSV are
+computed from the same specimens tested, SARS-CoV-2 had its own number of specimens. Hover over a point or tap it to see how many specimens
 the percentage comes from.
 
 {{< chart id="fluPositivityWeekly" src="/data/charts/flu_positivity_weekly.json" type="line" title="Weekly positivity — influenza, RSV, SARS-CoV-2" height="340" note="Share of positive specimens among those tested, in percent, whole country, ECDC ERVISS data. The series starts in week 1/2025, since when ERVISS continuously reports the number of specimens tested for RSV. SARS-CoV-2 ends in week 33/2026: from the following week a different number of tested specimens is reported and the figures do not continue the series. The last 2–3 weeks are missing until the laboratories report their results." >}}
