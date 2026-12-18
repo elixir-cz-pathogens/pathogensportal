@@ -5,7 +5,7 @@ description: "Virologická surveillance chřipky a respiračních virů v Česk�
 image: "/images/cards/flu.webp"
 highlight: true
 tags: ["chřipka", "RSV", "surveillance", "SZÚ", "ČR"]
-data_source: '<a href="https://szu.gov.cz/publikace-szu/data/akutni-respiracni-infekce-chripka/" target="_blank">SZÚ — Národní referenční laboratoř pro chřipku</a> · pozitivita: <a href="https://www.who.int/tools/flunet" target="_blank">WHO FluNet</a>, <a href="https://erviss.org/" target="_blank">ECDC ERVISS</a>'
+data_source: '<a href="https://szu.gov.cz/publikace-szu/data/akutni-respiracni-infekce-chripka/" target="_blank">SZÚ — Národní referenční laboratoř pro chřipku</a> · pozitivita: <a href="https://www.who.int/tools/flunet" target="_blank">WHO FluNet</a>, <a href="https://erviss.org/" target="_blank">ECDC ERVISS</a> · hlášené případy a nemocnice: <a href="https://www.nzip.cz/data/2860-respiracni-infekce-denni-reporting-esurveillance-datovy-souhrn" target="_blank">ÚZIS e-surveillance</a>'
 update_from: "flu_weekly.json"
 update_read: "week"
 ---
@@ -107,8 +107,8 @@ Sledované patogeny:
 ### Další zdroje k chřipce
 
 - [SZÚ — aktuální zprávy chřipka/ARI](https://szu.gov.cz/publikace-szu/data/akutni-respiracni-infekce-chripka/)
-- [WHO FluNet — Evropa](https://www.who.int/europe/emergencies/surveillance/flunet)
-- [ECDC — surveillance sezónní chřipky](https://www.ecdc.europa.eu/en/seasonal-influenza/surveillance-and-disease-data)
+- [WHO FluNet](https://www.who.int/tools/flunet)
+- [ECDC — sezónní chřipka](https://www.ecdc.europa.eu/en/seasonal-influenza)
 - [Fylogeneze chřipky (Nextstrain)](/dashboards/nextstrain-influenza/) — evoluce kmenů a výběr vakcinačních kmenů
 
 <p class="stat-source">

@@ -349,8 +349,8 @@
   url: "https://nextstrain.org/"
   download: "https://data.nextstrain.org/"
   licence:
-    name: { cs: "kód AGPL, snímky CC BY 4.0; podkladová data podle jednotlivých stromů", en: "code AGPL, screenshots CC BY 4.0; underlying data per individual tree" }
-    url: "https://nextstrain.org/terms"
+    name: { cs: "kód AGPL-3.0 nebo MIT, snímky CC BY 4.0; podkladová data podle jednotlivých stromů", en: "code AGPL-3.0 or MIT, screenshots CC BY 4.0; underlying data per individual tree" }
+    url: "https://docs.nextstrain.org/en/latest/learn/about-nextstrain.html"
     note:
       cs: "Stromy chřipky, covidu a ptačí chřipky stojí na datech z GISAID, jehož podmínky zakazují data šířit a zpřístupňovat přes jiný portál. Portál proto přebírá jen souhrnné počty českých kmenů a odkaz; sekvence nestahuje."
       en: "The influenza, COVID-19 and avian influenza trees rest on GISAID data, whose terms forbid distributing the data or making them available through a separate portal. The portal therefore takes only aggregate counts of Czech strains and a link; it downloads no sequences."

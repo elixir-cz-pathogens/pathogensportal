@@ -5,7 +5,7 @@ description: "Virological surveillance of influenza and respiratory viruses in t
 image: "/images/cards/flu.webp"
 highlight: true
 tags: ["influenza", "RSV", "surveillance", "NIPH", "Czech Republic"]
-data_source: '<a href="https://szu.gov.cz/publikace-szu/data/akutni-respiracni-infekce-chripka/" target="_blank">NIPH — National Reference Laboratory for Influenza</a> · positivity: <a href="https://www.who.int/tools/flunet" target="_blank">WHO FluNet</a>, <a href="https://erviss.org/" target="_blank">ECDC ERVISS</a>'
+data_source: '<a href="https://szu.gov.cz/publikace-szu/data/akutni-respiracni-infekce-chripka/" target="_blank">NIPH — National Reference Laboratory for Influenza</a> · positivity: <a href="https://www.who.int/tools/flunet" target="_blank">WHO FluNet</a>, <a href="https://erviss.org/" target="_blank">ECDC ERVISS</a> · reported cases and hospitals: <a href="https://www.nzip.cz/data/2860-respiracni-infekce-denni-reporting-esurveillance-datovy-souhrn" target="_blank">ÚZIS e-surveillance</a>'
 update_from: "flu_weekly.json"
 update_read: "week"
 ---
@@ -111,8 +111,8 @@ Monitored pathogens:
 ### Further influenza resources
 
 - [SZÚ — current influenza/ARI reports](https://szu.gov.cz/publikace-szu/data/akutni-respiracni-infekce-chripka/)
-- [WHO FluNet — Europe](https://www.who.int/europe/emergencies/surveillance/flunet)
-- [ECDC — seasonal influenza surveillance](https://www.ecdc.europa.eu/en/seasonal-influenza/surveillance-and-disease-data)
+- [WHO FluNet](https://www.who.int/tools/flunet)
+- [ECDC — seasonal influenza](https://www.ecdc.europa.eu/en/seasonal-influenza)
 - [Influenza phylogeny (Nextstrain)](/en/dashboards/nextstrain-influenza/) — strain evolution and vaccine strain selection
 
 <p class="stat-source">
