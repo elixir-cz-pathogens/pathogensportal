@@ -1,0 +1,108 @@
+{{/* Point map of outbreaks and findings (avian influenza, Newcastle disease …).
+
+     Usage: {{< outbreak-map >}}
+            {{< outbreak-map src="/data/charts/outbreak_map.json" pathogen="h5n1" >}}
+
+     The template emits the skeleton only; /js/pp-outbreaks.js fills it from the
+     JSON: one record per finding with rounded coordinates, category, species,
+     genotype, date and region. Filters are built from what the records contain,
+     so a field nobody supplied (e.g. genotype) shows as "not stated" instead of
+     an empty control that pretends to filter.
+
+     The base map is the same inline SVG of the regions as region-map — no tile
+     server, so the reader's browser contacts nobody but the portal. Points are
+     placed with the projection the SVG was drawn in (equirectangular,
+     cos 50.3° correction), see LON0/LAT0/KX/KY in the script.
+
+     The markup has no blank lines, the partial's included: the shortcode sits
+     inside {{% if-data %}}, i.e. in Markdown, where a blank line ends the HTML
+     block and the rest is rendered as a code block.
+*/}}
+{{ $en  := eq .Page.Language.Lang "en" }}
+{{ $src := .Get "src" | default "/data/charts/outbreak_map.json" }}
+<section class="pp-card pp-obm" data-pp-outbreaks data-src="{{ $src }}" data-pathogen="{{ .Get "pathogen" | default "" }}">
+  <div class="pp-card__head pp-flu-head">
+    <h2 class="pp-card__title" data-obm-title>{{ if $en }}Outbreaks and findings{{ else }}Ohniska a nálezy{{ end }}</h2>
+    <div class="pp-resp-seg" role="group" aria-label="{{ if $en }}Disease{{ else }}Nákaza{{ end }}" data-obm-pathogens></div>
+  </div>
+  <div class="pp-obm__stats" data-obm-stats hidden></div>
+  <div class="pp-obm__filters" data-obm-filters>
+    <label>{{ if $en }}Data{{ else }}Data{{ end }}
+      <select data-obm-source></select></label>
+    <fieldset class="pp-obm__chips">
+      <legend>{{ if $en }}Category{{ else }}Kategorie{{ end }}</legend>
+      <div data-obm-cats></div>
+    </fieldset>
+    <label>{{ if $en }}Species{{ else }}Druh{{ end }}
+      <select data-obm-f="species"></select></label>
+    <label>{{ if $en }}Genotype{{ else }}Genotyp{{ end }}
+      <select data-obm-f="genotype"></select></label>
+    <label>{{ if $en }}Region{{ else }}Kraj{{ end }}
+      <select data-obm-f="region"></select></label>
+    <label>{{ if $en }}Season (Jul–Jun){{ else }}Sezóna (čec–čer){{ end }}
+      <select data-obm-f="season"></select></label>
+    <label>{{ if $en }}Year{{ else }}Rok{{ end }}
+      <select data-obm-f="year"></select></label>
+    <label data-obm-datewrap hidden>{{ if $en }}From{{ else }}Od{{ end }}
+      <input type="date" data-obm-f="from"></label>
+    <label data-obm-datewrap hidden>{{ if $en }}To{{ else }}Do{{ end }}
+      <input type="date" data-obm-f="to"></label>
+    <label>{{ if $en }}Colour by{{ else }}Barva podle{{ end }}
+      <select data-obm-colorby>
+        <option value="category">{{ if $en }}category{{ else }}kategorie{{ end }}</option>
+        <option value="species">{{ if $en }}species{{ else }}druhu{{ end }}</option>
+        <option value="genotype">{{ if $en }}genotype{{ else }}genotypu{{ end }}</option>
+      </select></label>
+    <button type="button" class="btn btn-sm btn-outline-secondary" data-obm-reset>{{ if $en }}Clear filters{{ else }}Zrušit filtry{{ end }}</button>
+  </div>
+  <p class="pp-obm__count"><span aria-live="polite" data-obm-count></span> <span data-obm-sourcenote></span></p>
+  <div class="pp-obm__layout">
+    <div class="pp-map pp-obm__map" data-obm-map>
+            {{ partial "cz-map-svg.html" . | replaceRE `\n\s*\n` "\n" | strings.TrimSpace | safeHTML }}
+      <div class="pp-obm__zoom" role="group" aria-label="{{ if $en }}Zoom{{ else }}Přiblížení{{ end }}">
+        <button type="button" data-obm-zoom="in" aria-label="{{ if $en }}Zoom in{{ else }}Přiblížit{{ end }}">+</button>
+        <button type="button" data-obm-zoom="out" aria-label="{{ if $en }}Zoom out{{ else }}Oddálit{{ end }}">−</button>
+        <button type="button" data-obm-zoom="reset" aria-label="{{ if $en }}Whole country{{ else }}Celá republika{{ end }}">⤢</button>
+      </div>
+      <div class="pp-tooltip" role="status"></div>
+    </div>
+    <aside class="pp-obm__side">
+      <div class="pp-obm__legend" data-obm-legend></div>
+      <div class="pp-obm__detail" data-obm-detail aria-live="polite">
+        <p class="pp-note">{{ if $en }}Click a point for details. Scroll or use the buttons to zoom, drag to move; clicking a region filters by it.{{ else }}Kliknutím na bod zobrazíte podrobnosti. Kolečkem nebo tlačítky přiblížíte, tažením posunete; kliknutí na kraj podle něj vyfiltruje.{{ end }}</p>
+      </div>
+    </aside>
+  </div>
+  <div class="pp-obm__charts">
+    <figure data-obm-timewrap hidden>
+      <figcaption>{{ if $en }}Findings by month{{ else }}Nálezy po měsících{{ end }}</figcaption>
+      <div class="pp-obm__canvas"><canvas data-obm-time></canvas></div>
+    </figure>
+    <figure>
+      <figcaption>{{ if $en }}Findings by region{{ else }}Nálezy podle krajů{{ end }}</figcaption>
+      <div class="pp-obm__canvas pp-obm__canvas--tall"><canvas data-obm-regions></canvas></div>
+    </figure>
+  </div>
+  <aside class="pp-obm__check" data-obm-adis hidden></aside>
+  <details class="pp-obm__table">
+    <summary>{{ if $en }}Table of the findings shown{{ else }}Tabulka zobrazených nálezů{{ end }}</summary>
+    <div class="table-responsive">
+      <table class="table table-sm">
+        <thead><tr>
+          <th>{{ if $en }}Sample / outbreak{{ else }}Vzorek / ohnisko{{ end }}</th>
+          <th>{{ if $en }}Date{{ else }}Datum{{ end }}</th>
+          <th>{{ if $en }}Category{{ else }}Kategorie{{ end }}</th>
+          <th>{{ if $en }}Species{{ else }}Druh{{ end }}</th>
+          <th>{{ if $en }}Genotype{{ else }}Genotyp{{ end }}</th>
+          <th>{{ if $en }}Place{{ else }}Místo{{ end }}</th>
+        </tr></thead>
+        <tbody data-obm-tbody></tbody>
+      </table>
+    </div>
+    <button type="button" class="btn btn-sm btn-outline-secondary" data-obm-csv>{{ if $en }}Download shown rows (CSV){{ else }}Stáhnout zobrazené řádky (CSV){{ end }}</button>
+  </details>
+  <div class="pp-card__foot">
+    <span class="pp-origin" data-pp-origin>{{ if $en }}loading data…{{ else }}načítám data…{{ end }}</span>
+  </div>
+  <noscript><p class="pp-note">{{ if $en }}The map needs JavaScript. The data are in{{ else }}Mapa potřebuje JavaScript. Data jsou v souboru{{ end }} <a href="{{ $src }}">{{ $src }}</a>.</p></noscript>
+</section>
