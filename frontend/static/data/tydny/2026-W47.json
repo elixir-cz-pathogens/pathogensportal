@@ -1,0 +1,1976 @@
+{
+ "schema": 1,
+ "week": "2026-W47",
+ "week_from": "2026-11-16",
+ "week_to": "2026-11-22",
+ "label": {
+  "cs": "16.–22. listopadu 2026",
+  "en": "16–22 November 2026"
+ },
+ "data_as_of": "2026-11-27",
+ "backfilled": {
+  "from": "2026-11-27",
+  "data_as_of": "2026-11-27"
+ },
+ "resp": {
+  "week": "2026-W46",
+  "lab_week": "2026-W47",
+  "weeks": [
+   "2026-W36",
+   "2026-W37",
+   "2026-W38",
+   "2026-W39",
+   "2026-W40",
+   "2026-W41",
+   "2026-W42",
+   "2026-W43",
+   "2026-W44",
+   "2026-W45",
+   "2026-W46",
+   "2026-W47"
+  ],
+  "provisional_weeks": [
+   "2026-W46",
+   "2026-W47"
+  ],
+  "tiles": [
+   {
+    "id": "ili",
+    "label": "Chřipka a podobná onemocnění (ILI)",
+    "label_en": "Influenza and similar illness (ILI)",
+    "unit": "per_100k",
+    "week": "2026-W46",
+    "value": 26.5,
+    "prev_week": "2026-W45",
+    "prev": 23.3,
+    "change_pct": 13.7,
+    "holiday": null,
+    "prev_holiday": null,
+    "series": [
+     {
+      "week": "2026-W36",
+      "value": 5.1
+     },
+     {
+      "week": "2026-W37",
+      "value": null
+     },
+     {
+      "week": "2026-W38",
+      "value": null
+     },
+     {
+      "week": "2026-W39",
+      "value": null
+     },
+     {
+      "week": "2026-W40",
+      "value": 15.1
+     },
+     {
+      "week": "2026-W41",
+      "value": 18.1
+     },
+     {
+      "week": "2026-W42",
+      "value": 18.8
+     },
+     {
+      "week": "2026-W43",
+      "value": 18.7
+     },
+     {
+      "week": "2026-W44",
+      "value": 14.4
+     },
+     {
+      "week": "2026-W45",
+      "value": 23.3
+     },
+     {
+      "week": "2026-W46",
+      "value": 26.5
+     },
+     {
+      "week": "2026-W47",
+      "value": null
+     }
+    ],
+    "level": "baseline",
+    "threshold": 49.4,
+    "trend": {
+     "category": "likely_growing",
+     "p_growth": 0.88
+    }
+   },
+   {
+    "id": "ari",
+    "label": "Všechny akutní respirační infekce (ARI)",
+    "label_en": "All acute respiratory infections (ARI)",
+    "unit": "per_100k",
+    "week": "2026-W46",
+    "value": 901.5,
+    "prev_week": "2026-W45",
+    "prev": 854.8,
+    "change_pct": 5.5,
+    "holiday": null,
+    "prev_holiday": null,
+    "series": [
+     {
+      "week": "2026-W36",
+      "value": 405.4
+     },
+     {
+      "week": "2026-W37",
+      "value": null
+     },
+     {
+      "week": "2026-W38",
+      "value": null
+     },
+     {
+      "week": "2026-W39",
+      "value": null
+     },
+     {
+      "week": "2026-W40",
+      "value": 751.6
+     },
+     {
+      "week": "2026-W41",
+      "value": 851.4
+     },
+     {
+      "week": "2026-W42",
+      "value": 829.6
+     },
+     {
+      "week": "2026-W43",
+      "value": 837.9
+     },
+     {
+      "week": "2026-W44",
+      "value": 646.5
+     },
+     {
+      "week": "2026-W45",
+      "value": 854.8
+     },
+     {
+      "week": "2026-W46",
+      "value": 901.5
+     },
+     {
+      "week": "2026-W47",
+      "value": null
+     }
+    ]
+   },
+   {
+    "id": "flu_pos",
+    "label": "Laboratorně potvrzená chřipka",
+    "label_en": "Laboratory-confirmed influenza",
+    "unit": "percent",
+    "week": "2026-W47",
+    "value": 2.3,
+    "detections": 19,
+    "tests": 833,
+    "min_tests": 30,
+    "prev_week": "2026-W46",
+    "prev": 1.0,
+    "direction": "higher",
+    "provisional": true,
+    "series": [
+     {
+      "week": "2026-W36",
+      "value": 0.3
+     },
+     {
+      "week": "2026-W37",
+      "value": 0.0
+     },
+     {
+      "week": "2026-W38",
+      "value": 0.0
+     },
+     {
+      "week": "2026-W39",
+      "value": 0.8
+     },
+     {
+      "week": "2026-W40",
+      "value": 0.3
+     },
+     {
+      "week": "2026-W41",
+      "value": 0.8
+     },
+     {
+      "week": "2026-W42",
+      "value": 0.5
+     },
+     {
+      "week": "2026-W43",
+      "value": 0.5
+     },
+     {
+      "week": "2026-W44",
+      "value": 1.8
+     },
+     {
+      "week": "2026-W45",
+      "value": 1.4
+     },
+     {
+      "week": "2026-W46",
+      "value": 1.0,
+      "provisional": true
+     },
+     {
+      "week": "2026-W47",
+      "value": 2.3,
+      "provisional": true
+     }
+    ]
+   },
+   {
+    "id": "rsv_pos",
+    "label": "Laboratorně potvrzený RSV",
+    "label_en": "Laboratory-confirmed RSV",
+    "unit": "percent",
+    "week": "2026-W47",
+    "value": 0.5,
+    "detections": 4,
+    "tests": 833,
+    "min_tests": 30,
+    "prev_week": "2026-W46",
+    "prev": 0.0,
+    "direction": "higher",
+    "provisional": true,
+    "series": [
+     {
+      "week": "2026-W36",
+      "value": 0.0
+     },
+     {
+      "week": "2026-W37",
+      "value": 0.0
+     },
+     {
+      "week": "2026-W38",
+      "value": 0.0
+     },
+     {
+      "week": "2026-W39",
+      "value": 0.3
+     },
+     {
+      "week": "2026-W40",
+      "value": 0.0
+     },
+     {
+      "week": "2026-W41",
+      "value": 0.1
+     },
+     {
+      "week": "2026-W42",
+      "value": 0.1
+     },
+     {
+      "week": "2026-W43",
+      "value": 0.3
+     },
+     {
+      "week": "2026-W44",
+      "value": 0.3
+     },
+     {
+      "week": "2026-W45",
+      "value": 0.0
+     },
+     {
+      "week": "2026-W46",
+      "value": 0.0,
+      "provisional": true
+     },
+     {
+      "week": "2026-W47",
+      "value": 0.5,
+      "provisional": true
+     }
+    ]
+   },
+   {
+    "id": "covid",
+    "label": "COVID-19",
+    "label_en": "COVID-19",
+    "unit": "count",
+    "week": "2026-W47",
+    "value": 1223,
+    "prev_week": "2026-W46",
+    "prev": 893,
+    "change_pct": 37.0,
+    "holiday": "public",
+    "prev_holiday": null,
+    "series": [
+     {
+      "week": "2026-W36",
+      "value": 76.0
+     },
+     {
+      "week": "2026-W37",
+      "value": 88.0
+     },
+     {
+      "week": "2026-W38",
+      "value": 194.0
+     },
+     {
+      "week": "2026-W39",
+      "value": 268.0
+     },
+     {
+      "week": "2026-W40",
+      "value": 379.0
+     },
+     {
+      "week": "2026-W41",
+      "value": 332.0
+     },
+     {
+      "week": "2026-W42",
+      "value": 320.0
+     },
+     {
+      "week": "2026-W43",
+      "value": 388.0
+     },
+     {
+      "week": "2026-W44",
+      "value": 347.0
+     },
+     {
+      "week": "2026-W45",
+      "value": 561.0
+     },
+     {
+      "week": "2026-W46",
+      "value": 893.0
+     },
+     {
+      "week": "2026-W47",
+      "value": 1223.0
+     }
+    ]
+   },
+   {
+    "id": "hosp",
+    "label": "Nově přijatí do nemocnice s respirační infekcí",
+    "label_en": "New hospital admissions with a respiratory infection",
+    "unit": "admissions",
+    "week": "2026-W47",
+    "value": 876,
+    "prev_week": "2026-W46",
+    "prev": 1032,
+    "change_pct": -15.1,
+    "holiday": "public",
+    "prev_holiday": null,
+    "series": [
+     {
+      "week": "2026-W36",
+      "value": 779.0
+     },
+     {
+      "week": "2026-W37",
+      "value": 804.0
+     },
+     {
+      "week": "2026-W38",
+      "value": 886.0
+     },
+     {
+      "week": "2026-W39",
+      "value": 945.0
+     },
+     {
+      "week": "2026-W40",
+      "value": 920.0
+     },
+     {
+      "week": "2026-W41",
+      "value": 1005.0
+     },
+     {
+      "week": "2026-W42",
+      "value": 1002.0
+     },
+     {
+      "week": "2026-W43",
+      "value": 978.0
+     },
+     {
+      "week": "2026-W44",
+      "value": 986.0
+     },
+     {
+      "week": "2026-W45",
+      "value": 939.0
+     },
+     {
+      "week": "2026-W46",
+      "value": 1032.0
+     },
+     {
+      "week": "2026-W47",
+      "value": 876.0
+     }
+    ]
+   }
+  ],
+  "facts": {
+   "values": {
+    "wk_syn": {
+     "raw": null,
+     "cs": "9.–15. listopadu",
+     "en": "9–15 November",
+     "week": "2026-W46"
+    },
+    "ili_now": {
+     "raw": 26.5,
+     "cs": "26,5",
+     "en": "26.5",
+     "week": "2026-W46"
+    },
+    "thr_epi": {
+     "raw": 49.4,
+     "cs": "49,4",
+     "en": "49.4",
+     "week": null
+    },
+    "level": {
+     "raw": null,
+     "cs": "pod epidemickým prahem",
+     "en": "below the epidemic threshold",
+     "week": null
+    },
+    "trend": {
+     "raw": null,
+     "cs": "pravděpodobně roste",
+     "en": "likely growing",
+     "week": null
+    },
+    "p_growth": {
+     "raw": 88.0,
+     "cs": "88 %",
+     "en": "88%",
+     "week": "2026-W46"
+    },
+    "ari_now": {
+     "raw": 901.5,
+     "cs": "901,5",
+     "en": "901.5",
+     "week": "2026-W46"
+    },
+    "wk_lab": {
+     "raw": null,
+     "cs": "16.–22. listopadu",
+     "en": "16–22 November",
+     "week": "2026-W47"
+    },
+    "flu_tests": {
+     "raw": 833,
+     "cs": "833",
+     "en": "833",
+     "week": "2026-W47"
+    },
+    "flu_when": {
+     "raw": null,
+     "cs": "v týdnu 16.–22. listopadu",
+     "en": "in the week of 16–22 November",
+     "week": null
+    },
+    "flu_pos": {
+     "raw": 2.3,
+     "cs": "2,3 %",
+     "en": "2.3%",
+     "week": "2026-W47"
+    },
+    "flu_det": {
+     "raw": 19,
+     "cs": "19",
+     "en": "19",
+     "week": "2026-W47"
+    },
+    "wk_lab_prev": {
+     "raw": null,
+     "cs": "9.–15. listopadu",
+     "en": "9–15 November",
+     "week": "2026-W46"
+    },
+    "flu_pos_prev": {
+     "raw": 1.0,
+     "cs": "1,0 %",
+     "en": "1.0%",
+     "week": "2026-W46"
+    },
+    "flu_dir": {
+     "raw": null,
+     "cs": "vyšší",
+     "en": "higher",
+     "week": null
+    },
+    "wk_rsv": {
+     "raw": null,
+     "cs": "16.–22. listopadu",
+     "en": "16–22 November",
+     "week": "2026-W47"
+    },
+    "rsv_pos": {
+     "raw": 0.5,
+     "cs": "0,5 %",
+     "en": "0.5%",
+     "week": "2026-W47"
+    },
+    "rsv_tests": {
+     "raw": 833,
+     "cs": "833",
+     "en": "833",
+     "week": "2026-W47"
+    },
+    "wk_cov": {
+     "raw": null,
+     "cs": "16.–22. listopadu",
+     "en": "16–22 November",
+     "week": "2026-W47"
+    },
+    "cov_cases": {
+     "raw": 1223,
+     "cs": "1 223",
+     "en": "1,223",
+     "week": "2026-W47"
+    },
+    "cov_when": {
+     "raw": null,
+     "cs": "v týdnu 16.–22. listopadu",
+     "en": "in the week of 16–22 November",
+     "week": null
+    },
+    "wk_hosp": {
+     "raw": null,
+     "cs": "16.–22. listopadu",
+     "en": "16–22 November",
+     "week": "2026-W47"
+    },
+    "hosp_new": {
+     "raw": 876,
+     "cs": "876",
+     "en": "876",
+     "week": "2026-W47"
+    },
+    "hosp_when": {
+     "raw": null,
+     "cs": "v týdnu 16.–22. listopadu",
+     "en": "in the week of 16–22 November",
+     "week": null
+    }
+   },
+   "facts": [
+    {
+     "id": "ili_now",
+     "kind": "measurement",
+     "cs": "Týden {wk_syn} – nemocnost onemocněními podobnými chřipce (ILI): {ili_now} na 100 tis. obyvatel.",
+     "en": "Week of {wk_syn} – influenza-like illness (ILI) rate: {ili_now} per 100,000 population."
+    },
+    {
+     "id": "level_now",
+     "kind": "category",
+     "cs": "Týden {wk_syn} – ILI: {level}; epidemický práh je {thr_epi} na 100 tis. obyvatel.",
+     "en": "Week of {wk_syn} – ILI: {level}; the epidemic threshold is {thr_epi} per 100,000."
+    },
+    {
+     "id": "trend",
+     "kind": "estimate",
+     "cs": "Trend ILI za poslední tři týdny k týdnu {wk_syn}: {trend} (pravděpodobnost růstu {p_growth}); jde o odhad.",
+     "en": "ILI trend over the last three weeks as of the week of {wk_syn}: {trend} (probability of growth {p_growth}); this is an estimate."
+    },
+    {
+     "id": "ari_now",
+     "kind": "measurement",
+     "cs": "Týden {wk_syn} – nemocnost akutními respiračními infekcemi (ARI): {ari_now} na 100 tis. obyvatel.",
+     "en": "Week of {wk_syn} – rate of acute respiratory infections (ARI): {ari_now} per 100,000 population."
+    },
+    {
+     "id": "flu_pos",
+     "kind": "measurement",
+     "cs": "Týden {wk_lab} – podíl vzorků pozitivních na chřipku: {flu_pos} ({flu_det} z {flu_tests} vyšetřených).",
+     "en": "Week of {wk_lab} – share of specimens positive for influenza: {flu_pos} ({flu_det} of {flu_tests} tested)."
+    },
+    {
+     "id": "flu_dir",
+     "kind": "category",
+     "cs": "Podíl vzorků pozitivních na chřipku: týden {wk_lab} proti týdnu {wk_lab_prev} ({flu_pos_prev}) {flu_dir}.",
+     "en": "Share of specimens positive for influenza: week of {wk_lab} versus week of {wk_lab_prev} ({flu_pos_prev}) {flu_dir}."
+    },
+    {
+     "id": "caveat_provisional",
+     "kind": "caveat",
+     "cs": "Laboratorní údaje za týden {wk_lab} jsou předběžné a ještě se doplňují. Podíl pozitivních tím systematicky vychýlen není.",
+     "en": "Laboratory figures for the week of {wk_lab} are provisional and still being completed. The share of positives is not systematically biased by this."
+    },
+    {
+     "id": "rsv_pos",
+     "kind": "measurement",
+     "cs": "Týden {wk_rsv} – podíl vzorků pozitivních na RSV: {rsv_pos} z {rsv_tests} vyšetřených.",
+     "en": "Week of {wk_rsv} – share of specimens positive for RSV: {rsv_pos} of {rsv_tests} tested."
+    },
+    {
+     "id": "cov_cases",
+     "kind": "measurement",
+     "cs": "Týden {wk_cov} – nově potvrzené případy covidu-19 podle MZČR: {cov_cases}. Počet závisí na tom, kolik se testuje.",
+     "en": "Week of {wk_cov} – newly confirmed COVID-19 cases according to the Ministry of Health: {cov_cases}. The count depends on how much testing is done."
+    },
+    {
+     "id": "hosp_new",
+     "kind": "measurement",
+     "cs": "Týden {wk_hosp} – nově přijatí do nemocnice se zaznamenanou akutní respirační infekcí podle denního reportu ÚZIS: {hosp_new}. Počítá se každá hospitalizace, při které byla infekce zaznamenána, ne jen hospitalizace kvůli ní.",
+     "en": "Week of {wk_hosp} – new hospital admissions with a recorded acute respiratory infection according to the daily ÚZIS report: {hosp_new}. Every hospital stay during which the infection was recorded is counted, not only stays because of it."
+    },
+    {
+     "id": "source",
+     "kind": "meta",
+     "cs": "Zdroj: hlášení praktických lékařů a laboratoří (ECDC ERVISS, WHO FluID), případy covidu-19 MZČR, hospitalizace ÚZIS (denní reporting e-surveillance); práh, trend a podíly počítá Pathogen Portal.",
+     "en": "Source: reports from general practitioners and laboratories (ECDC ERVISS, WHO FluID), COVID-19 cases from the Ministry of Health, hospitalisations from ÚZIS (daily e-surveillance reporting); the threshold, trend and shares are computed by Pathogen Portal."
+    }
+   ],
+   "required": [
+    "ili_now",
+    "level_now",
+    "trend",
+    "flu_pos",
+    "caveat_provisional"
+   ]
+  },
+  "comment": {
+   "origin": "template",
+   "cs": "V týdnu 9.–15. listopadu byla nemocnost onemocněními podobnými chřipce (ILI) 26,5 na 100 tis. obyvatel, pod epidemickým prahem (práh 49,4). Trend za poslední tři týdny je podle odhadu: pravděpodobně roste (pravděpodobnost růstu 88 %). Podíl vzorků pozitivních na chřipku byl v týdnu 16.–22. listopadu 2,3 % (19 z 833 vyšetřených), proti předchozímu týdnu vyšší. Laboratorní údaje jsou předběžné. Nově potvrzených případů covidu-19 bylo v týdnu 16.–22. listopadu 1 223.",
+   "en": "In the week of 9–15 November, the rate of influenza-like illness (ILI) was 26.5 per 100,000 population, below the epidemic threshold (threshold 49.4). The trend over the last three weeks is estimated as likely growing (probability of growth 88%). The share of specimens positive for influenza in the week of 16–22 November was 2.3% (19 of 833 tested), higher than the week before. The laboratory figures are provisional. Newly confirmed COVID-19 cases in the week of 16–22 November: 1,223.",
+   "sentences": [
+    {
+     "cs": "V týdnu 9.–15. listopadu byla nemocnost onemocněními podobnými chřipce (ILI) 26,5 na 100 tis. obyvatel, pod epidemickým prahem (práh 49,4).",
+     "en": "In the week of 9–15 November, the rate of influenza-like illness (ILI) was 26.5 per 100,000 population, below the epidemic threshold (threshold 49.4).",
+     "facts": [
+      "ili_now",
+      "level_now"
+     ]
+    },
+    {
+     "cs": "Trend za poslední tři týdny je podle odhadu: pravděpodobně roste (pravděpodobnost růstu 88 %).",
+     "en": "The trend over the last three weeks is estimated as likely growing (probability of growth 88%).",
+     "facts": [
+      "trend"
+     ]
+    },
+    {
+     "cs": "Podíl vzorků pozitivních na chřipku byl v týdnu 16.–22. listopadu 2,3 % (19 z 833 vyšetřených), proti předchozímu týdnu vyšší.",
+     "en": "The share of specimens positive for influenza in the week of 16–22 November was 2.3% (19 of 833 tested), higher than the week before.",
+     "facts": [
+      "flu_pos",
+      "flu_dir"
+     ]
+    },
+    {
+     "cs": "Laboratorní údaje jsou předběžné.",
+     "en": "The laboratory figures are provisional.",
+     "facts": [
+      "caveat_provisional"
+     ]
+    },
+    {
+     "cs": "Nově potvrzených případů covidu-19 bylo v týdnu 16.–22. listopadu 1 223.",
+     "en": "Newly confirmed COVID-19 cases in the week of 16–22 November: 1,223.",
+     "facts": [
+      "cov_cases"
+     ]
+    }
+   ]
+  },
+  "meta": {
+   "title": {
+    "cs": "Respirační infekce v ČR — přehled týdne (ILI, ARI, pozitivita chřipky a RSV, covid)",
+    "en": "Respiratory infections in Czechia — the week at a glance (ILI, ARI, influenza and RSV positivity, COVID-19)"
+   },
+   "source_ids": [
+    "ecdc-erviss",
+    "who-fluid-flunet",
+    "mzcr-covid",
+    "uzis-esurveillance"
+   ],
+   "licence": {
+    "id": "source-terms",
+    "name": {
+     "cs": "platí podmínky zdroje",
+     "en": "the terms of the source apply"
+    },
+    "restricted_by": [
+     "ecdc-erviss",
+     "who-fluid-flunet",
+     "uzis-esurveillance"
+    ]
+   }
+  }
+ },
+ "isin": {
+  "week": "2026-W47",
+  "first_week": "2026-W36",
+  "diseases": [
+   {
+    "code": "B01",
+    "name": {
+     "cs": "Plané neštovice",
+     "en": "Chickenpox"
+    },
+    "last_week": 550,
+    "n4": 1956,
+    "p4": 1108,
+    "ews_share": 87.0,
+    "series": [
+     117,
+     96,
+     139,
+     158,
+     181,
+     265,
+     306,
+     356,
+     320,
+     575,
+     511,
+     550
+    ],
+    "ews": [
+     104,
+     80,
+     106,
+     140,
+     164,
+     245,
+     285,
+     319,
+     293,
+     517,
+     453,
+     524
+    ],
+    "dashboard": "infectious-diseases-childhood"
+   },
+   {
+    "code": "B02",
+    "name": {
+     "cs": "Pásový opar",
+     "en": "Shingles"
+    },
+    "last_week": 409,
+    "n4": 1517,
+    "p4": 1574,
+    "ews_share": 92.0,
+    "series": [
+     477,
+     412,
+     429,
+     416,
+     378,
+     394,
+     374,
+     428,
+     329,
+     400,
+     379,
+     409
+    ],
+    "ews": [
+     451,
+     386,
+     409,
+     398,
+     359,
+     371,
+     348,
+     403,
+     316,
+     377,
+     349,
+     368
+    ],
+    "dashboard": "infectious-diseases-childhood"
+   },
+   {
+    "code": "A69.2",
+    "name": {
+     "cs": "Lymeská borelióza",
+     "en": "Lyme disease"
+    },
+    "last_week": 262,
+    "n4": 1243,
+    "p4": 1670,
+    "ews_share": 80.9,
+    "series": [
+     584,
+     546,
+     369,
+     520,
+     356,
+     438,
+     510,
+     366,
+     273,
+     392,
+     316,
+     262
+    ],
+    "ews": [
+     471,
+     413,
+     282,
+     408,
+     292,
+     361,
+     436,
+     299,
+     213,
+     326,
+     261,
+     211
+    ],
+    "dashboard": "infectious-diseases-vector"
+   },
+   {
+    "code": "B86",
+    "name": {
+     "cs": "Svrab",
+     "en": "Scabies"
+    },
+    "last_week": 366,
+    "n4": 1619,
+    "p4": 1349,
+    "ews_share": 69.5,
+    "series": [
+     246,
+     209,
+     263,
+     370,
+     215,
+     343,
+     409,
+     382,
+     312,
+     400,
+     541,
+     366
+    ],
+    "ews": [
+     210,
+     171,
+     200,
+     278,
+     175,
+     230,
+     285,
+     290,
+     240,
+     303,
+     365,
+     279
+    ],
+    "dashboard": "infectious-diseases-skin"
+   },
+   {
+    "code": "A04.5",
+    "name": {
+     "cs": "Kampylobakterióza",
+     "en": "Campylobacteriosis"
+    },
+    "last_week": 252,
+    "n4": 1125,
+    "p4": 1168,
+    "ews_share": 17.3,
+    "series": [
+     393,
+     482,
+     311,
+     325,
+     247,
+     335,
+     296,
+     290,
+     316,
+     290,
+     267,
+     252
+    ],
+    "ews": [
+     86,
+     107,
+     76,
+     80,
+     60,
+     84,
+     59,
+     75,
+     66,
+     74,
+     67,
+     54
+    ],
+    "dashboard": "infectious-diseases-gastro"
+   },
+   {
+    "code": "A02",
+    "name": {
+     "cs": "Salmonelóza",
+     "en": "Salmonellosis"
+    },
+    "last_week": 134,
+    "n4": 572,
+    "p4": 1198,
+    "ews_share": 24.2,
+    "series": [
+     224,
+     224,
+     224,
+     250,
+     245,
+     379,
+     329,
+     245,
+     166,
+     144,
+     128,
+     134
+    ],
+    "ews": [
+     57,
+     64,
+     74,
+     61,
+     100,
+     194,
+     59,
+     65,
+     46,
+     51,
+     35,
+     36
+    ],
+    "dashboard": "infectious-diseases-gastro"
+   },
+   {
+    "code": "B27",
+    "name": {
+     "cs": "Infekční mononukleóza",
+     "en": "Infectious mononucleosis"
+    },
+    "last_week": 88,
+    "n4": 374,
+    "p4": 442,
+    "ews_share": 87.4,
+    "series": [
+     107,
+     119,
+     85,
+     127,
+     74,
+     120,
+     132,
+     116,
+     66,
+     108,
+     112,
+     88
+    ],
+    "ews": [
+     101,
+     107,
+     77,
+     115,
+     68,
+     110,
+     119,
+     110,
+     61,
+     94,
+     102,
+     81
+    ],
+    "dashboard": "infectious-diseases-childhood"
+   },
+   {
+    "code": "B15",
+    "name": {
+     "cs": "Hepatitida A",
+     "en": "Hepatitis A"
+    },
+    "last_week": 26,
+    "n4": 81,
+    "p4": 93,
+    "ews_share": 25.2,
+    "series": [
+     25,
+     25,
+     38,
+     25,
+     14,
+     46,
+     21,
+     12,
+     6,
+     32,
+     17,
+     26
+    ],
+    "ews": [
+     13,
+     8,
+     15,
+     9,
+     4,
+     20,
+     12,
+     4,
+     1,
+     13,
+     9,
+     19
+    ],
+    "dashboard": "infectious-diseases-hepatitis"
+   },
+   {
+    "code": "A37.0",
+    "name": {
+     "cs": "Černý kašel",
+     "en": "Whooping cough"
+    },
+    "last_week": 19,
+    "n4": 120,
+    "p4": 113,
+    "ews_share": 31.0,
+    "series": [
+     35,
+     38,
+     43,
+     27,
+     15,
+     30,
+     35,
+     33,
+     29,
+     31,
+     41,
+     19
+    ],
+    "ews": [
+     15,
+     9,
+     14,
+     6,
+     4,
+     10,
+     12,
+     12,
+     17,
+     16,
+     18,
+     9
+    ],
+    "dashboard": "infectious-diseases-childhood"
+   },
+   {
+    "code": "B26",
+    "name": {
+     "cs": "Příušnice",
+     "en": "Mumps"
+    },
+    "last_week": 1,
+    "n4": 6,
+    "p4": 13,
+    "ews_share": 84.3,
+    "series": [
+     5,
+     1,
+     0,
+     5,
+     2,
+     4,
+     3,
+     4,
+     0,
+     3,
+     2,
+     1
+    ],
+    "ews": [
+     3,
+     1,
+     0,
+     4,
+     2,
+     4,
+     3,
+     4,
+     0,
+     3,
+     1,
+     1
+    ],
+    "dashboard": "infectious-diseases-childhood"
+   },
+   {
+    "code": "B05",
+    "name": {
+     "cs": "Spalničky",
+     "en": "Measles"
+    },
+    "last_week": 0,
+    "n4": 0,
+    "p4": 1,
+    "ews_share": 20.0,
+    "series": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "ews": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dashboard": "infectious-diseases-childhood"
+   }
+  ],
+  "weeks": [
+   "2026-W36",
+   "2026-W37",
+   "2026-W38",
+   "2026-W39",
+   "2026-W40",
+   "2026-W41",
+   "2026-W42",
+   "2026-W43",
+   "2026-W44",
+   "2026-W45",
+   "2026-W46",
+   "2026-W47"
+  ],
+  "facts": {
+   "values": {
+    "wk_isin": {
+     "raw": null,
+     "cs": "16.–22. listopadu",
+     "en": "16–22 November",
+     "week": "2026-W47"
+    },
+    "top1": {
+     "raw": null,
+     "cs": "plané neštovice",
+     "en": "chickenpox",
+     "week": null
+    },
+    "n1": {
+     "raw": 550,
+     "cs": "550",
+     "en": "550",
+     "week": "2026-W47"
+    },
+    "top2": {
+     "raw": null,
+     "cs": "pásový opar",
+     "en": "shingles",
+     "week": null
+    },
+    "n2": {
+     "raw": 409,
+     "cs": "409",
+     "en": "409",
+     "week": "2026-W47"
+    },
+    "top3": {
+     "raw": null,
+     "cs": "svrab",
+     "en": "scabies",
+     "week": null
+    },
+    "n3": {
+     "raw": 366,
+     "cs": "366",
+     "en": "366",
+     "week": "2026-W47"
+    },
+    "name_1": {
+     "raw": null,
+     "cs": "plané neštovice",
+     "en": "chickenpox",
+     "week": null
+    },
+    "n4_1": {
+     "raw": 1956,
+     "cs": "1 956",
+     "en": "1,956",
+     "week": "2026-W47"
+    },
+    "p4_1": {
+     "raw": 1108,
+     "cs": "1 108",
+     "en": "1,108",
+     "week": null
+    },
+    "dir_1": {
+     "raw": null,
+     "cs": "víc než",
+     "en": "more than",
+     "week": null
+    },
+    "name_2": {
+     "raw": null,
+     "cs": "salmonelóza",
+     "en": "salmonellosis",
+     "week": null
+    },
+    "n4_2": {
+     "raw": 572,
+     "cs": "572",
+     "en": "572",
+     "week": "2026-W47"
+    },
+    "p4_2": {
+     "raw": 1198,
+     "cs": "1 198",
+     "en": "1,198",
+     "week": null
+    },
+    "dir_2": {
+     "raw": null,
+     "cs": "méně než",
+     "en": "fewer than",
+     "week": null
+    },
+    "name_3": {
+     "raw": null,
+     "cs": "lymeská borelióza",
+     "en": "lyme disease",
+     "week": null
+    },
+    "n4_3": {
+     "raw": 1243,
+     "cs": "1 243",
+     "en": "1,243",
+     "week": "2026-W47"
+    },
+    "p4_3": {
+     "raw": 1670,
+     "cs": "1 670",
+     "en": "1,670",
+     "week": null
+    },
+    "dir_3": {
+     "raw": null,
+     "cs": "méně než",
+     "en": "fewer than",
+     "week": null
+    },
+    "ews_names": {
+     "raw": null,
+     "cs": "plané neštovice, pásový opar, lymeská borelióza, svrab, infekční mononukleóza, příušnice",
+     "en": "chickenpox, shingles, lyme disease, scabies, infectious mononucleosis, mumps",
+     "week": null
+    }
+   },
+   "facts": [
+    {
+     "id": "isin_top",
+     "kind": "measurement",
+     "cs": "Týden {wk_isin} – nejvíc hlášených případů z 11 sledovaných nemocí: {top1} ({n1}), {top2} ({n2}), {top3} ({n3}).",
+     "en": "Week of {wk_isin} – most reported cases among the 11 diseases followed: {top1} ({n1}), {top2} ({n2}), {top3} ({n3})."
+    },
+    {
+     "id": "isin_move_1",
+     "kind": "measurement",
+     "cs": "{name_1}: za čtyři týdny do {wk_isin} {n4_1} hlášených případů, {dir_1} za čtyři týdny před nimi ({p4_1}).",
+     "en": "{name_1}: {n4_1} reported cases in the four weeks to {wk_isin}, {dir_1} in the four weeks before ({p4_1})."
+    },
+    {
+     "id": "isin_move_2",
+     "kind": "measurement",
+     "cs": "{name_2}: za čtyři týdny do {wk_isin} {n4_2} hlášených případů, {dir_2} za čtyři týdny před nimi ({p4_2}).",
+     "en": "{name_2}: {n4_2} reported cases in the four weeks to {wk_isin}, {dir_2} in the four weeks before ({p4_2})."
+    },
+    {
+     "id": "isin_move_3",
+     "kind": "measurement",
+     "cs": "{name_3}: za čtyři týdny do {wk_isin} {n4_3} hlášených případů, {dir_3} za čtyři týdny před nimi ({p4_3}).",
+     "en": "{name_3}: {n4_3} reported cases in the four weeks to {wk_isin}, {dir_3} in the four weeks before ({p4_3})."
+    },
+    {
+     "id": "isin_ews",
+     "kind": "caveat",
+     "cs": "U nemocí {ews_names} vzniká většina letošních záznamů z hlášení EWS, které se používá od července 2025; s předchozími roky se jejich počty srovnávat nedají.",
+     "en": "For {ews_names}, most of this year's records come from EWS reports, in use since July 2025; their numbers cannot be compared with previous years."
+    },
+    {
+     "id": "isin_source",
+     "kind": "source",
+     "cs": "Údaje jsou z týdenního souhrnu ÚZIS: hlášené případy 11 sledovaných nemocí.",
+     "en": "The figures come from the weekly ÚZIS summary: reported cases of 11 diseases."
+    }
+   ],
+   "required": [
+    "isin_top",
+    "isin_move_1"
+   ]
+  }
+ },
+ "signals": {
+  "weekly": {
+   "period": "2026-10",
+   "n_series": 90,
+   "n_signals": 4,
+   "n_conclusive": 4,
+   "n_undecided": 0,
+   "top": [
+    {
+     "diagnosis": {
+      "cs": "Salmonelóza",
+      "en": "Salmonellosis"
+     },
+     "region": {
+      "cs": "Hl. m. Praha",
+      "en": "Prague"
+     },
+     "code": "A02",
+     "region_code": "CZ010",
+     "observed": 386.0,
+     "expected": 47.55,
+     "threshold": 84.9,
+     "score": 9.06,
+     "type": "glm"
+    },
+    {
+     "diagnosis": {
+      "cs": "Salmonelóza",
+      "en": "Salmonellosis"
+     },
+     "region": {
+      "cs": "Česká republika",
+      "en": "Czechia"
+     },
+     "code": "A02",
+     "region_code": "CZ",
+     "observed": 1241.0,
+     "expected": 746.64,
+     "threshold": 954.28,
+     "score": 2.38,
+     "type": "glm"
+    },
+    {
+     "diagnosis": {
+      "cs": "Salmonelóza",
+      "en": "Salmonellosis"
+     },
+     "region": {
+      "cs": "Středočeský kraj",
+      "en": "Central Bohemian Region"
+     },
+     "code": "A02",
+     "region_code": "CZ020",
+     "observed": 158.0,
+     "expected": 104.19,
+     "threshold": 148.95,
+     "score": 1.2,
+     "type": "glm"
+    },
+    {
+     "diagnosis": {
+      "cs": "Salmonelóza",
+      "en": "Salmonellosis"
+     },
+     "region": {
+      "cs": "Liberecký kraj",
+      "en": "Liberec Region"
+     },
+     "code": "A02",
+     "region_code": "CZ051",
+     "observed": 37.0,
+     "expected": 23.0,
+     "threshold": 36.54,
+     "score": 1.03,
+     "type": "glm"
+    }
+   ]
+  }
+ },
+ "lead_facts": {
+  "values": {
+   "wk_syn": {
+    "raw": null,
+    "cs": "9.–15. listopadu",
+    "en": "9–15 November",
+    "week": "2026-W46"
+   },
+   "ili_now": {
+    "raw": 26.5,
+    "cs": "26,5",
+    "en": "26.5",
+    "week": "2026-W46"
+   },
+   "thr_epi": {
+    "raw": 49.4,
+    "cs": "49,4",
+    "en": "49.4",
+    "week": null
+   },
+   "level": {
+    "raw": null,
+    "cs": "pod epidemickým prahem",
+    "en": "below the epidemic threshold",
+    "week": null
+   },
+   "trend": {
+    "raw": null,
+    "cs": "pravděpodobně roste",
+    "en": "likely growing",
+    "week": null
+   },
+   "p_growth": {
+    "raw": 88.0,
+    "cs": "88 %",
+    "en": "88%",
+    "week": "2026-W46"
+   },
+   "ari_now": {
+    "raw": 901.5,
+    "cs": "901,5",
+    "en": "901.5",
+    "week": "2026-W46"
+   },
+   "wk_lab": {
+    "raw": null,
+    "cs": "16.–22. listopadu",
+    "en": "16–22 November",
+    "week": "2026-W47"
+   },
+   "flu_tests": {
+    "raw": 833,
+    "cs": "833",
+    "en": "833",
+    "week": "2026-W47"
+   },
+   "flu_when": {
+    "raw": null,
+    "cs": "v týdnu 16.–22. listopadu",
+    "en": "in the week of 16–22 November",
+    "week": null
+   },
+   "flu_pos": {
+    "raw": 2.3,
+    "cs": "2,3 %",
+    "en": "2.3%",
+    "week": "2026-W47"
+   },
+   "flu_det": {
+    "raw": 19,
+    "cs": "19",
+    "en": "19",
+    "week": "2026-W47"
+   },
+   "wk_lab_prev": {
+    "raw": null,
+    "cs": "9.–15. listopadu",
+    "en": "9–15 November",
+    "week": "2026-W46"
+   },
+   "flu_pos_prev": {
+    "raw": 1.0,
+    "cs": "1,0 %",
+    "en": "1.0%",
+    "week": "2026-W46"
+   },
+   "flu_dir": {
+    "raw": null,
+    "cs": "vyšší",
+    "en": "higher",
+    "week": null
+   },
+   "wk_rsv": {
+    "raw": null,
+    "cs": "16.–22. listopadu",
+    "en": "16–22 November",
+    "week": "2026-W47"
+   },
+   "rsv_pos": {
+    "raw": 0.5,
+    "cs": "0,5 %",
+    "en": "0.5%",
+    "week": "2026-W47"
+   },
+   "rsv_tests": {
+    "raw": 833,
+    "cs": "833",
+    "en": "833",
+    "week": "2026-W47"
+   },
+   "wk_cov": {
+    "raw": null,
+    "cs": "16.–22. listopadu",
+    "en": "16–22 November",
+    "week": "2026-W47"
+   },
+   "cov_cases": {
+    "raw": 1223,
+    "cs": "1 223",
+    "en": "1,223",
+    "week": "2026-W47"
+   },
+   "cov_when": {
+    "raw": null,
+    "cs": "v týdnu 16.–22. listopadu",
+    "en": "in the week of 16–22 November",
+    "week": null
+   },
+   "wk_hosp": {
+    "raw": null,
+    "cs": "16.–22. listopadu",
+    "en": "16–22 November",
+    "week": "2026-W47"
+   },
+   "hosp_new": {
+    "raw": 876,
+    "cs": "876",
+    "en": "876",
+    "week": "2026-W47"
+   },
+   "hosp_when": {
+    "raw": null,
+    "cs": "v týdnu 16.–22. listopadu",
+    "en": "in the week of 16–22 November",
+    "week": null
+   },
+   "wk_isin": {
+    "raw": null,
+    "cs": "16.–22. listopadu",
+    "en": "16–22 November",
+    "week": "2026-W47"
+   },
+   "top1": {
+    "raw": null,
+    "cs": "plané neštovice",
+    "en": "chickenpox",
+    "week": null
+   },
+   "n1": {
+    "raw": 550,
+    "cs": "550",
+    "en": "550",
+    "week": "2026-W47"
+   },
+   "top2": {
+    "raw": null,
+    "cs": "pásový opar",
+    "en": "shingles",
+    "week": null
+   },
+   "n2": {
+    "raw": 409,
+    "cs": "409",
+    "en": "409",
+    "week": "2026-W47"
+   },
+   "top3": {
+    "raw": null,
+    "cs": "svrab",
+    "en": "scabies",
+    "week": null
+   },
+   "n3": {
+    "raw": 366,
+    "cs": "366",
+    "en": "366",
+    "week": "2026-W47"
+   },
+   "name_1": {
+    "raw": null,
+    "cs": "plané neštovice",
+    "en": "chickenpox",
+    "week": null
+   },
+   "n4_1": {
+    "raw": 1956,
+    "cs": "1 956",
+    "en": "1,956",
+    "week": "2026-W47"
+   },
+   "p4_1": {
+    "raw": 1108,
+    "cs": "1 108",
+    "en": "1,108",
+    "week": null
+   },
+   "dir_1": {
+    "raw": null,
+    "cs": "víc než",
+    "en": "more than",
+    "week": null
+   },
+   "name_2": {
+    "raw": null,
+    "cs": "salmonelóza",
+    "en": "salmonellosis",
+    "week": null
+   },
+   "n4_2": {
+    "raw": 572,
+    "cs": "572",
+    "en": "572",
+    "week": "2026-W47"
+   },
+   "p4_2": {
+    "raw": 1198,
+    "cs": "1 198",
+    "en": "1,198",
+    "week": null
+   },
+   "dir_2": {
+    "raw": null,
+    "cs": "méně než",
+    "en": "fewer than",
+    "week": null
+   },
+   "name_3": {
+    "raw": null,
+    "cs": "lymeská borelióza",
+    "en": "lyme disease",
+    "week": null
+   },
+   "n4_3": {
+    "raw": 1243,
+    "cs": "1 243",
+    "en": "1,243",
+    "week": "2026-W47"
+   },
+   "p4_3": {
+    "raw": 1670,
+    "cs": "1 670",
+    "en": "1,670",
+    "week": null
+   },
+   "dir_3": {
+    "raw": null,
+    "cs": "méně než",
+    "en": "fewer than",
+    "week": null
+   },
+   "ews_names": {
+    "raw": null,
+    "cs": "plané neštovice, pásový opar, lymeská borelióza, svrab, infekční mononukleóza, příušnice",
+    "en": "chickenpox, shingles, lyme disease, scabies, infectious mononucleosis, mumps",
+    "week": null
+   }
+  },
+  "facts": [
+   {
+    "id": "ili_now",
+    "kind": "measurement",
+    "cs": "Týden {wk_syn} – nemocnost onemocněními podobnými chřipce (ILI): {ili_now} na 100 tis. obyvatel.",
+    "en": "Week of {wk_syn} – influenza-like illness (ILI) rate: {ili_now} per 100,000 population."
+   },
+   {
+    "id": "level_now",
+    "kind": "category",
+    "cs": "Týden {wk_syn} – ILI: {level}; epidemický práh je {thr_epi} na 100 tis. obyvatel.",
+    "en": "Week of {wk_syn} – ILI: {level}; the epidemic threshold is {thr_epi} per 100,000."
+   },
+   {
+    "id": "trend",
+    "kind": "estimate",
+    "cs": "Trend ILI za poslední tři týdny k týdnu {wk_syn}: {trend} (pravděpodobnost růstu {p_growth}); jde o odhad.",
+    "en": "ILI trend over the last three weeks as of the week of {wk_syn}: {trend} (probability of growth {p_growth}); this is an estimate."
+   },
+   {
+    "id": "flu_pos",
+    "kind": "measurement",
+    "cs": "Týden {wk_lab} – podíl vzorků pozitivních na chřipku: {flu_pos} ({flu_det} z {flu_tests} vyšetřených).",
+    "en": "Week of {wk_lab} – share of specimens positive for influenza: {flu_pos} ({flu_det} of {flu_tests} tested)."
+   },
+   {
+    "id": "flu_dir",
+    "kind": "category",
+    "cs": "Podíl vzorků pozitivních na chřipku: týden {wk_lab} proti týdnu {wk_lab_prev} ({flu_pos_prev}) {flu_dir}.",
+    "en": "Share of specimens positive for influenza: week of {wk_lab} versus week of {wk_lab_prev} ({flu_pos_prev}) {flu_dir}."
+   },
+   {
+    "id": "caveat_provisional",
+    "kind": "caveat",
+    "cs": "Laboratorní údaje za týden {wk_lab} jsou předběžné a ještě se doplňují. Podíl pozitivních tím systematicky vychýlen není.",
+    "en": "Laboratory figures for the week of {wk_lab} are provisional and still being completed. The share of positives is not systematically biased by this."
+   },
+   {
+    "id": "cov_cases",
+    "kind": "measurement",
+    "cs": "Týden {wk_cov} – nově potvrzené případy covidu-19 podle MZČR: {cov_cases}. Počet závisí na tom, kolik se testuje.",
+    "en": "Week of {wk_cov} – newly confirmed COVID-19 cases according to the Ministry of Health: {cov_cases}. The count depends on how much testing is done."
+   },
+   {
+    "id": "hosp_new",
+    "kind": "measurement",
+    "cs": "Týden {wk_hosp} – nově přijatí do nemocnice se zaznamenanou akutní respirační infekcí podle denního reportu ÚZIS: {hosp_new}. Počítá se každá hospitalizace, při které byla infekce zaznamenána, ne jen hospitalizace kvůli ní.",
+    "en": "Week of {wk_hosp} – new hospital admissions with a recorded acute respiratory infection according to the daily ÚZIS report: {hosp_new}. Every hospital stay during which the infection was recorded is counted, not only stays because of it."
+   },
+   {
+    "id": "isin_top",
+    "kind": "measurement",
+    "cs": "Týden {wk_isin} – nejvíc hlášených případů z 11 sledovaných nemocí: {top1} ({n1}), {top2} ({n2}), {top3} ({n3}).",
+    "en": "Week of {wk_isin} – most reported cases among the 11 diseases followed: {top1} ({n1}), {top2} ({n2}), {top3} ({n3})."
+   },
+   {
+    "id": "isin_move_1",
+    "kind": "measurement",
+    "cs": "{name_1}: za čtyři týdny do {wk_isin} {n4_1} hlášených případů, {dir_1} za čtyři týdny před nimi ({p4_1}).",
+    "en": "{name_1}: {n4_1} reported cases in the four weeks to {wk_isin}, {dir_1} in the four weeks before ({p4_1})."
+   },
+   {
+    "id": "isin_ews",
+    "kind": "caveat",
+    "cs": "U nemocí {ews_names} vzniká většina letošních záznamů z hlášení EWS, které se používá od července 2025; s předchozími roky se jejich počty srovnávat nedají.",
+    "en": "For {ews_names}, most of this year's records come from EWS reports, in use since July 2025; their numbers cannot be compared with previous years."
+   }
+  ],
+  "required": [
+   "ili_now",
+   "level_now",
+   "trend",
+   "isin_move_1"
+  ]
+ },
+ "sources": [
+  "ecdc-erviss",
+  "mzcr-covid",
+  "uzis-esurveillance",
+  "uzis-isin-weekly",
+  "who-fluid-flunet"
+ ],
+ "texts": {
+  "lead": {
+   "cs": {
+    "origin": "model",
+    "text": "V týdnu 9.–15. listopadu činila nemocnost onemocněními podobnými chřipce (ILI) 26,5 na 100 tis. obyvatel, byla pod epidemickým prahem a podle odhadu za poslední tři týdny pravděpodobně roste. Plané neštovice měly za čtyři týdny do 16.–22. listopadu 1 956 hlášených případů, víc než za čtyři týdny před nimi (1 108).",
+    "warnings": [],
+    "rounds": 0,
+    "basis": [
+     {
+      "text": "V týdnu 9.–15. listopadu činila nemocnost onemocněními podobnými chřipce (ILI) 26,5 na 100 tis. obyvatel, byla pod epidemickým prahem a podle odhadu za poslední tři týdny pravděpodobně roste.",
+      "facts": [
+       "Týden 9.–15. listopadu – nemocnost onemocněními podobnými chřipce (ILI): 26,5 na 100 tis. obyvatel.",
+       "Týden 9.–15. listopadu – ILI: pod epidemickým prahem; epidemický práh je 49,4 na 100 tis. obyvatel.",
+       "Trend ILI za poslední tři týdny k týdnu 9.–15. listopadu: pravděpodobně roste (pravděpodobnost růstu 88 %); jde o odhad."
+      ]
+     },
+     {
+      "text": "Plané neštovice měly za čtyři týdny do 16.–22. listopadu 1 956 hlášených případů, víc než za čtyři týdny před nimi (1 108).",
+      "facts": [
+       "Plané neštovice: za čtyři týdny do 16.–22. listopadu 1 956 hlášených případů, víc než za čtyři týdny před nimi (1 108)."
+      ]
+     }
+    ]
+   },
+   "en": {
+    "origin": "model",
+    "text": "In the week of 9–15 November, the influenza-like illness (ILI) rate was 26.5 per 100,000 population, below the epidemic threshold; the estimated trend over the last three weeks was likely growing (probability of growth 88%). Chickenpox had 1,956 reported cases in the four weeks to 16–22 November, more than the 1,108 in the four weeks before.",
+    "warnings": [],
+    "rounds": 0,
+    "basis": [
+     {
+      "text": "In the week of 9–15 November, the influenza-like illness (ILI) rate was 26.5 per 100,000 population, below the epidemic threshold; the estimated trend over the last three weeks was likely growing (probability of growth 88%).",
+      "facts": [
+       "Week of 9–15 November – influenza-like illness (ILI) rate: 26.5 per 100,000 population.",
+       "Week of 9–15 November – ILI: below the epidemic threshold; the epidemic threshold is 49.4 per 100,000.",
+       "ILI trend over the last three weeks as of the week of 9–15 November: likely growing (probability of growth 88%); this is an estimate."
+      ]
+     },
+     {
+      "text": "Chickenpox had 1,956 reported cases in the four weeks to 16–22 November, more than the 1,108 in the four weeks before.",
+      "facts": [
+       "Chickenpox: 1,956 reported cases in the four weeks to 16–22 November, more than in the four weeks before (1,108)."
+      ]
+     }
+    ]
+   }
+  },
+  "resp": {
+   "cs": {
+    "origin": "model",
+    "text": "V týdnu 9.–15. listopadu činila nemocnost onemocněními podobnými chřipce (ILI) 26,5 na 100 tis. obyvatel a byla pod epidemickým prahem; epidemický práh je 49,4 na 100 tis. obyvatel. Podle odhadu trend ILI za poslední tři týdny pravděpodobně roste, s pravděpodobností růstu 88 %. Laboratoře v týdnu 16.–22. listopadu určily jako pozitivní na chřipku 2,3 % vzorků, tedy 19 z 833 vyšetřených; proti předchozímu týdnu byl podíl vyšší. Tyto laboratorní údaje jsou předběžné a ještě se doplňují, podíl pozitivních tím ale systematicky vychýlen není.",
+    "warnings": [],
+    "rounds": 0,
+    "basis": [
+     {
+      "text": "V týdnu 9.–15. listopadu činila nemocnost onemocněními podobnými chřipce (ILI) 26,5 na 100 tis. obyvatel a byla pod epidemickým prahem; epidemický práh je 49,4 na 100 tis. obyvatel.",
+      "facts": [
+       "Týden 9.–15. listopadu – nemocnost onemocněními podobnými chřipce (ILI): 26,5 na 100 tis. obyvatel.",
+       "Týden 9.–15. listopadu – ILI: pod epidemickým prahem; epidemický práh je 49,4 na 100 tis. obyvatel."
+      ]
+     },
+     {
+      "text": "Podle odhadu trend ILI za poslední tři týdny pravděpodobně roste, s pravděpodobností růstu 88 %.",
+      "facts": [
+       "Trend ILI za poslední tři týdny k týdnu 9.–15. listopadu: pravděpodobně roste (pravděpodobnost růstu 88 %); jde o odhad."
+      ]
+     },
+     {
+      "text": "Laboratoře v týdnu 16.–22. listopadu určily jako pozitivní na chřipku 2,3 % vzorků, tedy 19 z 833 vyšetřených; proti předchozímu týdnu byl podíl vyšší.",
+      "facts": [
+       "Týden 16.–22. listopadu – podíl vzorků pozitivních na chřipku: 2,3 % (19 z 833 vyšetřených).",
+       "Podíl vzorků pozitivních na chřipku: týden 16.–22. listopadu proti týdnu 9.–15. listopadu (1,0 %) vyšší."
+      ]
+     },
+     {
+      "text": "Tyto laboratorní údaje jsou předběžné a ještě se doplňují, podíl pozitivních tím ale systematicky vychýlen není.",
+      "facts": [
+       "Laboratorní údaje za týden 16.–22. listopadu jsou předběžné a ještě se doplňují. Podíl pozitivních tím systematicky vychýlen není."
+      ]
+     }
+    ]
+   },
+   "en": {
+    "origin": "model",
+    "text": "In the week of 9–15 November, the influenza-like illness (ILI) rate was 26.5 per 100,000 population, below the epidemic threshold of 49.4 per 100,000; according to the estimate, the trend over the last three weeks was likely growing (probability of growth 88%). In the week of 16–22 November, laboratories identified influenza in 2.3% of specimens (19 of 833 tested), higher than in the week of 9–15 November (1.0%). These laboratory figures are provisional and still being completed, although the share of positives is not systematically biased by this.",
+    "warnings": [],
+    "rounds": 0,
+    "basis": [
+     {
+      "text": "In the week of 9–15 November, the influenza-like illness (ILI) rate was 26.5 per 100,000 population, below the epidemic threshold of 49.4 per 100,000; according to the estimate, the trend over the last three weeks was likely growing (probability of growth 88%).",
+      "facts": [
+       "Week of 9–15 November – influenza-like illness (ILI) rate: 26.5 per 100,000 population.",
+       "Week of 9–15 November – ILI: below the epidemic threshold; the epidemic threshold is 49.4 per 100,000.",
+       "ILI trend over the last three weeks as of the week of 9–15 November: likely growing (probability of growth 88%); this is an estimate."
+      ]
+     },
+     {
+      "text": "In the week of 16–22 November, laboratories identified influenza in 2.3% of specimens (19 of 833 tested), higher than in the week of 9–15 November (1.0%).",
+      "facts": [
+       "Week of 16–22 November – share of specimens positive for influenza: 2.3% (19 of 833 tested).",
+       "Share of specimens positive for influenza: week of 16–22 November versus week of 9–15 November (1.0%) higher."
+      ]
+     },
+     {
+      "text": "These laboratory figures are provisional and still being completed, although the share of positives is not systematically biased by this.",
+      "facts": [
+       "Laboratory figures for the week of 16–22 November are provisional and still being completed. The share of positives is not systematically biased by this."
+      ]
+     }
+    ]
+   }
+  },
+  "isin": {
+   "cs": {
+    "origin": "model",
+    "text": "V týdnu 16.–22. listopadu bylo z 11 sledovaných nemocí nejvíc hlášených případů: plané neštovice (550), pásový opar (409) a svrab (366). Plané neštovice: za čtyři týdny do 16.–22. listopadu 1 956 hlášených případů, víc než za čtyři týdny před nimi (1 108). U nemocí plané neštovice, pásový opar, lymeská borelióza, svrab, infekční mononukleóza, příušnice vzniká většina letošních záznamů z hlášení EWS, které se používá od července 2025; s předchozími roky se jejich počty srovnávat nedají.",
+    "warnings": [
+     "fakt isin_ews: nezaznívá jeho obsah"
+    ],
+    "rounds": 0,
+    "basis": [
+     {
+      "text": "V týdnu 16.–22. listopadu bylo z 11 sledovaných nemocí nejvíc hlášených případů: plané neštovice (550), pásový opar (409) a svrab (366).",
+      "facts": [
+       "Týden 16.–22. listopadu – nejvíc hlášených případů z 11 sledovaných nemocí: plané neštovice (550), pásový opar (409), svrab (366)."
+      ]
+     },
+     {
+      "text": "Plané neštovice: za čtyři týdny do 16.–22. listopadu 1 956 hlášených případů, víc než za čtyři týdny před nimi (1 108).",
+      "facts": [
+       "Plané neštovice: za čtyři týdny do 16.–22. listopadu 1 956 hlášených případů, víc než za čtyři týdny před nimi (1 108)."
+      ]
+     },
+     {
+      "text": "U nemocí plané neštovice, pásový opar, lymeská borelióza, svrab, infekční mononukleóza, příušnice vzniká většina letošních záznamů z hlášení EWS, které se používá od července 2025; s předchozími roky se jejich počty srovnávat nedají.",
+      "facts": [
+       "U nemocí plané neštovice, pásový opar, lymeská borelióza, svrab, infekční mononukleóza, příušnice vzniká většina letošních záznamů z hlášení EWS, které se používá od července 2025; s předchozími roky se jejich počty srovnávat nedají."
+      ]
+     }
+    ]
+   },
+   "en": {
+    "origin": "model",
+    "text": "In the week of 16–22 November, the most reported cases among the 11 diseases followed were chickenpox (550), shingles (409) and scabies (366). Chickenpox had 1,956 reported cases in the four weeks to 16–22 November, more than in the four weeks before (1,108).",
+    "warnings": [],
+    "rounds": 0,
+    "basis": [
+     {
+      "text": "In the week of 16–22 November, the most reported cases among the 11 diseases followed were chickenpox (550), shingles (409) and scabies (366).",
+      "facts": [
+       "Week of 16–22 November – most reported cases among the 11 diseases followed: chickenpox (550), shingles (409), scabies (366)."
+      ]
+     },
+     {
+      "text": "Chickenpox had 1,956 reported cases in the four weeks to 16–22 November, more than in the four weeks before (1,108).",
+      "facts": [
+       "Chickenpox: 1,956 reported cases in the four weeks to 16–22 November, more than in the four weeks before (1,108)."
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "bullets": {
+  "cs": [
+   "Týden 9.–15. listopadu – nemocnost onemocněními podobnými chřipce (ILI): 26,5 na 100 tis. obyvatel.",
+   "Týden 9.–15. listopadu – ILI: pod epidemickým prahem; epidemický práh je 49,4 na 100 tis. obyvatel.",
+   "Trend ILI za poslední tři týdny k týdnu 9.–15. listopadu: pravděpodobně roste (pravděpodobnost růstu 88 %); jde o odhad.",
+   "Týden 16.–22. listopadu – podíl vzorků pozitivních na chřipku: 2,3 % (19 z 833 vyšetřených).",
+   "Podíl vzorků pozitivních na chřipku: týden 16.–22. listopadu proti týdnu 9.–15. listopadu (1,0 %) vyšší.",
+   "Laboratorní údaje za týden 16.–22. listopadu jsou předběžné a ještě se doplňují. Podíl pozitivních tím systematicky vychýlen není.",
+   "Týden 16.–22. listopadu – nově potvrzené případy covidu-19 podle MZČR: 1 223. Počet závisí na tom, kolik se testuje.",
+   "Týden 16.–22. listopadu – nově přijatí do nemocnice se zaznamenanou akutní respirační infekcí podle denního reportu ÚZIS: 876. Počítá se každá hospitalizace, při které byla infekce zaznamenána, ne jen hospitalizace kvůli ní.",
+   "Týden 16.–22. listopadu – nejvíc hlášených případů z 11 sledovaných nemocí: plané neštovice (550), pásový opar (409), svrab (366).",
+   "Plané neštovice: za čtyři týdny do 16.–22. listopadu 1 956 hlášených případů, víc než za čtyři týdny před nimi (1 108).",
+   "U nemocí plané neštovice, pásový opar, lymeská borelióza, svrab, infekční mononukleóza, příušnice vzniká většina letošních záznamů z hlášení EWS, které se používá od července 2025; s předchozími roky se jejich počty srovnávat nedají."
+  ],
+  "en": [
+   "Week of 9–15 November – influenza-like illness (ILI) rate: 26.5 per 100,000 population.",
+   "Week of 9–15 November – ILI: below the epidemic threshold; the epidemic threshold is 49.4 per 100,000.",
+   "ILI trend over the last three weeks as of the week of 9–15 November: likely growing (probability of growth 88%); this is an estimate.",
+   "Week of 16–22 November – share of specimens positive for influenza: 2.3% (19 of 833 tested).",
+   "Share of specimens positive for influenza: week of 16–22 November versus week of 9–15 November (1.0%) higher.",
+   "Laboratory figures for the week of 16–22 November are provisional and still being completed. The share of positives is not systematically biased by this.",
+   "Week of 16–22 November – newly confirmed COVID-19 cases according to the Ministry of Health: 1,223. The count depends on how much testing is done.",
+   "Week of 16–22 November – new hospital admissions with a recorded acute respiratory infection according to the daily ÚZIS report: 876. Every hospital stay during which the infection was recorded is counted, not only stays because of it.",
+   "Week of 16–22 November – most reported cases among the 11 diseases followed: chickenpox (550), shingles (409), scabies (366).",
+   "Chickenpox: 1,956 reported cases in the four weeks to 16–22 November, more than in the four weeks before (1,108).",
+   "For chickenpox, shingles, lyme disease, scabies, infectious mononucleosis, mumps, most of this year's records come from EWS reports, in use since July 2025; their numbers cannot be compared with previous years."
+  ]
+ },
+ "llm": {
+  "models": {
+   "generator": "kimi-k3.1-pro",
+   "critic": "glm-5.3"
+  },
+  "calls": 12,
+  "failed_calls": 0,
+  "written_at": "2026-12-21T20:45:13+00:00"
+ }
+}
