@@ -527,7 +527,15 @@
       var part = root.getAttribute("data-pp-resp");
       fetch(root.getAttribute("data-src"))
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(withModelComments)
+        .then(function (data) {
+          // data-pick: the block sits inside a larger file — an issue of the weekly
+          // overview keeps the overview as it was that week under `resp`. Such a
+          // frozen copy keeps its own texts; current model comments do not apply.
+          var key = root.getAttribute("data-pick");
+          if (!key) return withModelComments(data);
+          if (!data[key]) throw new Error("no " + key);
+          return data[key];
+        })
         .then(function (data) {
           loaded.push({ root: root, part: part, data: data });
           RENDER[part](root, data);

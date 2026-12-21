@@ -36,6 +36,7 @@ commit messages — is English.
 | `incoming/` | situational report deliveries before ingest (see `incoming/README.md`) |
 | `tools/ingest_report.py` | turns an `incoming/<report>/` delivery into portal pages and chart JSON |
 | `tools/llm_comments/` | data comments written by a language model (generator + critic loop), run by `llm-comments.yaml`; texts in `frontend/static/data/llm/comments.json` |
+| `tools/weekly_report/` | weekly overview "Uplynulý týden v ČR": one frozen issue per week in `frontend/static/data/tydny/` (figures + model texts), run by `weekly-report.yaml` as a content PR; pages from `content/<lang>/weekly/_content.gotmpl` |
 | `tools/check_dcat_catalogue.py` | checks the built DCAT-AP-CZ catalogue (`frontend/public/dcat/`); run after `hugo`, runs in `hugo-build` |
 
 ## Commands
@@ -154,6 +155,9 @@ overview blocks, drawn by `pp-isin.js`), `if-data` (content shown only when a ch
   `content/llm-comments` from `llm-comments.yaml`. A text is keyed by the facts fingerprint
   (`facts.sha` in the chart JSON) and shown only while the data still have exactly those facts.
   Do not hand-edit entries except to delete one a reviewer rejects (docs: `docs/vyvojari/llm.md`).
+- **Weekly overview issues** (`frontend/static/data/tydny/<YYYY-Www>.json`) arrive as content PRs
+  `content/weekly-report-<week>` from `weekly-report.yaml`. An issue is a record of what the portal
+  said that week: never regenerate or edit a published one.
 - Everything else (dashboard text, layouts, styles) is edited here by hand.
 
 A page that needs a **new** chart JSON must build and read well before the file arrives: wrap the

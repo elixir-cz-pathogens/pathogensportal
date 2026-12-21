@@ -1,0 +1,228 @@
+{{/* One issue of the weekly overview "Uplynulý týden v ČR".
+
+     Usage: {{ partial "weekly-issue.html" (dict "page" $page "ctx" . ) }}
+       page  the issue page (from content/<lang>/weekly/_content.gotmpl)
+       ctx   the page being rendered (the issue itself, or the section page
+             that shows the latest issue)
+
+     The issue is a frozen file, frontend/static/data/tydny/<YYYY-Www>.json,
+     written by tools/weekly_report and approved in a content PR. Everything
+     here is rendered from that file and nothing from the live chart data: the
+     issue says what the portal said that week, the dashboards say what is known
+     now. Only the respiratory tiles are drawn in the browser (pp-resp.js, from
+     the same file, `data-pick="resp"`), so they look exactly like the home page.
+*/}}
+{{ $p := .page }}
+{{ $ctx := .ctx }}
+{{ $en := eq $ctx.Site.Language.Lang "en" }}
+{{ $L := cond $en "en" "cs" }}
+{{ $key := $p.Params.issue }}
+{{ $src := printf "/data/tydny/%s.json" $key }}
+{{ $d := os.ReadFile (printf "static%s" $src) | transform.Unmarshal }}
+{{ $wk := split $key "-W" }}
+{{ $wn := int (strings.TrimLeft "0" (index $wk 1)) }}
+{{ $all := (where $ctx.Site.RegularPages "Section" "weekly").ByDate.Reverse }}
+{{ $idx := 0 }}{{ range $i, $x := $all }}{{ if eq $x.Params.issue $key }}{{ $idx = $i }}{{ end }}{{ end }}
+{{ $variants := $ctx.Site.Params.weeklyvariants }}
+{{ $day := cond $en ":date_long" ":date_long" }}
+
+<div class="pp-wk" data-pp-wk data-variant="b">
+
+  {{/* ---------- Week navigation: older ← | pick a week | → newer ---------- */}}
+  <nav class="pp-wk-nav" aria-label="{{ cond $en "Weeks of the overview" "Týdny přehledu" }}">
+    {{ if lt (add $idx 1) (len $all) }}{{ with index $all (add $idx 1) }}
+    <a class="pp-wk-nav__step" href="{{ .RelPermalink }}" rel="prev"><i class="bi bi-arrow-left-short" aria-hidden="true"></i> {{ cond $en "Previous week" "Předchozí týden" }}</a>
+    {{ end }}{{ else }}<span class="pp-wk-nav__step is-off"></span>{{ end }}
+
+    <label class="pp-wk-nav__pick">
+      <span class="visually-hidden">{{ cond $en "Pick a week" "Vybrat týden" }}</span>
+      <select data-pp-wk-select>
+        {{ $year := "" }}
+        {{ range $i, $x := $all }}
+          {{ $y := index (split $x.Params.issue "-W") 0 }}
+          {{ if ne $y $year }}{{ if $year }}</optgroup>{{ end }}<optgroup label="{{ $y }}">{{ $year = $y }}{{ end }}
+          <option value="{{ $x.RelPermalink }}"{{ if eq $x.Params.issue $key }} selected{{ end }}>{{ $x.Title }}{{ if eq $i 0 }} · {{ cond $en "latest" "nejnovější" }}{{ end }}</option>
+        {{ end }}
+        {{ if $year }}</optgroup>{{ end }}
+      </select>
+    </label>
+
+    {{ if gt $idx 0 }}{{ with index $all (sub $idx 1) }}
+    <a class="pp-wk-nav__step pp-wk-nav__step--next" href="{{ .RelPermalink }}" rel="next">{{ cond $en "Next week" "Další týden" }} <i class="bi bi-arrow-right-short" aria-hidden="true"></i></a>
+    {{ end }}{{ else }}<span class="pp-wk-nav__step pp-wk-nav__step--next pp-wk-nav__latest"><i class="bi bi-check2" aria-hidden="true"></i> {{ cond $en "Latest week" "Nejnovější týden" }}</span>{{ end }}
+  </nav>
+
+  {{ if gt $idx 0 }}
+  <div class="pp-callout pp-callout--warning pp-wk-old">
+    <p>{{ cond $en "This is an older week. The latest overview:" "Toto je starší týden. Nejnovější přehled:" }}
+      {{ with index $all 0 }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</p>
+  </div>
+  {{ end }}
+
+  {{/* ---------- Disclaimer: who wrote it and why the numbers will still move ---------- */}}
+  <aside class="pp-wk-disclaimer" aria-label="{{ cond $en "About this text" "O tomto textu" }}">
+    <i class="bi bi-robot" aria-hidden="true"></i>
+    <p>
+      {{ if $en }}
+      <strong>Written by a language model</strong> from the portal's figures and read by a person before publication.
+      Numbers for the most recent weeks are provisional: laboratories and doctors report samples, detections and cases with a delay,
+      so they usually still rise. The overview shows the data as of {{ time.Format ":date_long" $d.data_as_of }} and is not corrected afterwards —
+      current figures are on the dashboards.
+      {{ else }}
+      <strong>Text napsal jazykový model</strong> z čísel portálu a před zveřejněním ho přečetl člověk.
+      Čísla za poslední týdny jsou předběžná: laboratoře a lékaři hlásí vzorky, záchyty i případy se zpožděním,
+      takže se zpravidla ještě zvýší. Přehled ukazuje stav dat k {{ time.Format ":date_long" $d.data_as_of }} a dodatečně se neopravuje –
+      aktuální čísla jsou v panelech.
+      {{ end }}
+    </p>
+  </aside>
+
+  {{ with $d.backfilled }}
+  <p class="pp-note pp-wk-backfilled"><i class="bi bi-clock-history" aria-hidden="true"></i>
+    {{ if $en }}Made afterwards, from the data the portal showed on {{ time.Format ":date_long" .data_as_of }}; the overview did not exist that week yet.
+    {{ else }}Vytvořeno dodatečně z dat, která portál ukazoval {{ time.Format ":date_long" .data_as_of }}; ten týden přehled ještě nevycházel.{{ end }}
+  </p>
+  {{ end }}
+
+  {{ if $variants }}
+  {{/* Preview only (site param weeklyvariants): three ways to show the same issue, to pick one. */}}
+  <div class="pp-wk-variants" role="group" aria-label="Varianta textu (jen náhled)">
+    <span>Varianta (jen náhled):</span>
+    <button type="button" data-v="a">A · jen úvod</button>
+    <button type="button" data-v="b" aria-pressed="true">B · úvod + texty sekcí</button>
+    <button type="button" data-v="c">C · úvod + body</button>
+  </div>
+  {{ end }}
+
+  {{/* ---------- Lead ---------- */}}
+  {{ $lead := index (index $d.texts "lead" | default dict) $L }}
+  <section class="pp-wk-lead">
+    <div class="pp-flu-eyebrow">
+      {{ cond $en "Week" "Týden" }} {{ $wn }}/{{ index $wk 0 }} · {{ index $d.label $L }}
+      {{ with $lead }}<span class="pp-tag">{{ if eq .origin "model" }}{{ cond $en "language model" "jazykový model" }}{{ else }}{{ cond $en "automatic text" "automatický text" }}{{ end }}</span>{{ end }}
+    </div>
+    {{ with $lead }}<p class="pp-wk-lead__text">{{ .text }}</p>{{ end }}
+    {{ with index ($d.bullets | default dict) $L }}
+    <ul class="pp-wk-bullets">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+    {{ end }}
+    {{ with $lead }}{{ partial "weekly-basis.html" (dict "e" . "en" $en) }}{{ end }}
+  </section>
+
+  {{/* ---------- Respiratory infections ---------- */}}
+  {{ with $d.resp }}
+  {{ $rt := index (index $d.texts "resp" | default dict) $L }}
+  {{ $rw := split .week "-W" }}
+  <section class="pp-wk-sec">
+    <div class="pp-wk-sec__head">
+      <h2>{{ cond $en "Respiratory infections" "Respirační infekce" }}</h2>
+      {{ with $ctx.Site.GetPage "/dashboards/influenza-surveillance" }}<a class="pp-home-more" href="{{ .RelPermalink }}">{{ cond $en "Current data" "Aktuální data" }} <i class="bi bi-arrow-right-short"></i></a>{{ end }}
+    </div>
+    <p class="pp-note pp-wk-sec__week">{{ if $en }}Doctors' reports and laboratories: week {{ int (strings.TrimLeft "0" (index $rw 1)) }}/{{ index $rw 0 }} — the respiratory data arrive a week later than the reported diseases.{{ else }}Hlášení lékařů a laboratoře: týden {{ int (strings.TrimLeft "0" (index $rw 1)) }}/{{ index $rw 0 }} – respirační data přicházejí o týden později než hlášené nemoci.{{ end }}</p>
+    {{ with $rt }}<div class="pp-wk-prose"><p>{{ .text }}</p>{{ partial "weekly-basis.html" (dict "e" . "en" $en) }}</div>{{ end }}
+    {{ $links := dict }}
+    {{ range $id, $path := dict "ili" "/dashboards/influenza-intensity" "ari" "/dashboards/influenza-intensity" "flu_pos" "/dashboards/influenza-surveillance" "rsv_pos" "/dashboards/influenza-surveillance" "covid" "/dashboards/covid19-surveillance" "hosp" "/dashboards/respiratory-daily" }}
+      {{ with $ctx.Site.GetPage $path }}{{ $links = merge $links (dict $id .RelPermalink) }}{{ end }}
+    {{ end }}
+    <section class="pp-resp pp-resp--home pp-resp--weekly" data-pp-resp="overview" data-src="{{ $src }}" data-pick="resp"
+             data-tiles="ili,ari,flu_pos,covid,hosp" data-links="{{ $links | jsonify }}">
+      <div class="pp-resp-comment"><div class="pp-flu-eyebrow"><span data-f="eyebrow"></span> <span class="pp-tag" data-f="badge"></span></div>
+        <p class="pp-resp-comment__text" data-f="comment"></p><details class="pp-resp-src"><summary></summary><ul data-f="sources"></ul></details></div>
+      <div class="pp-stats pp-resp-tiles" data-f="tiles"></div>
+      <p class="pp-note pp-resp-asof" data-f="asof"></p>
+      <p class="pp-note pp-resp-source" data-f="source"></p>
+    </section>
+  </section>
+  {{ end }}
+
+  {{/* ---------- 11 reported diseases (weekly ÚZIS summary) ---------- */}}
+  {{ with $d.isin }}
+  {{ $it := index (index $d.texts "isin" | default dict) $L }}
+  {{ $weeks := .weeks }}
+  <section class="pp-wk-sec">
+    <div class="pp-wk-sec__head">
+      <h2>{{ cond $en "Reported infectious diseases" "Hlášené infekční nemoci" }}</h2>
+      {{ with $ctx.Site.GetPage "/dashboards/infectious-diseases" }}<a class="pp-home-more" href="{{ .RelPermalink }}">{{ cond $en "All diseases" "Všechny nemoci" }} <i class="bi bi-arrow-right-short"></i></a>{{ end }}
+    </div>
+    <p class="pp-note pp-wk-sec__week">{{ if $en }}Cases reported to ÚZIS, 11 diseases followed weekly, last 12 weeks; each chart has its own scale.{{ else }}Případy hlášené ÚZIS, 11 nemocí sledovaných po týdnech, posledních 12 týdnů; každý graf má vlastní měřítko.{{ end }}</p>
+    {{ with $it }}<div class="pp-wk-prose"><p>{{ .text }}</p>{{ partial "weekly-basis.html" (dict "e" . "en" $en) }}</div>{{ end }}
+
+    {{ $W := 168.0 }}{{ $H := 44.0 }}{{ $pad := 2.0 }}
+    {{ $n := len $weeks }}
+    {{ $step := div (sub $W (mul 2 $pad)) (float $n) }}
+    <div class="pp-wk-multiples">
+      {{ range sort .diseases "last_week" "desc" }}
+      {{ $max := 1.0 }}{{ range .series }}{{ if and . (gt (float .) $max) }}{{ $max = float . }}{{ end }}{{ end }}
+      {{ $dir := "" }}{{ if and .n4 .p4 }}{{ if ge (div (float .n4) (float .p4)) 1.25 }}{{ $dir = "up" }}{{ else if le (div (float .n4) (float .p4)) 0.8 }}{{ $dir = "down" }}{{ end }}{{ end }}
+      {{ $dash := $ctx.Site.GetPage (printf "/dashboards/%s" .dashboard) }}
+      <a class="pp-wk-mult" href="{{ with $dash }}{{ .RelPermalink }}{{ end }}">
+        <span class="pp-wk-mult__name">{{ index .name $L }}</span>
+        <span class="pp-wk-mult__value">{{ lang.FormatNumberCustom 0 (.last_week | default 0) }} <small>{{ cond $en "last week" "za týden" }}</small></span>
+        <svg class="pp-wk-mult__svg" viewBox="0 0 {{ $W }} {{ $H }}" role="img"
+             aria-label="{{ index .name $L }}: {{ range $i, $v := .series }}{{ if $i }}, {{ end }}{{ cond $en "week" "týden" }} {{ int (strings.TrimLeft "0" (index (split (index $weeks $i) "-W") 1)) }} {{ $v | default "–" }}{{ end }}">
+          <line x1="0" x2="{{ $W }}" y1="{{ $H }}" y2="{{ $H }}" class="pp-wk-mult__base"/>
+          {{ range $i, $v := .series }}{{ if $v }}
+          {{ $h := math.Max 1.5 (mul (sub $H 4.0) (div (float $v) $max)) }}
+          <rect x="{{ add $pad (mul $step (float $i)) | printf "%.1f" }}" y="{{ sub $H $h | printf "%.1f" }}" width="{{ sub $step 2.0 | printf "%.1f" }}" height="{{ $h | printf "%.1f" }}" rx="1.5"
+                class="pp-wk-mult__bar{{ if eq $i (sub $n 1) }} is-last{{ end }}"><title>{{ cond $en "Week" "Týden" }} {{ int (strings.TrimLeft "0" (index (split (index $weeks $i) "-W") 1)) }}: {{ $v }}</title></rect>
+          {{ end }}{{ end }}
+        </svg>
+        <span class="pp-wk-mult__foot">
+          {{ cond $en "4 weeks" "4 týdny" }}: {{ lang.FormatNumberCustom 0 (.n4 | default 0) }} {{ cond $en "vs" "proti" }} {{ lang.FormatNumberCustom 0 (.p4 | default 0) }}
+          {{ if eq $dir "up" }}<span class="pp-wk-dir pp-wk-dir--up" title="{{ cond $en "at least a quarter more" "aspoň o čtvrtinu víc" }}">▲</span>{{ else if eq $dir "down" }}<span class="pp-wk-dir pp-wk-dir--down" title="{{ cond $en "at least a fifth fewer" "aspoň o pětinu méně" }}">▼</span>{{ end }}
+          {{ if ge (.ews_share | default 0) 50 }}<span class="pp-wk-ews" title="{{ cond $en "Most records this year come from EWS reporting (since July 2025); not comparable with earlier years." "Většina letošních záznamů je z hlášení EWS (od července 2025); s dřívějšími roky nesrovnatelné." }}">EWS</span>{{ end }}
+        </span>
+      </a>
+      {{ end }}
+    </div>
+    <p class="pp-note">{{ if $en }}▲ / ▼: the last four weeks at least a quarter more / a fifth fewer than the four before. EWS: most records this year come from the new reporting channel (since July 2025) — counts cannot be compared with earlier years.{{ else }}▲ / ▼: poslední čtyři týdny aspoň o čtvrtinu víc / o pětinu méně než čtyři týdny před nimi. EWS: většina letošních záznamů pochází z nového kanálu hlášení (od července 2025) – s dřívějšími roky se počty srovnávat nedají.{{ end }}</p>
+
+    <details class="pp-wk-table">
+      <summary>{{ cond $en "Table" "Tabulka" }}</summary>
+      <div class="table-responsive"><table class="table table-sm">
+        <thead><tr><th>{{ cond $en "Disease" "Nemoc" }}</th>{{ range $weeks }}<th class="text-end">{{ int (strings.TrimLeft "0" (index (split . "-W") 1)) }}</th>{{ end }}</tr></thead>
+        <tbody>{{ range sort .diseases "last_week" "desc" }}<tr><th scope="row">{{ index .name $L }}</th>{{ range .series }}<td class="text-end">{{ . | default "–" }}</td>{{ end }}</tr>{{ end }}</tbody>
+      </table></div>
+    </details>
+  </section>
+  {{ end }}
+
+  {{/* ---------- Signals: counts only, no model text ---------- */}}
+  {{ with $d.signals }}
+  <section class="pp-wk-sec">
+    <div class="pp-wk-sec__head">
+      <h2>{{ cond $en "Signals in the data" "Signály v datech" }}</h2>
+      {{ with $ctx.Site.GetPage "/signals" }}<a class="pp-home-more" href="{{ .RelPermalink }}">{{ cond $en "All signals" "Všechny signály" }} <i class="bi bi-arrow-right-short"></i></a>{{ end }}
+    </div>
+    <div class="pp-wk-signals">
+      {{ range $k, $s := . }}
+      <div class="pp-wk-signal">
+        <div class="pp-wk-signal__head">{{ if eq $k "weekly" }}{{ cond $en "11 frequent diseases" "11 častých nemocí" }}{{ else }}{{ cond $en "All diseases" "Všechny nemoci" }}{{ end }} · {{ $s.period }}</div>
+        <p>{{ if $en }}{{ $s.n_signals }} signals in {{ $s.n_series }} series (disease × region){{ if $s.n_undecided }}, of them {{ $s.n_undecided }} undecided (new reporting channel){{ end }}.
+           {{ else }}{{ $s.n_signals }} signálů v {{ $s.n_series }} řadách (nemoc × kraj){{ if $s.n_undecided }}, z toho {{ $s.n_undecided }} nerozhodnutých (nový kanál hlášení){{ end }}.{{ end }}</p>
+        {{ with first 3 $s.top }}
+        <ul>{{ range . }}<li>{{ index .diagnosis $L }} – {{ index .region $L }}: {{ lang.FormatNumberCustom 0 .observed }} {{ cond $en "cases, expected" "případů, očekáváno" }} {{ lang.FormatNumberCustom 1 .expected }}</li>{{ end }}</ul>
+        {{ end }}
+      </div>
+      {{ end }}
+    </div>
+    <p class="pp-note">{{ if $en }}A signal is a statistical flag that a count is higher than expected for that month and region, not a confirmed outbreak.{{ else }}Signál je statistické upozornění, že počet je vyšší, než se pro daný měsíc a kraj čeká; neznamená potvrzené ohnisko.{{ end }}</p>
+  </section>
+  {{ end }}
+
+  {{/* ---------- Sources and method ---------- */}}
+  {{ $ids := $d.sources }}{{ if $d.signals }}{{ $ids = $ids | append "uzis-isin" }}{{ end }}
+  {{ $names := slice }}
+  {{ range $ids }}{{ $id := . }}{{ range where $ctx.Site.Data.sources "id" $id }}{{ $names = $names | append (index .name $L) }}{{ end }}{{ end }}
+  <footer class="pp-wk-foot pp-note">
+    <p>{{ cond $en "Sources" "Zdroje" }}: {{ delimit (uniq $names) "; " }}.
+      {{ with $ctx.Site.GetPage "/about/data" }}<a href="{{ .RelPermalink }}">{{ cond $en "Licences and details" "Licence a podrobnosti" }}</a>.{{ end }}</p>
+    <p>{{ if $en }}
+    Texts: {{ with $d.llm }}{{ .models.generator }}, checked by {{ .models.critic }}; {{ end }}every number in a text is put in by a program from the data,
+    and a text that fails the checks is replaced by an automatic one built from the same facts.
+    {{ else }}
+    Texty: {{ with $d.llm }}{{ .models.generator }}, kontrola {{ .models.critic }}; {{ end }}čísla do textu dosazuje program z dat
+    a text, který neprojde kontrolou, nahradí automatický text ze stejných faktů.
+    {{ end }}
+    <a href="{{ $src }}">{{ cond $en "Data of this issue (JSON)" "Data tohoto čísla (JSON)" }}</a>.</p>
+  </footer>
+</div>

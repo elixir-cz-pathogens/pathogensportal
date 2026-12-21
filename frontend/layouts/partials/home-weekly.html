@@ -1,0 +1,28 @@
+{{/* Home page: the latest issue of the weekly overview, as one link under the
+     respiratory tiles — the first sentence of its lead and the way in.
+
+     Outside the respiratory block on purpose: that block removes itself in
+     summer (no ILI / ARI reports), the overview goes on. An issue older than
+     15 days is not news any more and is not shown (checked at build time; the
+     site is rebuilt with every data refresh).
+*/}}
+{{ $en := eq .Site.Language.Lang "en" }}
+{{ $L := cond $en "en" "cs" }}
+{{ with .Site.GetPage "/weekly" }}
+{{ with index .RegularPages.ByDate.Reverse 0 }}
+{{ if lt (now.Sub .Date).Hours (mul 15 24) }}
+{{ $d := os.ReadFile (printf "static/data/tydny/%s.json" .Params.issue) | transform.Unmarshal }}
+{{ $lead := index (index $d.texts "lead" | default dict) $L }}
+<a class="pp-home-weekly" href="{{ .RelPermalink }}">
+  <span class="pp-home-weekly__body">
+    <span class="pp-home-weekly__eyebrow"><i class="bi bi-journal-text" aria-hidden="true"></i>
+      <strong>{{ cond $en "The past week in Czechia" "Uplynulý týden v ČR" }}</strong> · {{ cond $en "week" "týden" }} {{ int (strings.TrimLeft "0" (index (split .Params.issue "-W") 1)) }} ({{ index $d.label $L }}) · {{ cond $en "written by a language model" "napsal jazykový model" }}</span>
+    {{/* The whole lead (2–3 sentences), clipped to three lines: its first sentence
+         is often about the respiratory week, which is a week older than the label. */}}
+    {{ with $lead }}<span class="pp-home-weekly__text">{{ .text }}</span>{{ end }}
+  </span>
+  <span class="pp-home-weekly__go">{{ cond $en "Read the overview" "Číst přehled" }} <i class="bi bi-arrow-right-short" aria-hidden="true"></i></span>
+</a>
+{{ end }}
+{{ end }}
+{{ end }}

@@ -142,6 +142,12 @@ enableGitInfo = true
       name = "Signály"
       pageRef = "/signals"
       weight = 15
+    # The weekly overview: /weekly/ always shows the latest issue.
+    [[languages.cs.menus.main]]
+      identifier = "weekly"
+      name = "Týdenní přehled"
+      pageRef = "/weekly"
+      weight = 16
     [[languages.cs.menus.main]]
       identifier = "topics"
       name = "Témata"
@@ -198,6 +204,12 @@ enableGitInfo = true
       name = "Signals"
       pageRef = "/signals"
       weight = 15
+    # The weekly overview: /weekly/ always shows the latest issue.
+    [[languages.en.menus.main]]
+      identifier = "weekly"
+      name = "Weekly overview"
+      pageRef = "/weekly"
+      weight = 16
     [[languages.en.menus.main]]
       identifier = "topics"
       name = "Topics"

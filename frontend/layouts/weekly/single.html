@@ -1,0 +1,14 @@
+{{/* One week of the overview. The page carries only the issue key
+     (content/<lang>/weekly/_content.gotmpl); weekly-issue.html renders the file. */}}
+{{ define "main" }}
+<div class="pp-viz" aria-busy="true" data-pp-busy>
+  <header class="pp-dash-header">
+    <div class="pp-meta">
+      {{ with partial "origin-badge.html" (dict "page" .) }}<span class="pp-meta__item">{{ . }}</span>{{ end }}
+      <span class="pp-meta__item"><i class="bi bi-calendar-week" aria-hidden="true"></i> {{ cond (eq .Site.Language.Lang "en") "Weekly overview, published on Fridays" "Týdenní přehled, vychází v pátek" }}</span>
+    </div>
+  </header>
+  {{ partial "weekly-issue.html" (dict "page" . "ctx" .) }}
+</div>
+{{ partial "weekly-scripts.html" . }}
+{{ end }}

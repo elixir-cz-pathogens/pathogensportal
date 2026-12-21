@@ -1961,3 +1961,80 @@
 .pp-obm__check p { margin: 0 0 0.35rem; }
 .pp-obm__check p:last-child { margin-bottom: 0; }
 .pp-obm__checkwarn { color: var(--pp-status-warn); font-weight: 500; }
+/* ── Weekly overview "Uplynulý týden v ČR" (layouts/partials/weekly-issue.html) ── */
+.pp-wk { max-width: 64rem; }
+.pp-wk-latest-title { font-size: 1.5rem; margin: 0 0 1rem; }
+.pp-wk-nav { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin: 0 0 1rem; }
+.pp-wk-nav__step { min-width: 9rem; text-decoration: none; font-size: .95rem; }
+.pp-wk-nav__step--next { text-align: right; }
+.pp-wk-nav__latest { color: var(--pp-text-muted); }
+.pp-wk-nav__pick select { font: inherit; padding: .3rem .6rem; border: 1px solid var(--pp-border); border-radius: var(--pp-radius);
+  background: var(--pp-surface-raised); color: var(--pp-text); max-width: 100%; }
+.pp-wk-old { margin-bottom: 1rem; }
+.pp-wk-disclaimer { display: flex; gap: .65rem; align-items: flex-start; font-size: .85rem; line-height: 1.45; color: var(--pp-text-muted);
+  border: 1px dashed var(--pp-border); border-radius: var(--pp-radius); padding: .6rem .85rem; margin: 0 0 1.25rem; }
+.pp-wk-disclaimer p { margin: 0; }
+.pp-wk-disclaimer strong { color: var(--pp-text); font-weight: 600; }
+.pp-wk-disclaimer .bi { font-size: 1.1rem; line-height: 1.2; }
+.pp-wk-backfilled { margin: -.75rem 0 1.25rem; }
+.pp-wk-variants { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-size: .85rem; margin: 0 0 1.25rem;
+  padding: .5rem .75rem; border-radius: var(--pp-radius); background: var(--pp-surface-sunken, rgba(127,127,127,.08)); }
+.pp-wk-variants button { border: 1px solid var(--pp-border); background: var(--pp-surface-raised); color: var(--pp-text);
+  border-radius: 999px; padding: .15rem .7rem; }
+.pp-wk-variants button[aria-pressed="true"] { background: var(--pp-series-1); border-color: var(--pp-series-1); color: #fff; }
+.pp-wk-lead { margin: 0 0 2rem; }
+.pp-wk-lead__text { font-size: 1.2rem; line-height: 1.55; margin: .35rem 0 .5rem; max-width: 46rem; }
+.pp-wk-bullets { margin: .5rem 0; padding-left: 1.2rem; max-width: 46rem; }
+.pp-wk-bullets li { margin-bottom: .25rem; }
+.pp-wk-sec { margin: 0 0 2.25rem; }
+.pp-wk-sec__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.pp-wk-sec__head h2 { font-size: 1.3rem; margin: 0 0 .2rem; }
+.pp-wk-sec__week { margin: 0 0 .6rem; }
+.pp-wk-prose { max-width: 46rem; margin: 0 0 .9rem; }
+.pp-wk-prose > p { margin: 0 0 .35rem; }
+/* Variants (preview): A = lead only, B = lead + section texts, C = lead + list of facts */
+.pp-wk[data-variant="a"] .pp-wk-prose,
+.pp-wk[data-variant="a"] .pp-wk-bullets,
+.pp-wk[data-variant="b"] .pp-wk-bullets,
+.pp-wk[data-variant="c"] .pp-wk-prose { display: none; }
+/* The issue writes its own texts; pp-resp draws only the tiles here. */
+.pp-resp--weekly .pp-resp-comment { display: none; }
+.pp-resp--weekly .pp-resp-source { margin-top: .4rem; }
+.pp-wk-multiples { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .6rem; margin: .4rem 0 .6rem; }
+.pp-wk-mult { display: flex; flex-direction: column; gap: .15rem; padding: .6rem .7rem .5rem; border: 1px solid var(--pp-border);
+  border-radius: var(--pp-radius); background: var(--pp-surface-raised); color: var(--pp-text); text-decoration: none; }
+.pp-wk-mult:hover { border-color: var(--pp-series-1); }
+.pp-wk-mult__name { font-size: .85rem; color: var(--pp-text-muted); }
+.pp-wk-mult__value { font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pp-wk-mult__value small { font-size: .75rem; font-weight: 400; color: var(--pp-text-muted); }
+.pp-wk-mult__svg { width: 100%; height: 44px; display: block; margin: .15rem 0; }
+.pp-wk-mult__base { stroke: var(--pp-border); stroke-width: 1; }
+.pp-wk-mult__bar { fill: var(--pp-series-1); opacity: .55; }
+.pp-wk-mult__bar.is-last { opacity: 1; }
+.pp-wk-mult__foot { font-size: .78rem; color: var(--pp-text-muted); font-variant-numeric: tabular-nums; }
+.pp-wk-dir { font-size: .7rem; margin-left: .15rem; color: var(--pp-text); }
+.pp-wk-ews { font-size: .65rem; border: 1px solid var(--pp-border); border-radius: 3px; padding: 0 .25rem; margin-left: .3rem; }
+.pp-wk-table { margin-top: .4rem; font-size: .85rem; }
+.pp-wk-signals { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .75rem; margin: .4rem 0 .5rem; }
+.pp-wk-signal { border: 1px solid var(--pp-border); border-radius: var(--pp-radius); padding: .7rem .9rem; background: var(--pp-surface-raised); }
+.pp-wk-signal__head { font-size: .8rem; color: var(--pp-text-muted); margin-bottom: .3rem; }
+.pp-wk-signal p { margin: 0 0 .3rem; }
+.pp-wk-signal ul { margin: 0; padding-left: 1.1rem; font-size: .9rem; }
+.pp-wk-foot { border-top: 1px solid var(--pp-border); padding-top: .8rem; margin-top: 1rem; max-width: 46rem; }
+.pp-wk-archive { margin-top: 3rem; }
+.pp-wk-archive h2 { font-size: 1.3rem; }
+.pp-wk-archive h3 { font-size: 1rem; margin: 1rem 0 .4rem; }
+.pp-wk-archive__list { columns: 2 18rem; padding-left: 1.1rem; }
+/* Home page teaser below the respiratory tiles */
+.pp-home-weekly { display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  border: 1px solid var(--pp-border); border-left: 3px solid var(--pp-series-1); border-radius: var(--pp-radius);
+  background: var(--pp-surface-raised); padding: .8rem 1rem; margin: 1rem 0 0; color: var(--pp-text); text-decoration: none; }
+.pp-home-weekly:hover { border-color: var(--pp-series-1); }
+.pp-home-weekly__body { flex: 1 1 28rem; min-width: 0; }
+.pp-home-weekly__eyebrow { font-size: .8rem; color: var(--pp-text-muted); }
+.pp-home-weekly__text { margin: .15rem 0 0; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pp-home-weekly__eyebrow strong { color: var(--pp-text); font-weight: 600; }
+.pp-home-weekly__go { white-space: nowrap; font-weight: 600; color: var(--pp-series-1); }
+/* Sits right under the respiratory tiles; when that block hides itself (summer), it stands alone. */
+.pp-home-resp + .pp-home-weekly-wrap { margin-top: -2.25rem; }
+.pp-home-weekly-wrap:empty { display: none; }

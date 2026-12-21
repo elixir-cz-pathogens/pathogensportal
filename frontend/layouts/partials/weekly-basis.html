@@ -1,0 +1,9 @@
+{{/* "What this text is based on": each sentence with the facts it rests on.
+     Params: e (a text entry of an issue: origin, text, basis), en (bool). */}}
+{{ with .e.basis }}
+<details class="pp-resp-src pp-wk-basis">
+  <summary>{{ cond $.en "What this text is based on" "Z čeho text vychází" }}</summary>
+  <ul>{{ range . }}<li><span>{{ .text }}</span><ul>{{ range .facts }}<li>{{ . }}</li>{{ end }}</ul></li>{{ end }}</ul>
+  {{ if eq $.e.origin "template" }}<p class="pp-note">{{ cond $.en "The language model's text did not pass the checks this week; this one is assembled from the facts automatically." "Text jazykového modelu tento týden neprošel kontrolou; tento je z faktů složený automaticky." }}</p>{{ end }}
+</details>
+{{ end }}

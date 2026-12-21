@@ -1,0 +1,25 @@
+{{/* One page per issue of the weekly overview, generated from the issue files.
+
+     An issue is written by tools/weekly_report and arrives as a content PR
+     (.github/workflows/weekly-report.yaml); nothing here is typed by hand. The
+     page only carries the issue key; layouts/weekly/single.html reads the file.
+     Path: /weekly/2026-w51/ (lower case, like the rest of the site). */}}
+{{ $dir := "static/data/tydny" }}
+{{ $en := eq .Site.Language.Lang "en" }}
+{{ if os.FileExists $dir }}
+  {{ range os.ReadDir $dir }}
+    {{ if and (not .IsDir) (strings.HasSuffix .Name ".json") }}
+      {{ $key := strings.TrimSuffix ".json" .Name }}
+      {{ $j := os.ReadFile (printf "%s/%s" $dir .Name) | transform.Unmarshal }}
+      {{ $p := split $key "-W" }}
+      {{ $title := printf "%s %d/%s: %s" (cond $en "Week" "Týden") (int (strings.TrimLeft "0" (index $p 1))) (index $p 0) (index $j.label (cond $en "en" "cs")) }}
+      {{ $.AddPage (dict
+          "kind" "page"
+          "path" (lower $key)
+          "title" $title
+          "dates" (dict "date" (time.AsTime $j.week_to) "lastmod" (time.AsTime $j.data_as_of))
+          "params" (dict "issue" $key "type" "weekly" "origin" "ai-assisted")
+      ) }}
+    {{ end }}
+  {{ end }}
+{{ end }}

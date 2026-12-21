@@ -1,0 +1,140 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Weekly overview "Uplynulý týden v ČR" → content PR into main
+#
+#  Every Friday this job writes one issue for the latest closed week the data
+#  cover (the weekly ÚZIS summary of reported diseases; by Friday the doctors'
+#  and laboratory reports of the same week are in too). The issue is a frozen
+#  file, frontend/static/data/tydny/<YYYY-Www>.json: the figures as the portal
+#  showed them that day plus three short texts (lead, respiratory infections,
+#  reported diseases) from the same generator + critic loop as the data
+#  comments (tools/llm_comments, llm-comments.yaml). A text that does not pass
+#  the machine check and the critic is replaced by the template.
+#
+#  Nothing is published by itself. The issue goes to the branch
+#  content/weekly-report-<week> and a PR into main, where a person reads it in
+#  the preview and approves. An issue already on main is never rewritten.
+#
+#  Data come from dev (staging, refreshed by the pipeline), code from main.
+#
+#  Required: environment `llm` (secret LLM_API_KEY, variable LLM_BASE_URL
+#  optional), "Allow GitHub Actions to create and approve pull requests".
+#  Optional: secret LLM_PR_TOKEN, so that the PR starts the preview and the
+#  required checks (see llm-comments.yaml).
+# ─────────────────────────────────────────────────────────────────────────────
+name: "AUTOMATION: Weekly overview"
+
+on:
+  schedule:
+    - cron: "0 9 * * 5"       # Friday 09:00 UTC
+  workflow_dispatch:
+    inputs:
+      week:
+        description: "ISO week, e.g. 2026-W51 (empty = the latest week of the data)"
+        required: false
+      force:
+        description: "Rewrite the issue even if this week already has one on main"
+        type: boolean
+        default: false
+
+concurrency:
+  group: weekly-report
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  OUT: frontend/static/data/tydny
+
+jobs:
+  issue:
+    runs-on: ubuntu-latest
+    environment: llm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+          submodules: false
+          token: ${{ secrets.LLM_PR_TOKEN || github.token }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install and test the tools (offline)
+        run: |
+          pip install -r tools/llm_comments/requirements.txt
+          python -m pytest -q tools/llm_comments tools/weekly_report
+
+      - name: Data of dev
+        id: gather
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin dev
+          mkdir -p "$RUNNER_TEMP/dev"
+          git archive origin/dev frontend/static/data/charts | tar -x -C "$RUNNER_TEMP/dev"
+          echo "dev_sha=$(git rev-parse --short origin/dev)" >> "$GITHUB_OUTPUT"
+
+      - name: Write the issue
+        id: build
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+        run: |
+          set -euo pipefail
+          test -n "$LLM_API_KEY" || { echo "::error::LLM_API_KEY is missing in the llm environment."; exit 1; }
+          python -m tools.weekly_report build \
+            --charts "$RUNNER_TEMP/dev/frontend/static/data/charts" --out "$OUT" \
+            ${{ inputs.week && format('--week {0}', inputs.week) || '' }} \
+            ${{ inputs.force && '--force' || '' }} \
+            --log "$RUNNER_TEMP/calls.jsonl" --report "$RUNNER_TEMP/report.md" | tee "$RUNNER_TEMP/build.txt"
+          file=$(git status --porcelain -- "$OUT" | awk '{print $2}' | grep '\.json$' | head -1 || true)
+          echo "file=$file" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the call log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-report-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/calls.jsonl
+            ${{ runner.temp }}/report.md
+            ${{ runner.temp }}/build.txt
+          if-no-files-found: ignore
+          retention-days: 90
+
+      - name: Open the content PR
+        if: steps.build.outputs.file != ''
+        env:
+          GH_TOKEN: ${{ secrets.LLM_PR_TOKEN || github.token }}
+          FILE: ${{ steps.build.outputs.file }}
+          DEV_SHA: ${{ steps.gather.outputs.dev_sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          week=$(basename "$FILE" .json)
+          branch="content/weekly-report-${week,,}"
+          git config user.name "pathogensportal weekly-report"
+          git config user.email "noreply@github.com"
+          git checkout -B "$branch"
+          git add "$FILE"
+          git commit -q -m "content: weekly overview ${week} (data dev@${DEV_SHA})"
+          git push --force origin "$branch"
+          {
+            echo "Weekly overview for ${week}, written by a language model from the data of dev@${DEV_SHA}."
+            echo "Published only after this PR is merged. Read it in the preview (page /weekly/)."
+            echo
+            echo "Run: $RUN_URL (the artifact has every prompt and answer)."
+            echo
+            head -c 60000 "$RUNNER_TEMP/report.md"
+          } > "$RUNNER_TEMP/body.md"
+          pr=$(gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number // empty')
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base main --head "$branch" \
+              --title "content: weekly overview ${week}" --body-file "$RUNNER_TEMP/body.md"
+          fi

@@ -201,6 +201,40 @@ python -m tools.llm_comments run --fake --charts frontend/static/data/charts --s
 LLM_API_KEY=… python -m tools.llm_comments run --charts frontend/static/data/charts --store /tmp/c.json
 ```
 
+## Týdenní přehled „Uplynulý týden v ČR“
+
+Stránka `/weekly/` (menu „Týdenní přehled“, odkaz na hlavní stránce pod respiračními dlaždicemi)
+ukazuje vždy nejnovější týden a archiv všech týdnů. Každý týden je **jedno neměnné číslo**:
+`frontend/static/data/tydny/<YYYY-Www>.json` se zmrazenými údaji z grafových JSON (respirační
+přehled, 11 nemocí z týdenního souhrnu ÚZIS, signály) a třemi krátkými texty (úvod, respirační
+infekce, hlášené nemoci). Signály text modelu nemají, jen počty.
+
+- Texty píše stejná smyčka jako komentáře k datům (`tools/llm_comments`). Respirační sekce
+  používá změřený blok `resp_overview`, úvod a hlášené nemoci nové bloky `tyden_souhrn`
+  a `tyden_isin` v `pravidla.yaml`. Fakta pro ně skládá `tools/weekly_report/issue.py`.
+- Text, který neprojde strojovou kontrolou nebo kontrolorem, nahradí šablona (povinné fakty
+  věta po větě); stránka to u textu řekne.
+- Workflow `weekly-report.yaml` běží v pátek (a ručně): sestaví číslo z dat `dev` a otevře **PR do
+  `main`** z větve `content/weekly-report-<týden>`. Popis PR obsahuje všechny texty a kontrolní
+  seznam. Vyjde až sloučením. Číslo, které na `main` už je, se nepřepisuje (jen `--force`).
+- Stránky týdnů generuje content adapter `content/<jazyk>/weekly/_content.gotmpl` ze souborů
+  čísel; šablony `layouts/weekly/` a `partials/weekly-issue.html`. Text se vkládá escapovaný,
+  žádné HTML z modelu se na stránku nedostane.
+- Na stránce je vždy malé upozornění: text napsal jazykový model a četl ho člověk; čísla za poslední
+  týdny jsou předběžná (vzorky a záchyty se hlásí se zpožděním); číslo ukazuje stav dat k datu
+  a dodatečně se neopravuje.
+
+Lokálně:
+
+```bash
+python -m pytest -q tools/weekly_report
+python -m tools.weekly_report build --fake --charts frontend/static/data/charts --out frontend/static/data/tydny
+LLM_API_KEY=… python -m tools.weekly_report build --charts frontend/static/data/charts --out /tmp/tydny --report /tmp/r.md
+```
+
+V náhledu (`HUGO_PARAMS_WEEKLYVARIANTS=true`) má stránka přepínač tří variant: A jen úvod, B úvod
+a texty sekcí (výchozí), C úvod a fakta jako body.
+
 ## Otevřené otázky
 
 - **Pod jakou identitou PR otevírat.** Pull request otevřený s `GITHUB_TOKEN` nespustí kontroly

@@ -13,9 +13,14 @@
 <section class="pp-home-resp mb-5" data-pp-resp-wrap>
   <div class="pp-home-sec-head">
     <h2>{{ cond $en "Respiratory illness: the latest week" "Respirační onemocnění: poslední týden" }}</h2>
+    <span class="pp-home-links">
+    {{ with .Site.GetPage "/weekly" }}{{ if .RegularPages }}
+    <a class="pp-home-more" href="{{ .RelPermalink }}">{{ cond $en "Weekly overview" "Týdenní přehled" }} <i class="bi bi-arrow-right-short"></i></a>
+    {{ end }}{{ end }}
     {{ with .Site.GetPage "/dashboards/influenza-surveillance" }}
     <a class="pp-home-more" href="{{ .RelPermalink }}">{{ cond $en "Details and charts" "Podrobnosti a grafy" }} <i class="bi bi-arrow-right-short"></i></a>
     {{ end }}
+    </span>
   </div>
   {{ partial "resp-overview.html" (dict "src" "/data/charts/resp_overview.json" "en" $en "tiles" "ili,ari,flu_pos,covid,hosp" "maxAge" "21" "home" true "site" .Site) }}
 </section>

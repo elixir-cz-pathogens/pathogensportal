@@ -650,6 +650,85 @@ bloky_portal:
     jen_z_faktu: [pripady, nemocni, trend_slova, ohrozeni]
 
 # Co musí zaznít ve větách s fakty nových bloků (doplňuje `fakta` výše).
+  # ── Týdenní přehled (tools/weekly_report) ─────────────────────────────────
+  # Úvod jednoho čísla týdenního přehledu: dvě až tři věty nad celým týdnem.
+  # Fakta jsou převzatá z bloků resp_overview a tyden_isin (stejná ID, stejná
+  # kontrola v `fakta`), takže úvod nesmí říct nic, co by neprošlo u nich.
+  tyden_souhrn:
+    domena: tyden
+    priklad: ili_now
+    tydny: true
+    vet: [2, 3]
+    slov: 60
+    cil_slov: "35–50"
+    musi_byt: []
+    ukol:
+      cs: "Jsi editor českého veřejnozdravotního portálu Pathogen Portal CZ. Píšeš úvod týdenního přehledu infekčních onemocnění v ČR pro laické čtenáře: dvě až tři věty, které řeknou to nejdůležitější z čísel uplynulého týdne. Podrobnosti jsou v oddílech pod úvodem."
+      en: "You are an editor of the Czech public-health portal Pathogen Portal CZ. You write the opening of the weekly overview of infectious diseases in Czechia for lay readers: two or three sentences that give the most important points of last week's figures. The details are in the sections below the opening."
+    pravidla:
+      cs:
+        - "Úroveň vůči prahu a kategorii trendu piš jen zástupnými znaky {level} a {trend}; u trendu napiš, že jde o odhad."
+        - "Směr změny piš jen zástupnými znaky, které ho nesou ({flu_dir} a hodnoty začínající dir_)."
+        - "Respirační nemocnost, podíl pozitivních vzorků a počty hlášených případů jiných nemocí jsou různé veličiny; nesčítej je a neporovnávej mezi sebou."
+        - "Název nemoci piš jen zástupným znakem."
+      en:
+        - "Write the level relative to the threshold and the trend category only as the placeholders {level} and {trend}; for the trend, say that it is an estimate."
+        - "Write the direction of a change only with the placeholders that carry it ({flu_dir} and values starting with dir_)."
+        - "The respiratory rate, the share of positive specimens and the numbers of reported cases of other diseases are different quantities; do not add them up or compare them with each other."
+        - "Write the name of a disease only as a placeholder."
+    pojmy:
+      cs:
+        - "onemocnění podobná chřipce (ILI): při prvním použití celý název se zkratkou, pak „ILI“."
+        - "nemocnost: počet hlášených onemocnění na 100 tis. obyvatel za týden."
+        - "hlášené případy: onemocnění, která lékaři nebo laboratoře nahlásili; skutečný počet nemocných může být jiný."
+      en:
+        - "influenza-like illness (ILI): give the full name with the abbreviation at first use, then \"ILI\"."
+        - "rate: reported illnesses per 100,000 population per week."
+        - "reported cases: illnesses reported by doctors or laboratories; the real number of ill people may differ."
+    forma:
+      cs: "2–3 věty, spisovná čeština pro laika. Nejdřív respirační infekce (ILI vůči prahu a trend), potom jedna věc z hlášených nemocí. Pojmy výše jsou pro tebe: do textu je nevysvětluj."
+      en: "2–3 sentences, plain English for a lay reader. Start with respiratory infections (ILI relative to the threshold and the trend), then one point from the reported diseases. The terms above are for you: do not explain them in the text."
+    zakazane: [vrchol, konec_ustup, epidemie_resp, neobvykle]
+    jen_z_faktu: [pripady, nemocni, trend_slova, ohrozeni]
+
+  # Oddíl týdenního přehledu o 11 nemocech z týdenního souhrnu ÚZIS: které měly
+  # v týdnu nejvíc hlášení a u kterých se počet za čtyři týdny změnil. Směr
+  # změny spočítá kód (hodnoty dir_*), model ho jen přebírá.
+  tyden_isin:
+    domena: isin
+    priklad: n1
+    tydny: true
+    vet: [2, 4]
+    slov: 75
+    cil_slov: "45–60"
+    musi_byt: [isin_top]
+    ukol:
+      cs: "Jsi editor českého veřejnozdravotního portálu Pathogen Portal CZ. Píšeš krátký odstavec týdenního přehledu o 11 infekčních nemocech, které ÚZIS sleduje v týdenním souhrnu, pro laické čtenáře. Odstavec má říct, které nemoci měly v týdnu nejvíc hlášení a u kterých se počet za poslední čtyři týdny změnil."
+      en: "You are an editor of the Czech public-health portal Pathogen Portal CZ. You write a short paragraph of the weekly overview about the 11 infectious diseases that ÚZIS follows in its weekly summary, for lay readers. The paragraph should say which diseases had the most reports in the week and for which the count over the last four weeks changed."
+    pravidla:
+      cs:
+        - "Čísla jsou hlášené případy; nepiš o nich jako o počtu všech, kdo onemocněli."
+        - "Změnu za čtyři týdny piš jen zástupným znakem dir_ a oběma čísly z FAKT; nic nepočítej."
+        - "Název nemoci piš jen zástupným znakem."
+        - "Upozornění na hlášení EWS, když ho použiješ, uveď celé: že většina záznamů vzniká z nového hlášení a počty proto nelze srovnávat s předchozími roky."
+      en:
+        - "The figures are reported cases; do not present them as the number of everyone who fell ill."
+        - "Write the change over four weeks only with the dir_ placeholder and both numbers from the FACTS; calculate nothing."
+        - "Write the name of a disease only as a placeholder."
+        - "If you use the caveat about EWS reporting, give it in full: most records come from the new reporting and the numbers therefore cannot be compared with previous years."
+    pojmy:
+      cs:
+        - "hlášené případy: onemocnění, která lékaři nebo laboratoře nahlásili; skutečný počet nemocných může být jiný."
+        - "EWS: způsob hlášení infekčních onemocnění používaný od července 2025."
+      en:
+        - "reported cases: illnesses reported by doctors or laboratories; the real number of ill people may differ."
+        - "EWS: the way of reporting infectious diseases used since July 2025."
+    forma:
+      cs: "2–4 věty, spisovná čeština pro laika. Nejdřív nemoci s nejvíc hlášeními v týdnu, potom změny za čtyři týdny. Pojmy výše jsou pro tebe: do textu je nevysvětluj a nepřidávej věty, které nejsou ve FAKTECH."
+      en: "2–4 sentences, plain English for a lay reader. Start with the diseases with the most reports in the week, then the changes over four weeks. The terms above are for you: do not explain them in the text and add no sentence that is not in the FACTS."
+    zakazane: [vrchol, konec_ustup, neobvykle, epidemie_gen]
+    jen_z_faktu: [pripady, nemocni, trend_slova, ohrozeni]
+
 fakta_portal:
   ews_top:
     rekni:
@@ -664,6 +743,15 @@ fakta_portal:
     rekni: {cs: 'doplni|doplň|předběžn|neúpln', en: 'complet|provisional|preliminary|incomplete|updated'}
   reg_caveat:
     rekni: {cs: 'hlás', en: 'report'}
+  # Týdenní přehled (tyden_isin, tyden_souhrn)
+  isin_top: {hodnoty: [top1, n1]}
+  isin_move_1: {hodnoty: [dir_1, n4_1, p4_1]}
+  isin_move_2: {hodnoty: [dir_2, n4_2, p4_2]}
+  isin_move_3: {hodnoty: [dir_3, n4_3, p4_3]}
+  isin_ews:
+    rekni:
+      cs: ['EWS', 'nelze[^.;]{0,40}srovn|srovn\w*[^.;]{0,20}nelze|nedají[^.;]{0,20}srovn']
+      en: ['EWS', 'cannot[^.;]{0,30}compar|not comparable']
 
 # Který blok pravidel patří ke kterému souboru grafů (jméno bez .json). Soubor, který tu není,
 # se přeskočí a v přehledu běhu je uveden jako „bez pravidel“.

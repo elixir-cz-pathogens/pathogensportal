@@ -30,6 +30,8 @@
 
   {{/* ── 1b. The latest respiratory week ───────────────────────────────── */}}
   {{ partial "home-resp.html" . }}
+  {{/* The latest weekly overview, right under the week it summarises. */}}
+  <div class="pp-home-weekly-wrap mb-5">{{ partial "home-weekly.html" . }}</div>
 
   {{/* ── 2. Dashboards as cards ────────────────────────────────────────────
        Cards, not a text list: whether to open a dashboard depends on what it is

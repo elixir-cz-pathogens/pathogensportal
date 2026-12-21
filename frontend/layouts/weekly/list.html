@@ -1,0 +1,35 @@
+{{/* /weekly/: always the latest issue (a stable link for the home page and the
+     menu), then the archive of all weeks by year. */}}
+{{ define "main" }}
+{{ $en := eq .Site.Language.Lang "en" }}
+{{ $all := .RegularPages.ByDate.Reverse }}
+<div class="pp-viz" aria-busy="true" data-pp-busy>
+  <header class="pp-dash-header">
+    {{ with .Description }}<p class="pp-dash-lead">{{ . }}</p>{{ end }}
+    <div class="pp-meta">
+      {{ with partial "origin-badge.html" (dict "page" .) }}<span class="pp-meta__item">{{ . }}</span>{{ end }}
+      <span class="pp-meta__item"><i class="bi bi-calendar-week" aria-hidden="true"></i> {{ cond $en "Published on Fridays" "Vychází v pátek" }}</span>
+    </div>
+  </header>
+
+  {{ with index $all 0 }}
+    <h2 class="pp-wk-latest-title">{{ .Title }}</h2>
+    {{ partial "weekly-issue.html" (dict "page" . "ctx" $) }}
+  {{ else }}
+    <p>{{ cond $en "No issue yet." "Zatím nevyšlo žádné číslo." }}</p>
+  {{ end }}
+
+  {{ with $all }}
+  <section class="pp-wk-archive" id="archiv">
+    <h2>{{ cond $en "All weeks" "Všechny týdny" }}</h2>
+    {{ range .GroupByDate "2006" }}
+    <h3>{{ .Key }}</h3>
+    <ul class="pp-wk-archive__list">
+      {{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+    </ul>
+    {{ end }}
+  </section>
+  {{ end }}
+</div>
+{{ partial "weekly-scripts.html" . }}
+{{ end }}
