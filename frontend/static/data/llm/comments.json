@@ -1,4 +1,2415 @@
 {
  "schema": 1,
- "comments": {}
+ "comments": {
+  "4b398b3bae1cfb7c": {
+   "file": "esurv_summary.json",
+   "path": "blocks/cases",
+   "rules": "esurv",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:00:50+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "In the week of 7–13 December 2026, physicians reported 7,733 influenza cases, 5,299 COVID-19 cases, 83 RSV cases and 114,727 acute respiratory infections and influenza-like illness (ARI/ILI) in total. Influenza reports in the week of 30 November – 6 December 2026 numbered 5,078. These are physicians' reports; the last week may still be completed at the source.",
+    "sentences": [
+     {
+      "text": "In the week of 7–13 December 2026, physicians reported 7,733 influenza cases, 5,299 COVID-19 cases, 83 RSV cases and 114,727 acute respiratory infections and influenza-like illness (ARI/ILI) in total.",
+      "facts": [
+       "cases"
+      ]
+     },
+     {
+      "text": "Influenza reports in the week of 30 November – 6 December 2026 numbered 5,078.",
+      "facts": [
+       "change_flu"
+      ]
+     },
+     {
+      "text": "These are physicians' reports; the last week may still be completed at the source.",
+      "facts": [
+       "caveat_reports"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "V týdnu 7.–13. prosince 2026 činil počet hlášených případů akutních respiračních infekcí a onemocnění podobných chřipce (ARI/ILI) 114 727; u chřipky 7 733, u covidu-19 5 299 a u RSV 83. V týdnu 30. listopadu – 6. prosince 2026 bylo u chřipky hlášeno 5 078 případů. Jde o hlášení lékařů a poslední týden se u zdroje ještě může doplnit.",
+    "sentences": [
+     {
+      "text": "V týdnu 7.–13. prosince 2026 činil počet hlášených případů akutních respiračních infekcí a onemocnění podobných chřipce (ARI/ILI) 114 727; u chřipky 7 733, u covidu-19 5 299 a u RSV 83.",
+      "facts": [
+       "cases"
+      ]
+     },
+     {
+      "text": "V týdnu 30. listopadu – 6. prosince 2026 bylo u chřipky hlášeno 5 078 případů.",
+      "facts": [
+       "change_flu"
+      ]
+     },
+     {
+      "text": "Jde o hlášení lékařů a poslední týden se u zdroje ještě může doplnit.",
+      "facts": [
+       "caveat_reports"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "8b43871ced7d73f8": {
+   "file": "esurv_summary.json",
+   "path": "blocks/hospital",
+   "rules": "esurv",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T21:57:14+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "cs": {
+    "status": "model",
+    "text": "V nemocnici k 19. prosince 2026 bylo 283 osob s chřipkou, 471 s covidem-19 a 4 s RSV. Nově přijatých v týdnu 7.–13. prosince 2026 bylo s chřipkou 252, s covidem-19 369 a s RSV 3. Na JIP nebo ARO bylo v témže týdnu nově 24 pacientů s chřipkou, 27 s covidem-19 a 1 s RSV.",
+    "sentences": [
+     {
+      "text": "V nemocnici k 19. prosince 2026 bylo 283 osob s chřipkou, 471 s covidem-19 a 4 s RSV.",
+      "facts": [
+       "in_hospital"
+      ]
+     },
+     {
+      "text": "Nově přijatých v týdnu 7.–13. prosince 2026 bylo s chřipkou 252, s covidem-19 369 a s RSV 3.",
+      "facts": [
+       "admissions"
+      ]
+     },
+     {
+      "text": "Na JIP nebo ARO bylo v témže týdnu nově 24 pacientů s chřipkou, 27 s covidem-19 a 1 s RSV.",
+      "facts": [
+       "icu"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "en": {
+    "status": "model",
+    "text": "In hospital on 19 December 2026: influenza 283, COVID-19 471, RSV 4. New admissions in the week of 7–13 December 2026: influenza 252, COVID-19 369, RSV 3.",
+    "sentences": [
+     {
+      "text": "In hospital on 19 December 2026: influenza 283, COVID-19 471, RSV 4.",
+      "facts": [
+       "in_hospital"
+      ]
+     },
+     {
+      "text": "New admissions in the week of 7–13 December 2026: influenza 252, COVID-19 369, RSV 3.",
+      "facts": [
+       "admissions"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "9b1e74f53b03371d": {
+   "file": "esurv_summary.json",
+   "path": "blocks/vaccination",
+   "rules": "esurv",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T21:59:32+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "cs": {
+    "status": "model",
+    "text": "Od začátku sezóny do 19. prosince 2026 bylo podáno 831 239 dávek proti chřipce, 142 710 proti covidu-19 a 25 646 proti RSV. Za posledních 7 dní bylo podáno 15 702 dávek proti chřipce, 2 919 proti covidu-19 a 366 proti RSV.",
+    "sentences": [
+     {
+      "text": "Od začátku sezóny do 19. prosince 2026 bylo podáno 831 239 dávek proti chřipce, 142 710 proti covidu-19 a 25 646 proti RSV.",
+      "facts": [
+       "doses"
+      ]
+     },
+     {
+      "text": "Za posledních 7 dní bylo podáno 15 702 dávek proti chřipce, 2 919 proti covidu-19 a 366 proti RSV.",
+      "facts": [
+       "doses_week"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "en": {
+    "status": "model",
+    "text": "From the start of the season to 19 December 2026, 831,239 doses were given against influenza, 142,710 against COVID-19 and 25,646 against RSV. In the last 7 days, 15,702 influenza doses, 2,919 COVID-19 doses and 366 RSV doses were administered.",
+    "sentences": [
+     {
+      "text": "From the start of the season to 19 December 2026, 831,239 doses were given against influenza, 142,710 against COVID-19 and 25,646 against RSV.",
+      "facts": [
+       "doses"
+      ]
+     },
+     {
+      "text": "In the last 7 days, 15,702 influenza doses, 2,919 COVID-19 doses and 366 RSV doses were administered.",
+      "facts": [
+       "doses_week"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "a79611b5560317b8": {
+   "file": "flu_types.json",
+   "path": "",
+   "rules": "flu_types",
+   "data_generated_at": "2026-12-21T21:54:33Z",
+   "written_at": "2026-12-21T21:59:17+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "cs": {
+    "status": "model",
+    "text": "Od 28. září do 13. prosince laboratoře nahlásily 287 záchytů chřipky A a 9 záchytů chřipky B. Subtyp byl určen u 21 z 287 záchytů chřipky A; z tak malého počtu nelze určit, který subtyp převažuje. Subtyp se určuje jen u části vzorků a jejich výběr není náhodný; podíly proto nemusí odpovídat všem nemocným.",
+    "sentences": [
+     {
+      "text": "Od 28. září do 13. prosince laboratoře nahlásily 287 záchytů chřipky A a 9 záchytů chřipky B.",
+      "facts": [
+       "types_season"
+      ]
+     },
+     {
+      "text": "Subtyp byl určen u 21 z 287 záchytů chřipky A; z tak malého počtu nelze určit, který subtyp převažuje.",
+      "facts": [
+       "subtyped",
+       "lead_subtype"
+      ]
+     },
+     {
+      "text": "Subtyp se určuje jen u části vzorků a jejich výběr není náhodný; podíly proto nemusí odpovídat všem nemocným.",
+      "facts": [
+       "caveat_subtyping"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "en": {
+    "status": "model",
+    "text": "From 28 September to 13 December, laboratories reported 287 detections of influenza A and 9 detections of influenza B. The subtype was determined for 21 of 287 detections of influenza A, and the number is too small to tell which subtype predominates. The subtype is determined for only some specimens and they are not selected at random, so the shares need not reflect all patients.",
+    "sentences": [
+     {
+      "text": "From 28 September to 13 December, laboratories reported 287 detections of influenza A and 9 detections of influenza B.",
+      "facts": [
+       "types_season"
+      ]
+     },
+     {
+      "text": "The subtype was determined for 21 of 287 detections of influenza A, and the number is too small to tell which subtype predominates.",
+      "facts": [
+       "subtyped",
+       "lead_subtype"
+      ]
+     },
+     {
+      "text": "The subtype is determined for only some specimens and they are not selected at random, so the shares need not reflect all patients.",
+      "facts": [
+       "caveat_subtyping"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "46581ca70829a97a": {
+   "file": "genomics_amr.json",
+   "path": "",
+   "rules": "genomics_amr",
+   "data_generated_at": "2026-12-21T21:54:34Z",
+   "written_at": "2026-12-21T22:04:39+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "The NCBI database holds 1,149 sequenced Klebsiella isolates from Czech specimens. At least one gene from the group carbapenemases is present in 259 of them; the most common is blaNDM-1 (113 isolates). Sequenced isolates are not a random sample: strains selected because of resistance are sequenced preferentially and some specimens come from wastewater, so the counts do not say how common resistance is among patients.",
+    "sentences": [
+     {
+      "text": "The NCBI database holds 1,149 sequenced Klebsiella isolates from Czech specimens.",
+      "facts": [
+       "isolates"
+      ]
+     },
+     {
+      "text": "At least one gene from the group carbapenemases is present in 259 of them; the most common is blaNDM-1 (113 isolates).",
+      "facts": [
+       "group_hit"
+      ]
+     },
+     {
+      "text": "Sequenced isolates are not a random sample: strains selected because of resistance are sequenced preferentially and some specimens come from wastewater, so the counts do not say how common resistance is among patients.",
+      "facts": [
+       "caveat_not_share"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "V databázi NCBI je 1 149 sekvenovaných izolátů druhu Klebsiella z českých vzorků. Aspoň jeden gen ze skupiny karbapenemázy má 259 z nich; nejčastější je blaNDM-1, nalezený v 113 izolátech. Sekvenované izoláty nejsou náhodný vzorek: sekvenují se přednostně kmeny vybrané kvůli rezistenci a část vzorků pochází z odpadních vod, takže počty neříkají, jak častá je rezistence u pacientů.",
+    "sentences": [
+     {
+      "text": "V databázi NCBI je 1 149 sekvenovaných izolátů druhu Klebsiella z českých vzorků.",
+      "facts": [
+       "isolates"
+      ]
+     },
+     {
+      "text": "Aspoň jeden gen ze skupiny karbapenemázy má 259 z nich; nejčastější je blaNDM-1, nalezený v 113 izolátech.",
+      "facts": [
+       "group_hit"
+      ]
+     },
+     {
+      "text": "Sekvenované izoláty nejsou náhodný vzorek: sekvenují se přednostně kmeny vybrané kvůli rezistenci a část vzorků pochází z odpadních vod, takže počty neříkají, jak častá je rezistence u pacientů.",
+      "facts": [
+       "caveat_not_share"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "30279068406cfd60": {
+   "file": "genomics_lineages.json",
+   "path": "",
+   "rules": "genomics_lineages",
+   "data_generated_at": "2026-12-21T21:54:33Z",
+   "written_at": "2026-12-21T22:04:07+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "cs": {
+    "status": "model",
+    "text": "Portál prochází 9 veřejných stromů příbuznosti a hledá v nich kmeny s českou zemí odběru. Nejvíc českých kmenů má strom ptačí chřipka H5N1: 152 z 5 293 listů, přičemž žádný český vzorek v něm nepochází od člověka. Bez jediného českého kmene jsou 3 stromy: RSV typu A, RSV typu B, Spalničky. Z několika desítek kmenů nelze usuzovat na zastoupení linií v populaci; ukazují jen, co se z Česka do stromu dostalo.",
+    "sentences": [
+     {
+      "text": "Portál prochází 9 veřejných stromů příbuznosti a hledá v nich kmeny s českou zemí odběru.",
+      "facts": [
+       "trees"
+      ]
+     },
+     {
+      "text": "Nejvíc českých kmenů má strom ptačí chřipka H5N1: 152 z 5 293 listů, přičemž žádný český vzorek v něm nepochází od člověka.",
+      "facts": [
+       "top",
+       "top_not_human"
+      ]
+     },
+     {
+      "text": "Bez jediného českého kmene jsou 3 stromy: RSV typu A, RSV typu B, Spalničky.",
+      "facts": [
+       "empty"
+      ]
+     },
+     {
+      "text": "Z několika desítek kmenů nelze usuzovat na zastoupení linií v populaci; ukazují jen, co se z Česka do stromu dostalo.",
+      "facts": [
+       "caveat_small"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "en": {
+    "status": "model",
+    "text": "The portal reviews 9 public phylogenetic trees for strains collected in Czechia; Avian influenza H5N1 has the most Czech strains, with 152 of 5,293 tips. No Czech specimen in this tree comes from a human. No Czech strain appears in 3 trees: RSV type A, RSV type B, Measles. A few dozen strains cannot show how common lineages are in the population; they show only what reached the tree from Czechia.",
+    "sentences": [
+     {
+      "text": "The portal reviews 9 public phylogenetic trees for strains collected in Czechia; Avian influenza H5N1 has the most Czech strains, with 152 of 5,293 tips.",
+      "facts": [
+       "trees",
+       "top"
+      ]
+     },
+     {
+      "text": "No Czech specimen in this tree comes from a human.",
+      "facts": [
+       "top_not_human"
+      ]
+     },
+     {
+      "text": "No Czech strain appears in 3 trees: RSV type A, RSV type B, Measles.",
+      "facts": [
+       "empty"
+      ]
+     },
+     {
+      "text": "A few dozen strains cannot show how common lineages are in the population; they show only what reached the tree from Czechia.",
+      "facts": [
+       "caveat_small"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "fa6bd7c1ff2fd286": {
+   "file": "genomics_overview.json",
+   "path": "",
+   "rules": "genomics_overview",
+   "data_generated_at": "2026-12-21T21:54:33Z",
+   "written_at": "2026-12-21T22:05:23+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "The ENA archive holds 9,986 assembled sequences, 3,968 sequencing runs and 12,356 samples from Czech specimens tagged as pathogen. This is not an illness count: a record exists because someone sequenced a specimen and published the data. The country of collection is filled in by whoever submits the data, and records without a country are not counted, so these figures are a lower bound.",
+    "sentences": [
+     {
+      "text": "The ENA archive holds 9,986 assembled sequences, 3,968 sequencing runs and 12,356 samples from Czech specimens tagged as pathogen.",
+      "facts": [
+       "totals"
+      ]
+     },
+     {
+      "text": "This is not an illness count: a record exists because someone sequenced a specimen and published the data.",
+      "facts": [
+       "caveat_not_cases"
+      ]
+     },
+     {
+      "text": "The country of collection is filled in by whoever submits the data, and records without a country are not counted, so these figures are a lower bound.",
+      "facts": [
+       "caveat_country"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "V evropském archivu sekvencí ENA je z českých vzorků 9 986 sestavených sekvencí, 3 968 sekvenačních běhů a 12 356 vzorků, označených jako patogen. Tato čísla neříkají, kolik lidí onemocnělo: záznam vzniká sekvenováním vzorku a zveřejněním dat, počet záznamů proto není nemocnost. Zemi odběru vyplňuje ten, kdo data vkládá; záznamy bez uvedené země se nezapočítávají, takže čísla jsou spodním odhadem. Od odběru po zveřejnění uplyne obvykle 3,1 roku (medián), archiv tedy popisuje minulost, ne běžící situaci.",
+    "sentences": [
+     {
+      "text": "V evropském archivu sekvencí ENA je z českých vzorků 9 986 sestavených sekvencí, 3 968 sekvenačních běhů a 12 356 vzorků, označených jako patogen.",
+      "facts": [
+       "totals"
+      ]
+     },
+     {
+      "text": "Tato čísla neříkají, kolik lidí onemocnělo: záznam vzniká sekvenováním vzorku a zveřejněním dat, počet záznamů proto není nemocnost.",
+      "facts": [
+       "caveat_not_cases"
+      ]
+     },
+     {
+      "text": "Zemi odběru vyplňuje ten, kdo data vkládá; záznamy bez uvedené země se nezapočítávají, takže čísla jsou spodním odhadem.",
+      "facts": [
+       "caveat_country"
+      ]
+     },
+     {
+      "text": "Od odběru po zveřejnění uplyne obvykle 3,1 roku (medián), archiv tedy popisuje minulost, ne běžící situaci.",
+      "facts": [
+       "lag"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "01767472bf620cf5": {
+   "file": "isin_groups.json",
+   "path": "groups/childhood_airborne",
+   "rules": "isin_rok",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:12:40+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "In 2025, the most frequently reported diagnosis in the group was chickenpox, with 34,724 reported cases. For chickenpox, shingles, infectious mononucleosis, mumps, at least 10% of records in 2025 came from EWS reports, in use since July 2025; a rise against previous years may therefore reflect a change in reporting, not more illness.",
+    "sentences": [
+     {
+      "text": "In 2025, the most frequently reported diagnosis in the group was chickenpox, with 34,724 reported cases.",
+      "facts": [
+       "top1"
+      ]
+     },
+     {
+      "text": "For chickenpox, shingles, infectious mononucleosis, mumps, at least 10% of records in 2025 came from EWS reports, in use since July 2025; a rise against previous years may therefore reflect a change in reporting, not more illness.",
+      "facts": [
+       "ews_top"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "V roce 2025 byla nejčastěji hlášenou diagnózou skupiny plané neštovice: 34 724 hlášených případů. U diagnóz plané neštovice, pásový opar, infekční mononukleóza, příušnice vzniklo aspoň 10 % záznamů z hlášení EWS, používaného od července 2025; nárůst proti předchozím rokům tu proto může být změnou hlášení, ne vyšší nemocností.",
+    "sentences": [
+     {
+      "text": "V roce 2025 byla nejčastěji hlášenou diagnózou skupiny plané neštovice: 34 724 hlášených případů.",
+      "facts": [
+       "top1"
+      ]
+     },
+     {
+      "text": "U diagnóz plané neštovice, pásový opar, infekční mononukleóza, příušnice vzniklo aspoň 10 % záznamů z hlášení EWS, používaného od července 2025; nárůst proti předchozím rokům tu proto může být změnou hlášení, ne vyšší nemocností.",
+      "facts": [
+       "ews_top"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "dced78c84e276675": {
+   "file": "isin_groups.json",
+   "path": "groups/childhood_airborne/age",
+   "rules": "isin_rok",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:07:16+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "cs": {
+    "status": "model",
+    "text": "V roce 2025 bylo nejvíc hlášených případů na 100 tis. obyvatel stejného věku ve skupině 1–4 roky: 4 364,6, nejméně ve skupině 40–44 let: 89,4. Nejčastější hlášenou diagnózou ve skupině 1–4 roky v roce 2025 byly plané neštovice.",
+    "sentences": [
+     {
+      "text": "V roce 2025 bylo nejvíc hlášených případů na 100 tis. obyvatel stejného věku ve skupině 1–4 roky: 4 364,6, nejméně ve skupině 40–44 let: 89,4.",
+      "facts": [
+       "age_high",
+       "age_low"
+      ]
+     },
+     {
+      "text": "Nejčastější hlášenou diagnózou ve skupině 1–4 roky v roce 2025 byly plané neštovice.",
+      "facts": [
+       "age_top_dg"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "en": {
+    "status": "model",
+    "text": "In 2025, the most reported cases per 100,000 population of the same age were in age group 1–4 years, at 4,364.6; the fewest were in age group 40–44 years, at 89.4. The most frequently reported diagnosis in age group 1–4 years in 2025 was chickenpox.",
+    "sentences": [
+     {
+      "text": "In 2025, the most reported cases per 100,000 population of the same age were in age group 1–4 years, at 4,364.6; the fewest were in age group 40–44 years, at 89.4.",
+      "facts": [
+       "age_high",
+       "age_low"
+      ]
+     },
+     {
+      "text": "The most frequently reported diagnosis in age group 1–4 years in 2025 was chickenpox.",
+      "facts": [
+       "age_top_dg"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "9681e205d9ae9b90": {
+   "file": "isin_groups.json",
+   "path": "groups/gastrointestinal",
+   "rules": "isin_rok",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:10:26+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "In 2025, the most frequently reported diagnosis in this group was bacterial intestinal infections (Campylobacter and others), with 19,657 reported cases. Shigellosis accounted for 116 reported cases in 2025, compared with 70 in 2024.",
+    "sentences": [
+     {
+      "text": "In 2025, the most frequently reported diagnosis in this group was bacterial intestinal infections (Campylobacter and others), with 19,657 reported cases.",
+      "facts": [
+       "top1"
+      ]
+     },
+     {
+      "text": "Shigellosis accounted for 116 reported cases in 2025, compared with 70 in 2024.",
+      "facts": [
+       "change"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "V roce 2025 byla nejčastěji hlášenou diagnózou skupiny bakteriální střevní infekce (kampylobakter a další): 19 657 hlášených případů. Shigelóza: 116 hlášených případů v roce 2025, v roce 2024 jich bylo 70.",
+    "sentences": [
+     {
+      "text": "V roce 2025 byla nejčastěji hlášenou diagnózou skupiny bakteriální střevní infekce (kampylobakter a další): 19 657 hlášených případů.",
+      "facts": [
+       "top1"
+      ]
+     },
+     {
+      "text": "Shigelóza: 116 hlášených případů v roce 2025, v roce 2024 jich bylo 70.",
+      "facts": [
+       "change"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "1ca2e2410d87296e": {
+   "file": "isin_groups.json",
+   "path": "groups/gastrointestinal/age",
+   "rules": "isin_rok",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:13:00+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "In 2025, the most reported cases per 100,000 population of the same age were in the Under 1 year age group, at 2,872.5, and the fewest were in the 40–44 years age group, at 120.5. The most frequently reported diagnosis in the Under 1 year age group in 2025 was viral intestinal infections (rotavirus, norovirus and others).",
+    "sentences": [
+     {
+      "text": "In 2025, the most reported cases per 100,000 population of the same age were in the Under 1 year age group, at 2,872.5, and the fewest were in the 40–44 years age group, at 120.5.",
+      "facts": [
+       "age_high",
+       "age_low"
+      ]
+     },
+     {
+      "text": "The most frequently reported diagnosis in the Under 1 year age group in 2025 was viral intestinal infections (rotavirus, norovirus and others).",
+      "facts": [
+       "age_top_dg"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "V roce 2025 bylo nejvíc hlášených případů na 100 tis. obyvatel stejného věku ve skupině 0 let: 2 872,5, nejméně ve skupině 40–44 let: 120,5. Nejčastější hlášenou diagnózou ve skupině 0 let v roce 2025 byly virové střevní infekce (rotaviry, noroviry a další).",
+    "sentences": [
+     {
+      "text": "V roce 2025 bylo nejvíc hlášených případů na 100 tis. obyvatel stejného věku ve skupině 0 let: 2 872,5, nejméně ve skupině 40–44 let: 120,5.",
+      "facts": [
+       "age_high",
+       "age_low"
+      ]
+     },
+     {
+      "text": "Nejčastější hlášenou diagnózou ve skupině 0 let v roce 2025 byly virové střevní infekce (rotaviry, noroviry a další).",
+      "facts": [
+       "age_top_dg"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "3392bc76f8f2cc30": {
+   "file": "isin_groups.json",
+   "path": "groups/hepatitis",
+   "rules": "isin_rok",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:23:48+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "In 2025, the most frequently reported diagnosis in this group was hepatitis A, with 3,253 reported cases. For comparison, Hepatitis A had 3,253 reported cases in 2025, against 636 in 2024.",
+    "sentences": [
+     {
+      "text": "In 2025, the most frequently reported diagnosis in this group was hepatitis A, with 3,253 reported cases.",
+      "facts": [
+       "top1"
+      ]
+     },
+     {
+      "text": "For comparison, Hepatitis A had 3,253 reported cases in 2025, against 636 in 2024.",
+      "facts": [
+       "change"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "V roce 2025 byla nejčastěji hlášenou diagnózou skupiny hepatitida A: 3 253 hlášených případů; v roce 2024 jich bylo 636.",
+    "sentences": [
+     {
+      "text": "V roce 2025 byla nejčastěji hlášenou diagnózou skupiny hepatitida A: 3 253 hlášených případů; v roce 2024 jich bylo 636.",
+      "facts": [
+       "top1",
+       "change"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "e04046651438f958": {
+   "file": "isin_groups.json",
+   "path": "groups/hepatitis/age",
+   "rules": "isin_rok",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:24:07+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "In 2025, the most reported cases per 100,000 population of the same age were in age group 35–39 years, at 91.7; the fewest were in age group Under 1 year, at 19.3. The most frequently reported diagnosis in age group 35–39 years in 2025 was hepatitis A.",
+    "sentences": [
+     {
+      "text": "In 2025, the most reported cases per 100,000 population of the same age were in age group 35–39 years, at 91.7; the fewest were in age group Under 1 year, at 19.3.",
+      "facts": [
+       "age_high",
+       "age_low"
+      ]
+     },
+     {
+      "text": "The most frequently reported diagnosis in age group 35–39 years in 2025 was hepatitis A.",
+      "facts": [
+       "age_top_dg"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "V roce 2025 bylo nejvíc hlášených případů na 100 tis. obyvatel stejného věku ve skupině 35–39 let: 91,7. Nejméně jich bylo ve skupině 0 let: 19,3. Nejčastější hlášenou diagnózou ve skupině 35–39 let byla hepatitida A.",
+    "sentences": [
+     {
+      "text": "V roce 2025 bylo nejvíc hlášených případů na 100 tis. obyvatel stejného věku ve skupině 35–39 let: 91,7.",
+      "facts": [
+       "age_high"
+      ]
+     },
+     {
+      "text": "Nejméně jich bylo ve skupině 0 let: 19,3.",
+      "facts": [
+       "age_low"
+      ]
+     },
+     {
+      "text": "Nejčastější hlášenou diagnózou ve skupině 35–39 let byla hepatitida A.",
+      "facts": [
+       "age_top_dg"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "3d54ba66261cf8c2": {
+   "file": "isin_groups.json",
+   "path": "groups/other",
+   "rules": "isin_rok",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:35:47+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "In 2025, diagnoses outside the thematic groups accounted for 7,189 reported cases across 60 diagnoses with at least one case. The most frequent was other sepsis, with 1,743 reported cases.",
+    "sentences": [
+     {
+      "text": "In 2025, diagnoses outside the thematic groups accounted for 7,189 reported cases across 60 diagnoses with at least one case.",
+      "facts": [
+       "other_total"
+      ]
+     },
+     {
+      "text": "The most frequent was other sepsis, with 1,743 reported cases.",
+      "facts": [
+       "top1"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "V roce 2025 eviduje registr ISIN mezi diagnózami mimo tematické skupiny 60 diagnóz s aspoň jedním případem, dohromady 7 189 hlášených případů. Nejčastější z nich byla diagnóza jiná sepse: 1 743 hlášených případů.",
+    "sentences": [
+     {
+      "text": "V roce 2025 eviduje registr ISIN mezi diagnózami mimo tematické skupiny 60 diagnóz s aspoň jedním případem, dohromady 7 189 hlášených případů.",
+      "facts": [
+       "other_total"
+      ]
+     },
+     {
+      "text": "Nejčastější z nich byla diagnóza jiná sepse: 1 743 hlášených případů.",
+      "facts": [
+       "top1"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "30324735b228497c": {
+   "file": "isin_groups.json",
+   "path": "groups/other/age",
+   "rules": "isin_rok",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:36:04+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "In 2025, the most reported cases per 100,000 population of the same age were in the 75+ years age group (181.5), and the fewest in the 20–24 years age group (19.2). The most frequently reported diagnosis in the 75+ years age group was other sepsis.",
+    "sentences": [
+     {
+      "text": "In 2025, the most reported cases per 100,000 population of the same age were in the 75+ years age group (181.5), and the fewest in the 20–24 years age group (19.2).",
+      "facts": [
+       "age_high",
+       "age_low"
+      ]
+     },
+     {
+      "text": "The most frequently reported diagnosis in the 75+ years age group was other sepsis.",
+      "facts": [
+       "age_top_dg"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "V roce 2025 bylo nejvíc hlášených případů na 100 tis. obyvatel stejného věku ve skupině 75+ let: 181,5, nejméně ve skupině 20–24 let: 19,2. Nejčastější hlášenou diagnózou ve skupině 75+ let v roce 2025 byla jiná sepse.",
+    "sentences": [
+     {
+      "text": "V roce 2025 bylo nejvíc hlášených případů na 100 tis. obyvatel stejného věku ve skupině 75+ let: 181,5, nejméně ve skupině 20–24 let: 19,2.",
+      "facts": [
+       "age_high",
+       "age_low"
+      ]
+     },
+     {
+      "text": "Nejčastější hlášenou diagnózou ve skupině 75+ let v roce 2025 byla jiná sepse.",
+      "facts": [
+       "age_top_dg"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "15406a359d189f1f": {
+   "file": "isin_groups.json",
+   "path": "groups/rare_severe",
+   "rules": "isin_rok",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:37:01+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "In 2025, the most frequently reported diagnosis in the group was diphtheria, with 87 reported cases.",
+    "sentences": [
+     {
+      "text": "In 2025, the most frequently reported diagnosis in the group was diphtheria, with 87 reported cases.",
+      "facts": [
+       "top1"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "V roce 2025 byla nejčastěji hlášenou diagnózou skupiny záškrt: 87 hlášených případů.",
+    "sentences": [
+     {
+      "text": "V roce 2025 byla nejčastěji hlášenou diagnózou skupiny záškrt: 87 hlášených případů.",
+      "facts": [
+       "top1"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "1a1cd362ddd5e7da": {
+   "file": "isin_groups.json",
+   "path": "groups/rare_severe/age",
+   "rules": "isin_rok",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:28:56+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "cs": {
+    "status": "model",
+    "text": "V roce 2025 bylo nejvíc hlášených případů na 100 tis. obyvatel stejného věku ve skupině 0 let: 5,1; nejméně ve skupině 5–9 let: 0,5. Nejčastější hlášenou diagnózou ve skupině 0 let v roce 2025 byly meningokokové infekce.",
+    "sentences": [
+     {
+      "text": "V roce 2025 bylo nejvíc hlášených případů na 100 tis. obyvatel stejného věku ve skupině 0 let: 5,1; nejméně ve skupině 5–9 let: 0,5.",
+      "facts": [
+       "age_high",
+       "age_low"
+      ]
+     },
+     {
+      "text": "Nejčastější hlášenou diagnózou ve skupině 0 let v roce 2025 byly meningokokové infekce.",
+      "facts": [
+       "age_top_dg"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "en": {
+    "status": "model",
+    "text": "In 2025, the highest number of reported cases per 100,000 population of the same age was 5.1 for Under 1 year, and the lowest was 0.5 for 5–9 years. The most frequently reported diagnosis for Under 1 year in 2025 was meningococcal infection.",
+    "sentences": [
+     {
+      "text": "In 2025, the highest number of reported cases per 100,000 population of the same age was 5.1 for Under 1 year, and the lowest was 0.5 for 5–9 years.",
+      "facts": [
+       "age_high",
+       "age_low"
+      ]
+     },
+     {
+      "text": "The most frequently reported diagnosis for Under 1 year in 2025 was meningococcal infection.",
+      "facts": [
+       "age_top_dg"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "69f4aa5cdd37c35c": {
+   "file": "isin_groups.json",
+   "path": "groups/skin_contact",
+   "rules": "isin_rok",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:12:58+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "cs": {
+    "status": "model",
+    "text": "V roce 2025 byla nejčastěji hlášenou diagnózou skupiny svrab: 11 699 hlášených případů. U diagnózy svrab vzniklo v roce 2025 aspoň 10 % záznamů z hlášení EWS, které se používá od července 2025; nárůst proti předchozím rokům tu může být změnou hlášení, ne vyšší nemocností.",
+    "sentences": [
+     {
+      "text": "V roce 2025 byla nejčastěji hlášenou diagnózou skupiny svrab: 11 699 hlášených případů.",
+      "facts": [
+       "top1"
+      ]
+     },
+     {
+      "text": "U diagnózy svrab vzniklo v roce 2025 aspoň 10 % záznamů z hlášení EWS, které se používá od července 2025; nárůst proti předchozím rokům tu může být změnou hlášení, ne vyšší nemocností.",
+      "facts": [
+       "ews_top"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "en": {
+    "status": "model",
+    "text": "In 2025, the most frequently reported diagnosis in the group was scabies, with 11,699 reported cases. For scabies, at least 10% of the records of 2025 came from EWS reports, in use since July 2025; a rise against previous years may be a change in reporting, not more illness.",
+    "sentences": [
+     {
+      "text": "In 2025, the most frequently reported diagnosis in the group was scabies, with 11,699 reported cases.",
+      "facts": [
+       "top1"
+      ]
+     },
+     {
+      "text": "For scabies, at least 10% of the records of 2025 came from EWS reports, in use since July 2025; a rise against previous years may be a change in reporting, not more illness.",
+      "facts": [
+       "ews_top"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "bf21af867a523ba5": {
+   "file": "isin_groups.json",
+   "path": "groups/skin_contact/age",
+   "rules": "isin_rok",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:15:23+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "In 2025, the most reported cases per 100,000 population of the same age were in age group 15–19 years, at 326.1, and the fewest were in age group 30–34 years, at 68.8. The most frequently reported diagnosis in age group 15–19 years in 2025 was scabies.",
+    "sentences": [
+     {
+      "text": "In 2025, the most reported cases per 100,000 population of the same age were in age group 15–19 years, at 326.1, and the fewest were in age group 30–34 years, at 68.8.",
+      "facts": [
+       "age_high",
+       "age_low"
+      ]
+     },
+     {
+      "text": "The most frequently reported diagnosis in age group 15–19 years in 2025 was scabies.",
+      "facts": [
+       "age_top_dg"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "V roce 2025 bylo nejvíc hlášených případů na 100 tis. obyvatel stejného věku ve skupině 15–19 let: 326,1, nejméně ve skupině 30–34 let: 68,8. Nejčastější hlášenou diagnózou ve skupině 15–19 let v roce 2025 byl svrab.",
+    "sentences": [
+     {
+      "text": "V roce 2025 bylo nejvíc hlášených případů na 100 tis. obyvatel stejného věku ve skupině 15–19 let: 326,1, nejméně ve skupině 30–34 let: 68,8.",
+      "facts": [
+       "age_high",
+       "age_low"
+      ]
+     },
+     {
+      "text": "Nejčastější hlášenou diagnózou ve skupině 15–19 let v roce 2025 byl svrab.",
+      "facts": [
+       "age_top_dg"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "62245bf8883e6393": {
+   "file": "isin_groups.json",
+   "path": "groups/sti",
+   "rules": "isin_rok",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:21:26+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "cs": {
+    "status": "model",
+    "text": "V roce 2025 byla nejčastěji hlášenou diagnózou skupiny chlamydiové infekce přenášené pohlavním stykem: 1 917 hlášených případů.",
+    "sentences": [
+     {
+      "text": "V roce 2025 byla nejčastěji hlášenou diagnózou skupiny chlamydiové infekce přenášené pohlavním stykem: 1 917 hlášených případů.",
+      "facts": [
+       "top1"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "en": {
+    "status": "model",
+    "text": "In 2025, the most frequently reported diagnosis in the group was sexually transmitted chlamydial infections, with 1,917 reported cases.",
+    "sentences": [
+     {
+      "text": "In 2025, the most frequently reported diagnosis in the group was sexually transmitted chlamydial infections, with 1,917 reported cases.",
+      "facts": [
+       "top1"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "ad7a941de8a439ae": {
+   "file": "isin_groups.json",
+   "path": "groups/sti/age",
+   "rules": "isin_rok",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:23:53+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "In 2025, the highest reported rate per 100,000 population of the same age was in age group 20–24 years, at 97.4, while the lowest was in age group 1–4 years, at 0.0. The most frequently reported diagnosis in age group 20–24 years in 2025 was sexually transmitted chlamydial infections.",
+    "sentences": [
+     {
+      "text": "In 2025, the highest reported rate per 100,000 population of the same age was in age group 20–24 years, at 97.4, while the lowest was in age group 1–4 years, at 0.0.",
+      "facts": [
+       "age_high",
+       "age_low"
+      ]
+     },
+     {
+      "text": "The most frequently reported diagnosis in age group 20–24 years in 2025 was sexually transmitted chlamydial infections.",
+      "facts": [
+       "age_top_dg"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "V roce 2025 bylo nejvíc hlášených případů na 100 tis. obyvatel stejného věku ve skupině 20–24 let: 97,4, nejméně ve skupině 1–4 roky: 0,0. Nejčastější hlášenou diagnózou ve skupině 20–24 let byly chlamydiové infekce přenášené pohlavním stykem.",
+    "sentences": [
+     {
+      "text": "V roce 2025 bylo nejvíc hlášených případů na 100 tis. obyvatel stejného věku ve skupině 20–24 let: 97,4, nejméně ve skupině 1–4 roky: 0,0.",
+      "facts": [
+       "age_high",
+       "age_low"
+      ]
+     },
+     {
+      "text": "Nejčastější hlášenou diagnózou ve skupině 20–24 let byly chlamydiové infekce přenášené pohlavním stykem.",
+      "facts": [
+       "age_top_dg"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "d06a8d85c20759a4": {
+   "file": "isin_groups.json",
+   "path": "groups/vector_animal",
+   "rules": "isin_rok",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:15:27+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "In 2025, the most frequently reported diagnosis in the group was Lyme disease and other spirochaetal infections, with 11,384 reported cases. For Lyme disease and other spirochaetal infections, at least 10% of the records of 2025 came from EWS reports, in use since July 2025; a rise against previous years may be a change in reporting, not more illness.",
+    "sentences": [
+     {
+      "text": "In 2025, the most frequently reported diagnosis in the group was Lyme disease and other spirochaetal infections, with 11,384 reported cases.",
+      "facts": [
+       "top1"
+      ]
+     },
+     {
+      "text": "For Lyme disease and other spirochaetal infections, at least 10% of the records of 2025 came from EWS reports, in use since July 2025; a rise against previous years may be a change in reporting, not more illness.",
+      "facts": [
+       "ews_top"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "V roce 2025 byla nejčastěji hlášenou diagnózou této skupiny borelióza a jiné spirochetové infekce: 11 384 hlášených případů. U diagnóz borelióza a jiné spirochetové infekce vzniklo aspoň 10 % záznamů z hlášení EWS, které se používá od července 2025; nárůst proti předchozím rokům tu může být změnou hlášení, ne vyšší nemocností.",
+    "sentences": [
+     {
+      "text": "V roce 2025 byla nejčastěji hlášenou diagnózou této skupiny borelióza a jiné spirochetové infekce: 11 384 hlášených případů.",
+      "facts": [
+       "top1"
+      ]
+     },
+     {
+      "text": "U diagnóz borelióza a jiné spirochetové infekce vzniklo aspoň 10 % záznamů z hlášení EWS, které se používá od července 2025; nárůst proti předchozím rokům tu může být změnou hlášení, ne vyšší nemocností.",
+      "facts": [
+       "ews_top"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "9f9eb849387f4537": {
+   "file": "isin_groups.json",
+   "path": "groups/vector_animal/age",
+   "rules": "isin_rok",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:18:59+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "In 2025, the most reported cases per 100,000 population of the same age were in age group 5–9 years: 170.6; the fewest were in age group Under 1 year: 10.3. The most frequently reported diagnosis in age group 5–9 years in 2025 was Lyme disease and other spirochaetal infections.",
+    "sentences": [
+     {
+      "text": "In 2025, the most reported cases per 100,000 population of the same age were in age group 5–9 years: 170.6; the fewest were in age group Under 1 year: 10.3.",
+      "facts": [
+       "age_high",
+       "age_low"
+      ]
+     },
+     {
+      "text": "The most frequently reported diagnosis in age group 5–9 years in 2025 was Lyme disease and other spirochaetal infections.",
+      "facts": [
+       "age_top_dg"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "V roce 2025 bylo nejvíc hlášených případů na 100 tis. obyvatel stejného věku ve skupině 5–9 let: 170,6; nejméně ve skupině 0 let: 10,3. Ve skupině 5–9 let byla v roce 2025 nejčastěji hlášena diagnóza borelióza a jiné spirochetové infekce.",
+    "sentences": [
+     {
+      "text": "V roce 2025 bylo nejvíc hlášených případů na 100 tis. obyvatel stejného věku ve skupině 5–9 let: 170,6; nejméně ve skupině 0 let: 10,3.",
+      "facts": [
+       "age_high",
+       "age_low"
+      ]
+     },
+     {
+      "text": "Ve skupině 5–9 let byla v roce 2025 nejčastěji hlášena diagnóza borelióza a jiné spirochetové infekce.",
+      "facts": [
+       "age_top_dg"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "4e0e00f1242b64ed": {
+   "file": "isin_overview.json",
+   "path": "blocks/age",
+   "rules": "isin_rok",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:38:42+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "cs": {
+    "status": "model",
+    "text": "V roce 2025 bylo nejvíc hlášených případů na 100 tis. obyvatel stejného věku ve skupině 1–4 roky: 6 857,9. Nejméně hlášených případů na 100 tis. obyvatel stejného věku bylo ve skupině 40–44 let: 532,6. Nejčastější hlášenou diagnózou ve skupině 1–4 roky byly plané neštovice.",
+    "sentences": [
+     {
+      "text": "V roce 2025 bylo nejvíc hlášených případů na 100 tis. obyvatel stejného věku ve skupině 1–4 roky: 6 857,9.",
+      "facts": [
+       "age_high"
+      ]
+     },
+     {
+      "text": "Nejméně hlášených případů na 100 tis. obyvatel stejného věku bylo ve skupině 40–44 let: 532,6.",
+      "facts": [
+       "age_low"
+      ]
+     },
+     {
+      "text": "Nejčastější hlášenou diagnózou ve skupině 1–4 roky byly plané neštovice.",
+      "facts": [
+       "age_top_dg"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "en": {
+    "status": "model",
+    "text": "In 2025, the most reported cases per 100,000 population of the same age were in age group 1–4 years, at 6,857.9, and the fewest were in age group 40–44 years, at 532.6. The most frequently reported diagnosis in age group 1–4 years in 2025 was chickenpox.",
+    "sentences": [
+     {
+      "text": "In 2025, the most reported cases per 100,000 population of the same age were in age group 1–4 years, at 6,857.9, and the fewest were in age group 40–44 years, at 532.6.",
+      "facts": [
+       "age_high",
+       "age_low"
+      ]
+     },
+     {
+      "text": "The most frequently reported diagnosis in age group 1–4 years in 2025 was chickenpox.",
+      "facts": [
+       "age_top_dg"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "b03dbd56a94f36a9": {
+   "file": "isin_overview.json",
+   "path": "blocks/regions",
+   "rules": "isin_rok",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:41:16+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "cs": {
+    "status": "model",
+    "text": "V roce 2025 vykazoval nejvíc hlášených případů na 100 tis. obyvatel Kraj Vysočina: 1 639,9; nejméně Praha: 720,6. Rozdíly mezi kraji můžou odrážet i to, jak důsledně se v kraji hlásí, ne jen skutečný výskyt nemocí.",
+    "sentences": [
+     {
+      "text": "V roce 2025 vykazoval nejvíc hlášených případů na 100 tis. obyvatel Kraj Vysočina: 1 639,9; nejméně Praha: 720,6.",
+      "facts": [
+       "reg_high",
+       "reg_low"
+      ]
+     },
+     {
+      "text": "Rozdíly mezi kraji můžou odrážet i to, jak důsledně se v kraji hlásí, ne jen skutečný výskyt nemocí.",
+      "facts": [
+       "reg_caveat"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "en": {
+    "status": "model",
+    "text": "In 2025, the highest number of reported cases per 100,000 population was in Vysočina Region, at 1,639.9, and the lowest was in Prague, at 720.6. Differences between regions may also reflect how thoroughly a region reports, not only the true occurrence of disease.",
+    "sentences": [
+     {
+      "text": "In 2025, the highest number of reported cases per 100,000 population was in Vysočina Region, at 1,639.9, and the lowest was in Prague, at 720.6.",
+      "facts": [
+       "reg_high",
+       "reg_low"
+      ]
+     },
+     {
+      "text": "Differences between regions may also reflect how thoroughly a region reports, not only the true occurrence of disease.",
+      "facts": [
+       "reg_caveat"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "93e73d62b333ed83": {
+   "file": "isin_overview.json",
+   "path": "blocks/top",
+   "rules": "isin_rok",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:40:15+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "In 2025, the most frequently reported diagnosis in the ISIN register was chickenpox, with 34,724 reported cases. For chickenpox, scabies, Lyme disease and other spirochaetal infections, shingles, at least 10% of the records of 2025 came from EWS reports, so a rise against previous years may reflect a change in reporting, not more illness.",
+    "sentences": [
+     {
+      "text": "In 2025, the most frequently reported diagnosis in the ISIN register was chickenpox, with 34,724 reported cases.",
+      "facts": [
+       "top1"
+      ]
+     },
+     {
+      "text": "For chickenpox, scabies, Lyme disease and other spirochaetal infections, shingles, at least 10% of the records of 2025 came from EWS reports, so a rise against previous years may reflect a change in reporting, not more illness.",
+      "facts": [
+       "ews_top"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "V roce 2025 byla nejčastěji hlášenou diagnózou plané neštovice: 34 724 hlášených případů. U diagnóz plané neštovice, svrab, borelióza a jiné spirochetové infekce, pásový opar vzniklo aspoň 10 % záznamů z hlášení EWS, používaného od července 2025; nárůst proti předchozím rokům tu může být změnou hlášení, ne vyšší nemocností. Otevřená data ISIN končí rokem 2025 a obnovují se jednou ročně.",
+    "sentences": [
+     {
+      "text": "V roce 2025 byla nejčastěji hlášenou diagnózou plané neštovice: 34 724 hlášených případů.",
+      "facts": [
+       "top1"
+      ]
+     },
+     {
+      "text": "U diagnóz plané neštovice, svrab, borelióza a jiné spirochetové infekce, pásový opar vzniklo aspoň 10 % záznamů z hlášení EWS, používaného od července 2025; nárůst proti předchozím rokům tu může být změnou hlášení, ne vyšší nemocností.",
+      "facts": [
+       "ews_top"
+      ]
+     },
+     {
+      "text": "Otevřená data ISIN končí rokem 2025 a obnovují se jednou ročně.",
+      "facts": [
+       "horizon"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "c63a156329ef7696": {
+   "file": "isin_weekly.json",
+   "path": "diseases/A02",
+   "rules": "isin_tyden",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T23:00:36+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "Salmonellosis: 83 reported cases in Czechia in the week of 14–20 December. From the start of 2026 to the week of 14–20 December, the total was 7,193 reported cases; the last four weeks: 402 reported cases, and the four weeks before them: 571. Of this year's records, 25% came from EWS reports, in use since July 2025; the counts therefore cannot be compared with previous years: a higher figure may be a change in reporting, not more illness.",
+    "sentences": [
+     {
+      "text": "Salmonellosis: 83 reported cases in Czechia in the week of 14–20 December.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "From the start of 2026 to the week of 14–20 December, the total was 7,193 reported cases; the last four weeks: 402 reported cases, and the four weeks before them: 571.",
+      "facts": [
+       "ytd",
+       "last4"
+      ]
+     },
+     {
+      "text": "Of this year's records, 25% came from EWS reports, in use since July 2025; the counts therefore cannot be compared with previous years: a higher figure may be a change in reporting, not more illness.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "Salmonelóza: v týdnu 14.–20. prosince – 83 hlášených případů v celé ČR. Od začátku roku 2026 do týdne 14.–20. prosince: 7 193 hlášených případů. Poslední čtyři týdny: 402 hlášených případů; čtyři týdny před nimi: 571. Z letošních záznamů vzniklo 25 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+    "sentences": [
+     {
+      "text": "Salmonelóza: v týdnu 14.–20. prosince – 83 hlášených případů v celé ČR.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "Od začátku roku 2026 do týdne 14.–20. prosince: 7 193 hlášených případů.",
+      "facts": [
+       "ytd"
+      ]
+     },
+     {
+      "text": "Poslední čtyři týdny: 402 hlášených případů; čtyři týdny před nimi: 571.",
+      "facts": [
+       "last4"
+      ]
+     },
+     {
+      "text": "Z letošních záznamů vzniklo 25 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "85e6d800b80c69ac": {
+   "file": "isin_weekly.json",
+   "path": "diseases/A04.5",
+   "rules": "isin_tyden",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:55:46+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "Campylobacteriosis: 234 reported cases in Czechia in the week of 14–20 December. From the start of 2026 to the week of 14–20 December, 13,561 reported cases were recorded. The last four weeks: 926 reported cases; the four weeks before them: 1,122. Of this year's records, 18% came from EWS reports, in use since July 2025, so the counts cannot be compared with previous years: a higher figure may be a change in reporting, not more illness.",
+    "sentences": [
+     {
+      "text": "Campylobacteriosis: 234 reported cases in Czechia in the week of 14–20 December.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "From the start of 2026 to the week of 14–20 December, 13,561 reported cases were recorded.",
+      "facts": [
+       "ytd"
+      ]
+     },
+     {
+      "text": "The last four weeks: 926 reported cases; the four weeks before them: 1,122.",
+      "facts": [
+       "last4"
+      ]
+     },
+     {
+      "text": "Of this year's records, 18% came from EWS reports, in use since July 2025, so the counts cannot be compared with previous years: a higher figure may be a change in reporting, not more illness.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "Kampylobakterióza: v týdnu 14.–20. prosince – 234 hlášených případů v celé ČR. Od začátku roku 2026 do týdne 14.–20. prosince: 13 561 hlášených případů. Poslední čtyři týdny: 926 hlášených případů; čtyři týdny před nimi: 1 122. Z letošních záznamů vzniklo 18 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+    "sentences": [
+     {
+      "text": "Kampylobakterióza: v týdnu 14.–20. prosince – 234 hlášených případů v celé ČR.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "Od začátku roku 2026 do týdne 14.–20. prosince: 13 561 hlášených případů.",
+      "facts": [
+       "ytd"
+      ]
+     },
+     {
+      "text": "Poslední čtyři týdny: 926 hlášených případů; čtyři týdny před nimi: 1 122.",
+      "facts": [
+       "last4"
+      ]
+     },
+     {
+      "text": "Z letošních záznamů vzniklo 18 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "8110b7c837da3ade": {
+   "file": "isin_weekly.json",
+   "path": "diseases/A37.0",
+   "rules": "isin_tyden",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T23:12:04+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "Whooping cough: 83 reported cases in Czechia in the week of 14–20 December. From the start of 2026 to 14–20 December, there were 1,458 reported cases; the last four weeks: 279 reported cases; the four before them: 120. Of this year's records, 36% came from EWS reports, in use since July 2025. The counts therefore cannot be compared with previous years: a higher figure may be a change in reporting, not more illness.",
+    "sentences": [
+     {
+      "text": "Whooping cough: 83 reported cases in Czechia in the week of 14–20 December.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "From the start of 2026 to 14–20 December, there were 1,458 reported cases; the last four weeks: 279 reported cases; the four before them: 120.",
+      "facts": [
+       "ytd",
+       "last4"
+      ]
+     },
+     {
+      "text": "Of this year's records, 36% came from EWS reports, in use since July 2025.",
+      "facts": [
+       "ews_break"
+      ]
+     },
+     {
+      "text": "The counts therefore cannot be compared with previous years: a higher figure may be a change in reporting, not more illness.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "Černý kašel: v týdnu 14.–20. prosince – 83 hlášených případů v celé ČR. Od začátku roku 2026 do týdne 14.–20. prosince: 1 458 hlášených případů. Poslední čtyři týdny: 279 hlášených případů; čtyři týdny před nimi: 120. Z letošních záznamů vzniklo 36 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+    "sentences": [
+     {
+      "text": "Černý kašel: v týdnu 14.–20. prosince – 83 hlášených případů v celé ČR.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "Od začátku roku 2026 do týdne 14.–20. prosince: 1 458 hlášených případů.",
+      "facts": [
+       "ytd"
+      ]
+     },
+     {
+      "text": "Poslední čtyři týdny: 279 hlášených případů; čtyři týdny před nimi: 120.",
+      "facts": [
+       "last4"
+      ]
+     },
+     {
+      "text": "Z letošních záznamů vzniklo 36 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "f8255a137bdf75f0": {
+   "file": "isin_weekly.json",
+   "path": "diseases/A69.2",
+   "rules": "isin_tyden",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:58:45+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "Lyme disease: Czechia recorded 207 reported cases in the week of 14–20 December. From the start of 2026 to the week of 14–20 December, there were 16,526 reported cases; the last four weeks had 922 reported cases, the four weeks before them 1,242. Of this year's records, 81% came from EWS reports, in use since July 2025; the counts therefore cannot be compared with previous years, as a higher figure may reflect a change in reporting, not more illness.",
+    "sentences": [
+     {
+      "text": "Lyme disease: Czechia recorded 207 reported cases in the week of 14–20 December.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "From the start of 2026 to the week of 14–20 December, there were 16,526 reported cases; the last four weeks had 922 reported cases, the four weeks before them 1,242.",
+      "facts": [
+       "ytd",
+       "last4"
+      ]
+     },
+     {
+      "text": "Of this year's records, 81% came from EWS reports, in use since July 2025; the counts therefore cannot be compared with previous years, as a higher figure may reflect a change in reporting, not more illness.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "Lymeská borelióza: 14.–20. prosince – 207 hlášených případů v celé ČR. Od začátku roku 2026 do týdne 14.–20. prosince: 16 526 hlášených případů; poslední čtyři týdny: 922 hlášených případů, čtyři týdny před nimi: 1 242. Z letošních záznamů vzniklo 81 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+    "sentences": [
+     {
+      "text": "Lymeská borelióza: 14.–20. prosince – 207 hlášených případů v celé ČR.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "Od začátku roku 2026 do týdne 14.–20. prosince: 16 526 hlášených případů; poslední čtyři týdny: 922 hlášených případů, čtyři týdny před nimi: 1 242.",
+      "facts": [
+       "ytd",
+       "last4"
+      ]
+     },
+     {
+      "text": "Z letošních záznamů vzniklo 81 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "f025133f50426946": {
+   "file": "isin_weekly.json",
+   "path": "diseases/B01",
+   "rules": "isin_tyden",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:43:32+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "Chickenpox: 934 reported cases in Czechia in the week of 14–20 December. From the start of 2026 to the week of 14–20 December: 36,560 reported cases. The last four weeks: 3,199 reported cases; the four weeks before them: 1,956. Of this year's records, 88% came from EWS reports, in use since July 2025; the counts therefore cannot be compared with previous years, because a higher figure may be a change in reporting, not more illness.",
+    "sentences": [
+     {
+      "text": "Chickenpox: 934 reported cases in Czechia in the week of 14–20 December.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "From the start of 2026 to the week of 14–20 December: 36,560 reported cases.",
+      "facts": [
+       "ytd"
+      ]
+     },
+     {
+      "text": "The last four weeks: 3,199 reported cases; the four weeks before them: 1,956.",
+      "facts": [
+       "last4"
+      ]
+     },
+     {
+      "text": "Of this year's records, 88% came from EWS reports, in use since July 2025; the counts therefore cannot be compared with previous years, because a higher figure may be a change in reporting, not more illness.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": [
+     "věta 4: pricina „because“ – posoudit"
+    ]
+   },
+   "cs": {
+    "status": "model",
+    "text": "Plané neštovice: 14.–20. prosince bylo v celé ČR 934 hlášených případů. Od začátku roku 2026 do týdne 14.–20. prosince bylo 36 560 hlášených případů. Za poslední čtyři týdny bylo 3 199 hlášených případů, za čtyři týdny před nimi 1 956. Z letošních záznamů vzniklo 88 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+    "sentences": [
+     {
+      "text": "Plané neštovice: 14.–20. prosince bylo v celé ČR 934 hlášených případů.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "Od začátku roku 2026 do týdne 14.–20. prosince bylo 36 560 hlášených případů.",
+      "facts": [
+       "ytd"
+      ]
+     },
+     {
+      "text": "Za poslední čtyři týdny bylo 3 199 hlášených případů, za čtyři týdny před nimi 1 956.",
+      "facts": [
+       "last4"
+      ]
+     },
+     {
+      "text": "Z letošních záznamů vzniklo 88 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "edbd2fcd131972b9": {
+   "file": "isin_weekly.json",
+   "path": "diseases/B02",
+   "rules": "isin_tyden",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:50:01+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "Shingles: 377 reported cases in Czechia in the week of 14–20 December. From the start of 2026 to the week of 14–20 December: 19,249 reported cases. The last four weeks: 1,662 reported cases; the four weeks before them: 1,517. Of this year's records, 92% came from EWS reports, in use since July 2025, so the counts cannot be compared with previous years: a higher figure may be a change in reporting, not more illness.",
+    "sentences": [
+     {
+      "text": "Shingles: 377 reported cases in Czechia in the week of 14–20 December.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "From the start of 2026 to the week of 14–20 December: 19,249 reported cases.",
+      "facts": [
+       "ytd"
+      ]
+     },
+     {
+      "text": "The last four weeks: 1,662 reported cases; the four weeks before them: 1,517.",
+      "facts": [
+       "last4"
+      ]
+     },
+     {
+      "text": "Of this year's records, 92% came from EWS reports, in use since July 2025, so the counts cannot be compared with previous years: a higher figure may be a change in reporting, not more illness.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "Pásový opar: v týdnu 14.–20. prosince – 377 hlášených případů v celé ČR. Od začátku roku 2026 do týdne 14.–20. prosince: 19 249 hlášených případů. Poslední čtyři týdny: 1 662 hlášených případů; čtyři týdny před nimi: 1 517. Z letošních záznamů vzniklo 92 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+    "sentences": [
+     {
+      "text": "Pásový opar: v týdnu 14.–20. prosince – 377 hlášených případů v celé ČR.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "Od začátku roku 2026 do týdne 14.–20. prosince: 19 249 hlášených případů.",
+      "facts": [
+       "ytd"
+      ]
+     },
+     {
+      "text": "Poslední čtyři týdny: 1 662 hlášených případů; čtyři týdny před nimi: 1 517.",
+      "facts": [
+       "last4"
+      ]
+     },
+     {
+      "text": "Z letošních záznamů vzniklo 92 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "105b7ceb8d4d4550": {
+   "file": "isin_weekly.json",
+   "path": "diseases/B05",
+   "rules": "isin_tyden",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T23:18:25+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "Measles: in the week of 14–20 December, no reported cases in Czechia. From the start of 2026 to the week of 14–20 December: 5 reported cases; the last four weeks: no reported cases, and the four weeks before them: 0. Of this year's records, 20% came from EWS reports, in use since July 2025. The counts therefore cannot be compared with previous years: a higher figure may be a change in reporting, not more illness.",
+    "sentences": [
+     {
+      "text": "Measles: in the week of 14–20 December, no reported cases in Czechia.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "From the start of 2026 to the week of 14–20 December: 5 reported cases; the last four weeks: no reported cases, and the four weeks before them: 0.",
+      "facts": [
+       "ytd",
+       "last4"
+      ]
+     },
+     {
+      "text": "Of this year's records, 20% came from EWS reports, in use since July 2025.",
+      "facts": [
+       "ews_break"
+      ]
+     },
+     {
+      "text": "The counts therefore cannot be compared with previous years: a higher figure may be a change in reporting, not more illness.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "Spalničky: v týdnu 14.–20. prosince – žádný hlášený případ v celé ČR. Od začátku roku 2026 do týdne 14.–20. prosince: 5 hlášených případů. Poslední čtyři týdny: žádný hlášený případ; čtyři týdny před nimi: 0. Z letošních záznamů vzniklo 20 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+    "sentences": [
+     {
+      "text": "Spalničky: v týdnu 14.–20. prosince – žádný hlášený případ v celé ČR.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "Od začátku roku 2026 do týdne 14.–20. prosince: 5 hlášených případů.",
+      "facts": [
+       "ytd"
+      ]
+     },
+     {
+      "text": "Poslední čtyři týdny: žádný hlášený případ; čtyři týdny před nimi: 0.",
+      "facts": [
+       "last4"
+      ]
+     },
+     {
+      "text": "Z letošních záznamů vzniklo 20 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "00829ca6bfc645f8": {
+   "file": "isin_weekly.json",
+   "path": "diseases/B15",
+   "rules": "isin_tyden",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T23:03:44+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "cs": {
+    "status": "model",
+    "text": "Hepatitida A: v týdnu 14.–20. prosince – 10 hlášených případů v celé ČR. Od začátku roku 2026 do týdne 14.–20. prosince: 1 903 hlášených případů. Poslední čtyři týdny: 56 hlášených případů; čtyři týdny před nimi: 81. Z letošních záznamů vzniklo 26 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+    "sentences": [
+     {
+      "text": "Hepatitida A: v týdnu 14.–20. prosince – 10 hlášených případů v celé ČR.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "Od začátku roku 2026 do týdne 14.–20. prosince: 1 903 hlášených případů.",
+      "facts": [
+       "ytd"
+      ]
+     },
+     {
+      "text": "Poslední čtyři týdny: 56 hlášených případů; čtyři týdny před nimi: 81.",
+      "facts": [
+       "last4"
+      ]
+     },
+     {
+      "text": "Z letošních záznamů vzniklo 26 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "en": {
+    "status": "model",
+    "text": "Hepatitis A: 10 reported cases in Czechia in the week of 14–20 December. From the start of 2026 to that week, 1,903 reported cases were recorded; the last four weeks had 56 reported cases, the four before them 81. Of this year's records, 26% came from EWS reports, in use since July 2025; the counts therefore cannot be compared with previous years, because a higher figure may be a change in reporting, not more illness.",
+    "sentences": [
+     {
+      "text": "Hepatitis A: 10 reported cases in Czechia in the week of 14–20 December.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "From the start of 2026 to that week, 1,903 reported cases were recorded; the last four weeks had 56 reported cases, the four before them 81.",
+      "facts": [
+       "ytd",
+       "last4"
+      ]
+     },
+     {
+      "text": "Of this year's records, 26% came from EWS reports, in use since July 2025; the counts therefore cannot be compared with previous years, because a higher figure may be a change in reporting, not more illness.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": [
+     "věta 3: pricina „because“ – posoudit"
+    ]
+   }
+  },
+  "05ea9f8357ede4f6": {
+   "file": "isin_weekly.json",
+   "path": "diseases/B26",
+   "rules": "isin_tyden",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T23:15:58+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "Mumps: 2 reported cases in Czechia in the week of 14–20 December. From the start of 2026 to the week of 14–20 December: 132 reported cases; the last four weeks: 17 reported cases; the four weeks before them: 6. Of this year's records, 84% came from EWS reports, in use since July 2025; the counts therefore cannot be compared with previous years, because a higher figure may be a change in reporting, not more illness.",
+    "sentences": [
+     {
+      "text": "Mumps: 2 reported cases in Czechia in the week of 14–20 December.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "From the start of 2026 to the week of 14–20 December: 132 reported cases; the last four weeks: 17 reported cases; the four weeks before them: 6.",
+      "facts": [
+       "ytd",
+       "last4"
+      ]
+     },
+     {
+      "text": "Of this year's records, 84% came from EWS reports, in use since July 2025; the counts therefore cannot be compared with previous years, because a higher figure may be a change in reporting, not more illness.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": [
+     "věta 3: pricina „because“ – posoudit"
+    ]
+   },
+   "cs": {
+    "status": "model",
+    "text": "Příušnice: v týdnu 14.–20. prosince – 2 hlášené případy v celé ČR. Od začátku roku 2026 do týdne 14.–20. prosince: 132 hlášených případů. Poslední čtyři týdny: 17 hlášených případů; čtyři týdny před nimi: 6. Z letošních záznamů vzniklo 84 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+    "sentences": [
+     {
+      "text": "Příušnice: v týdnu 14.–20. prosince – 2 hlášené případy v celé ČR.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "Od začátku roku 2026 do týdne 14.–20. prosince: 132 hlášených případů.",
+      "facts": [
+       "ytd"
+      ]
+     },
+     {
+      "text": "Poslední čtyři týdny: 17 hlášených případů; čtyři týdny před nimi: 6.",
+      "facts": [
+       "last4"
+      ]
+     },
+     {
+      "text": "Z letošních záznamů vzniklo 84 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "5a97986e779b9cdb": {
+   "file": "isin_weekly.json",
+   "path": "diseases/B27",
+   "rules": "isin_tyden",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T23:06:26+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "Infectious mononucleosis: 96 reported cases in Czechia in the week of 14–20 December. From the start of 2026 to the week of 14–20 December: 5,101 reported cases. The last four weeks: 408 reported cases; the four weeks before them: 374. Of this year's records, 88% came from EWS reports, in use since July 2025; the counts therefore cannot be compared with previous years, because a higher figure may be a change in reporting, not more illness.",
+    "sentences": [
+     {
+      "text": "Infectious mononucleosis: 96 reported cases in Czechia in the week of 14–20 December.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "From the start of 2026 to the week of 14–20 December: 5,101 reported cases. The last four weeks: 408 reported cases; the four weeks before them: 374.",
+      "facts": [
+       "ytd",
+       "last4"
+      ]
+     },
+     {
+      "text": "Of this year's records, 88% came from EWS reports, in use since July 2025; the counts therefore cannot be compared with previous years, because a higher figure may be a change in reporting, not more illness.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": [
+     "věta 3: pricina „because“ – posoudit"
+    ]
+   },
+   "cs": {
+    "status": "model",
+    "text": "Infekční mononukleóza: v týdnu 14.–20. prosince – 96 hlášených případů v celé ČR. Od začátku roku 2026 do týdne 14.–20. prosince: 5 101 hlášených případů. Poslední čtyři týdny: 408 hlášených případů; čtyři týdny před nimi: 374. Z letošních záznamů vzniklo 88 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+    "sentences": [
+     {
+      "text": "Infekční mononukleóza: v týdnu 14.–20. prosince – 96 hlášených případů v celé ČR.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "Od začátku roku 2026 do týdne 14.–20. prosince: 5 101 hlášených případů.",
+      "facts": [
+       "ytd"
+      ]
+     },
+     {
+      "text": "Poslední čtyři týdny: 408 hlášených případů; čtyři týdny před nimi: 374.",
+      "facts": [
+       "last4"
+      ]
+     },
+     {
+      "text": "Z letošních záznamů vzniklo 88 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "a9a313fe6f4d8bae": {
+   "file": "isin_weekly.json",
+   "path": "diseases/B86",
+   "rules": "isin_tyden",
+   "data_generated_at": null,
+   "written_at": "2026-12-21T22:55:41+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "Scabies: 343 reported cases in Czechia in the week of 14–20 December. From the start of 2026 to the week of 14–20 December, the total was 14,688 reported cases; the last four weeks had 1,630 reported cases, and the four weeks before them 1,617. Of this year's records, 70% came from EWS reports, in use since July 2025, so the counts cannot be compared with previous years: a higher figure may reflect a change in reporting, not more illness.",
+    "sentences": [
+     {
+      "text": "Scabies: 343 reported cases in Czechia in the week of 14–20 December.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "From the start of 2026 to the week of 14–20 December, the total was 14,688 reported cases; the last four weeks had 1,630 reported cases, and the four weeks before them 1,617.",
+      "facts": [
+       "ytd",
+       "last4"
+      ]
+     },
+     {
+      "text": "Of this year's records, 70% came from EWS reports, in use since July 2025, so the counts cannot be compared with previous years: a higher figure may reflect a change in reporting, not more illness.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "Svrab: v týdnu 14.–20. prosince – 343 hlášených případů v celé ČR. Od začátku roku 2026 do týdne 14.–20. prosince: 14 688 hlášených případů. Poslední čtyři týdny: 1 630 hlášených případů; čtyři týdny před nimi: 1 617. Z letošních záznamů vzniklo 70 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+    "sentences": [
+     {
+      "text": "Svrab: v týdnu 14.–20. prosince – 343 hlášených případů v celé ČR.",
+      "facts": [
+       "wk_last"
+      ]
+     },
+     {
+      "text": "Od začátku roku 2026 do týdne 14.–20. prosince: 14 688 hlášených případů.",
+      "facts": [
+       "ytd"
+      ]
+     },
+     {
+      "text": "Poslední čtyři týdny: 1 630 hlášených případů; čtyři týdny před nimi: 1 617.",
+      "facts": [
+       "last4"
+      ]
+     },
+     {
+      "text": "Z letošních záznamů vzniklo 70 % z hlášení EWS, které se používá od července 2025; počty proto nelze srovnávat s předchozími roky, protože vyšší číslo může být změnou hlášení, ne vyšší nemocností.",
+      "facts": [
+       "ews_break"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "6b7a2b63f4716a2a": {
+   "file": "resp_age.json",
+   "path": "indicators/ari",
+   "rules": "resp_age",
+   "data_generated_at": "2026-12-21T21:54:33Z",
+   "written_at": "2026-12-21T23:19:54+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "cs": {
+    "status": "model",
+    "text": "V týdnu 7.–13. prosince (KT 50/26) měla nejvyšší hlášenou nemocnost akutními respiračními infekcemi (ARI) věková skupina 0–4 roky: 4 662,2 na 100 tis. obyvatel této skupiny. Skupina 0–4 roky má nejvyšší hlášenou nemocnost ve všech týdnech, které jsou v datech, takže to samo o sobě není neobvyklé. Ve stejném týdnu 4 předchozích sezón se u ní nemocnost pohybovala mezi 3 874,2 a 6 618,3 na 100 tis. obyvatel a hodnota z tohoto týdne je uvnitř tohoto rozpětí.",
+    "sentences": [
+     {
+      "text": "V týdnu 7.–13. prosince (KT 50/26) měla nejvyšší hlášenou nemocnost akutními respiračními infekcemi (ARI) věková skupina 0–4 roky: 4 662,2 na 100 tis. obyvatel této skupiny.",
+      "facts": [
+       "age_top"
+      ]
+     },
+     {
+      "text": "Skupina 0–4 roky má nejvyšší hlášenou nemocnost ve všech týdnech, které jsou v datech, takže to samo o sobě není neobvyklé.",
+      "facts": [
+       "age_structural"
+      ]
+     },
+     {
+      "text": "Ve stejném týdnu 4 předchozích sezón se u ní nemocnost pohybovala mezi 3 874,2 a 6 618,3 na 100 tis. obyvatel a hodnota z tohoto týdne je uvnitř tohoto rozpětí.",
+      "facts": [
+       "age_hist",
+       "age_hist_pos"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "en": {
+    "status": "model",
+    "text": "In the week of 7–13 December (week 50/26), the age group 0–4 years had the highest rate of acute respiratory infections (ARI): 4,662.2 per 100,000 population. This age group has the highest reported rate in every week in the data, so this is not unusual in itself. The rate counts reported illnesses per 100,000 population in the group, not the total number of people who fell ill.",
+    "sentences": [
+     {
+      "text": "In the week of 7–13 December (week 50/26), the age group 0–4 years had the highest rate of acute respiratory infections (ARI): 4,662.2 per 100,000 population.",
+      "facts": [
+       "age_top"
+      ]
+     },
+     {
+      "text": "This age group has the highest reported rate in every week in the data, so this is not unusual in itself.",
+      "facts": [
+       "age_structural"
+      ]
+     },
+     {
+      "text": "The rate counts reported illnesses per 100,000 population in the group, not the total number of people who fell ill.",
+      "facts": [
+       "age_top"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "c51d31ae137ac853": {
+   "file": "resp_age.json",
+   "path": "indicators/ili",
+   "rules": "resp_age",
+   "data_generated_at": "2026-12-21T21:54:33Z",
+   "written_at": "2026-12-21T23:15:03+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "In the week of 7–13 December (week 50/26), the highest rate of influenza-like illness (ILI) was in the age group 0–4 years: 200.3 per 100,000 population of that age group. This age group has the highest reported rate in 96% of the weeks in the data, so this is not unusual in itself.",
+    "sentences": [
+     {
+      "text": "In the week of 7–13 December (week 50/26), the highest rate of influenza-like illness (ILI) was in the age group 0–4 years: 200.3 per 100,000 population of that age group.",
+      "facts": [
+       "age_top"
+      ]
+     },
+     {
+      "text": "This age group has the highest reported rate in 96% of the weeks in the data, so this is not unusual in itself.",
+      "facts": [
+       "age_structural"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "V týdnu 7.–13. prosince (KT 50/26) měla nejvyšší hlášenou nemocnost onemocněními podobnými chřipce (ILI) věková skupina 0–4 roky: 200,3 na 100 tis. obyvatel této skupiny. Skupina 0–4 roky má nejvyšší hlášenou nemocnost v 96 % týdnů, které jsou v datech; samo o sobě to tedy není neobvyklé. Ve stejném týdnu 4 předchozích sezón se u ní nemocnost pohybovala mezi 36,6 a 399,0 na 100 tis. obyvatel a hodnota z tohoto týdne je uvnitř tohoto rozpětí.",
+    "sentences": [
+     {
+      "text": "V týdnu 7.–13. prosince (KT 50/26) měla nejvyšší hlášenou nemocnost onemocněními podobnými chřipce (ILI) věková skupina 0–4 roky: 200,3 na 100 tis. obyvatel této skupiny.",
+      "facts": [
+       "age_top"
+      ]
+     },
+     {
+      "text": "Skupina 0–4 roky má nejvyšší hlášenou nemocnost v 96 % týdnů, které jsou v datech; samo o sobě to tedy není neobvyklé.",
+      "facts": [
+       "age_structural"
+      ]
+     },
+     {
+      "text": "Ve stejném týdnu 4 předchozích sezón se u ní nemocnost pohybovala mezi 36,6 a 399,0 na 100 tis. obyvatel a hodnota z tohoto týdne je uvnitř tohoto rozpětí.",
+      "facts": [
+       "age_hist",
+       "age_hist_pos"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  },
+  "53c021cf51889f96": {
+   "file": "resp_overview.json",
+   "path": "",
+   "rules": "resp_overview",
+   "data_generated_at": "2026-12-21T21:54:33Z",
+   "written_at": "2026-12-21T23:19:35+00:00",
+   "models": {
+    "generator": "kimi-k3.1-pro",
+    "critic": "glm-5.3"
+   },
+   "en": {
+    "status": "model",
+    "text": "In the week of 7–13 December (week 50/26), the influenza-like illness (ILI) rate was 67.3 per 100,000 population, above the epidemic threshold, low intensity; the epidemic threshold is 49.4 per 100,000. According to the estimate, the ILI trend over the last three weeks was growing, with a probability of growth of 97%. In the week of 7–13 December (week 50/26), laboratories identified influenza in 7.4% of tested specimens (79 of 1,070); these figures are provisional and still being completed, although the share of positives is not systematically biased by this.",
+    "sentences": [
+     {
+      "text": "In the week of 7–13 December (week 50/26), the influenza-like illness (ILI) rate was 67.3 per 100,000 population, above the epidemic threshold, low intensity; the epidemic threshold is 49.4 per 100,000.",
+      "facts": [
+       "ili_now",
+       "level_now"
+      ]
+     },
+     {
+      "text": "According to the estimate, the ILI trend over the last three weeks was growing, with a probability of growth of 97%.",
+      "facts": [
+       "trend"
+      ]
+     },
+     {
+      "text": "In the week of 7–13 December (week 50/26), laboratories identified influenza in 7.4% of tested specimens (79 of 1,070); these figures are provisional and still being completed, although the share of positives is not systematically biased by this.",
+      "facts": [
+       "flu_pos",
+       "caveat_provisional"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   },
+   "cs": {
+    "status": "model",
+    "text": "V týdnu 7.–13. prosince (KT 50/26) činila nemocnost onemocněními podobnými chřipce (ILI) 67,3 na 100 tis. obyvatel; ILI bylo nad epidemickým prahem, intenzita nízká, přičemž epidemický práh je 49,4 na 100 tis. obyvatel. Podle odhadu trend ILI za poslední tři týdny roste, s pravděpodobností růstu 97 %. Laboratoře za týden 7.–13. prosince (KT 50/26) určily chřipku u 7,4 % vzorků (79 z 1 070 vyšetřených); údaje jsou předběžné a ještě se doplňují, podíl pozitivních tím ale systematicky vychýlen není.",
+    "sentences": [
+     {
+      "text": "V týdnu 7.–13. prosince (KT 50/26) činila nemocnost onemocněními podobnými chřipce (ILI) 67,3 na 100 tis. obyvatel; ILI bylo nad epidemickým prahem, intenzita nízká, přičemž epidemický práh je 49,4 na 100 tis. obyvatel.",
+      "facts": [
+       "ili_now",
+       "level_now"
+      ]
+     },
+     {
+      "text": "Podle odhadu trend ILI za poslední tři týdny roste, s pravděpodobností růstu 97 %.",
+      "facts": [
+       "trend"
+      ]
+     },
+     {
+      "text": "Laboratoře za týden 7.–13. prosince (KT 50/26) určily chřipku u 7,4 % vzorků (79 z 1 070 vyšetřených); údaje jsou předběžné a ještě se doplňují, podíl pozitivních tím ale systematicky vychýlen není.",
+      "facts": [
+       "flu_pos",
+       "caveat_provisional"
+      ]
+     }
+    ],
+    "fix_rounds": 0,
+    "warnings": []
+   }
+  }
+ }
 }
