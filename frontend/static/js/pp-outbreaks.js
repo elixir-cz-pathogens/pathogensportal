@@ -601,8 +601,11 @@
 
     var title = doc.meta.title ? txt(doc.meta.title) : null;
     if (title) q("[data-obm-title]").textContent = title;
-    var gen = doc.meta.generated ? new Date(doc.meta.generated).toLocaleDateString(LOCALE) : "";
-    q("[data-pp-origin]").textContent = (doc.meta.prototype ? L.origin + " · " : "") + (gen ? (EN ? "built " : "sestaveno ") + gen : "");
+    // generated_at comes from the pipeline (chart_meta), `generated` from the
+    // local prototype build; the page must read either.
+    var gen = day(doc.meta.generated_at || doc.meta.generated || "");
+    q("[data-pp-origin]").textContent = (doc.meta.prototype ? L.origin + " · " : "") +
+      (gen !== "\u2014" ? (EN ? "built " : "sestaveno ") + gen : "");
 
     renderControls();
     update();
