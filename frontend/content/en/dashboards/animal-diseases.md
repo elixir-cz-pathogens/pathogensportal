@@ -50,10 +50,18 @@ map always show what is currently on the map.
   years (2012–2021) give only the region and are not on the map.
 - Older SVA tables numbered holdings and wild birds separately from one; the outbreak
   number therefore carries the table it comes from in brackets.
+- **The cross-check against EU ADIS** below the map compares counts with the European
+  animal disease notification system (to which the SVA also reports for Czechia). ADIS
+  publishes no coordinates or municipality and does not pair outbreak references with
+  districts, so it serves only to check counts and to show when the map lags behind the
+  European notification. A difference in counts is not in itself an error — ADIS and the
+  SVA tables are produced by a different route and at a different time.
 
 <p class="stat-source">
   Source: <a href="https://svs.gov.cz/zdravi-zvirat/ptaci-chripka-influenza-drubeze/ptaci-chripka-v-cr/" target="_blank">SVA — Avian influenza in Czechia</a>,
   <a href="https://svs.gov.cz/zdravi-zvirat/newcastleska-choroba/newcastleska-choroba-nakazova-situace-v-cr/" target="_blank">SVA — Newcastle disease in Czechia</a> ·
-  working maps of the national reference laboratory (2025/26) · boundaries © EuroGeographics (Eurostat GISCO) ·
+  working maps of the national reference laboratory (2025/26) ·
+  <a href="https://food.ec.europa.eu/animals/animal-diseases/animal-disease-information-system-adis_en" target="_blank">EU ADIS</a>
+  (© European Union, 1995-2026, CC BY 4.0) for the control figures · boundaries © EuroGeographics (Eurostat GISCO) ·
   Processing: placement in municipalities, assignment of regions, seasons and summaries by Pathogen Portal.
 </p>

@@ -1956,3 +1956,8 @@
 .pp-obm__stat-title { font-size: 0.8rem; color: var(--pp-text-muted); }
 .pp-obm__stat-value { font-size: 1.35rem; font-weight: 600; color: var(--pp-text); }
 .pp-obm__stat-sub { font-size: 0.8rem; color: var(--pp-text-secondary); }
+.pp-obm__check { margin-top: 1.25rem; padding: 0.75rem 1rem; border: 1px solid var(--pp-border); border-left: 3px solid var(--pp-series-1); border-radius: 8px; font-size: 0.9rem; }
+.pp-obm__checkhead { font-size: 0.95rem; font-weight: 600; margin: 0 0 0.35rem; }
+.pp-obm__check p { margin: 0 0 0.35rem; }
+.pp-obm__check p:last-child { margin-bottom: 0; }
+.pp-obm__checkwarn { color: var(--pp-status-warn); font-weight: 500; }

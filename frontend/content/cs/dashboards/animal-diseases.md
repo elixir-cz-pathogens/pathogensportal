@@ -44,10 +44,17 @@ nebo kraj. Grafy a tabulka pod mapou ukazují vždy to, co je právě na mapě.
   (2012–2021) uvádějí jen kraj a na mapě nejsou.
 - Starší tabulky SVS číslovaly chovy a volně žijící ptáky zvlášť od jedničky; u čísla
   ohniska je proto v závorce, ze které tabulky pochází.
+- **Kontrola proti EU ADIS** pod mapou porovnává počty s evropským systémem hlášení nákaz
+  (do něj hlásí za ČR rovněž SVS). ADIS veřejně neuvádí souřadnice ani obec a čísla ohnisek
+  v něm nejsou přiřazená k okresům, takže slouží jen ke kontrole počtů a k tomu, aby bylo
+  vidět, když je mapa proti evropskému hlášení pozadu. Rozdíl v počtech sám o sobě neznamená
+  chybu — ADIS a tabulky SVS vznikají jiným postupem a v jiný čas.
 
 <p class="stat-source">
   Zdroj: <a href="https://svs.gov.cz/zdravi-zvirat/ptaci-chripka-influenza-drubeze/ptaci-chripka-v-cr/" target="_blank">SVS — Ptačí chřipka v ČR</a>,
   <a href="https://svs.gov.cz/zdravi-zvirat/newcastleska-choroba/newcastleska-choroba-nakazova-situace-v-cr/" target="_blank">SVS — Newcastleská choroba v ČR</a> ·
-  pracovní mapy národní referenční laboratoře (2025/26) · hranice © EuroGeographics (Eurostat GISCO) ·
+  pracovní mapy národní referenční laboratoře (2025/26) ·
+  <a href="https://food.ec.europa.eu/animals/animal-diseases/animal-disease-information-system-adis_en" target="_blank">EU ADIS</a>
+  (© European Union, 1995-2026, CC BY 4.0) pro kontrolní počty · hranice © EuroGeographics (Eurostat GISCO) ·
   Úpravy: umístění do obce, přiřazení kraje, sezóny a souhrny počítá Pathogen Portal.
 </p>

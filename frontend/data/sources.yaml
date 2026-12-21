@@ -418,3 +418,39 @@
   frequency: {cs: "verzovaná vrstva", en: "versioned layer"}
   limits: {cs: "Některé zóny uvedené ve zdravotních hlášeních nemají ve vrstvě vlastní hranice.", en: "Some reported health zones have no separate geometry in this layer."}
   pages: ["/dashboards/ebola-bundibugyo-2026"]
+
+# Veterinary sources of the animal-diseases dashboard. SVS tables state no licence
+# at all, so `licence.open` stays false and the dashboard is out of the open-data
+# catalogue; ADIS is the one source here whose terms allow reuse.
+- id: svs-hpai-nd
+  name: {cs: "Ohniska ptačí chřipky a Newcastleské choroby v ČR", en: "Avian influenza and Newcastle disease outbreaks in Czechia"}
+  coverage: {cs: "ČR, od 2020 (Newcastleská choroba s místem od 2025)", en: "Czechia, since 2020 (Newcastle disease with place since 2025)"}
+  publisher: {cs: "Státní veterinární správa", en: "State Veterinary Administration"}
+  url: "https://svs.gov.cz/zdravi-zvirat/ptaci-chripka-influenza-drubeze/ptaci-chripka-v-cr/"
+  licence:
+    name: {cs: "neuvedena", en: "not stated"}
+    url: "https://svs.gov.cz/zdravi-zvirat/ptaci-chripka-influenza-drubeze/ptaci-chripka-v-cr/"
+    note: {cs: "Stránka ani tabulky licenci neuvádějí a datová sada není v NKOD; dotaz na podmínky převzetí je položen. Ověřeno 21. 12. 2026.", en: "Neither the page nor the tables state a licence and there is no dataset in the national open-data catalogue; the terms have been asked about. Verified 21 December 2026."}
+  format: {cs: "HTML tabulky", en: "HTML tables"}
+  grain: {cs: "ohnisko nebo nález", en: "outbreak or finding"}
+  frequency: {cs: "průběžně v sezóně", en: "continuously during the season"}
+  limits: {cs: "Bez souřadnic — jen kraj, okres a obec, takže bod na mapě je střed obce. Datum je den potvrzení v laboratoři, ne úhynu. Ohnisko není počet ptáků.", en: "No coordinates — only region, district and municipality, so a point is the centre of the municipality. The date is the day of laboratory confirmation, not of death. An outbreak is not a number of birds."}
+  pages: ["/dashboards/animal-diseases"]
+
+- id: eu-adis
+  name: {cs: "ADIS — systém hlášení nákaz zvířat", en: "ADIS — Animal Disease Information System"}
+  coverage: {cs: "EU, týdenní a roční přehledy", en: "EU, weekly and annual reports"}
+  publisher: {cs: "Evropská komise, DG SANTE", en: "European Commission, DG SANTE"}
+  url: "https://food.ec.europa.eu/animals/animal-diseases/animal-disease-information-system-adis_en"
+  download: "https://webgate.ec.europa.eu/tracesnt/adis/public/notification/outbreaks-weekly-report"
+  licence:
+    name: "CC BY 4.0"
+    url: "https://commission.europa.eu/legal-notice_en"
+    open: true
+    note: {cs: "Právní doložka Komise: obsah vlastněný EU je pod CC BY 4.0, „reuse is allowed, provided appropriate credit is given and changes are indicated“. Samotná PDF vlastní doložku nenesou. Ověřeno 21. 12. 2026.", en: "Commission legal notice: content owned by the EU is under CC BY 4.0, “reuse is allowed, provided appropriate credit is given and changes are indicated”. The PDFs carry no notice of their own. Verified 21 December 2026."}
+  citation: "© European Union, 1995-2026"
+  format: "PDF"
+  grain: {cs: "počet ohnisek za zemi a období", en: "outbreak count per country and period"}
+  frequency: {cs: "týdně", en: "weekly"}
+  limits: {cs: "Veřejně bez souřadnic a bez obce; okresy jsou v tabulce jako seznam nezávislý na číslech ohnisek, takže je k nim nelze přiřadit. Slouží jen ke kontrole počtů a čerstvosti.", en: "Publicly without coordinates or municipality; districts appear as a list independent of the outbreak references, so they cannot be paired. Used only to check counts and freshness."}
+  pages: ["/dashboards/animal-diseases"]

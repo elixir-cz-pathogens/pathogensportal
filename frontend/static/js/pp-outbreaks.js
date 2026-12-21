@@ -38,7 +38,15 @@
     precOkres: "Position only by district: the point is in the district town.",
     precObec: "Position = centre of the municipality, not the exact place.",
     season: "season {a}/{b}", last: "Last confirmed", thisSeason: "Season {s}", prevSeason: "Season {s}",
-    nFindings: "{n} findings", inRegions: "in {n} regions"
+    nFindings: "{n} findings", inRegions: "in {n} regions",
+    checkTitle: "Cross-check against EU ADIS",
+    checkCounts: "For {year} ADIS records {n} outbreaks ({parts}). This map has {ours} from the SVA tables.",
+    checkSame: "The two agree.",
+    checkDiff: "ADIS has {d} more.",
+    checkNewer: "In the week from {w} ADIS reports {what}, after the last record in the SVA tables ({last}).",
+    outbreak1: "1 outbreak", outbreakN: "{n} outbreaks",
+    checkNote: "ADIS publishes no coordinates and no municipality, so this is a check of counts, not a layer of points.",
+    checkSrc: "Source: EU ADIS (European Commission, DG SANTE), report of {created}, CC BY 4.0."
   } : {
     all: "vše", notStated: "neuvedeno", shown: "Zobrazeno {n} z {total} nálezů ({s} vzorků)",
     shownOne: "Zobrazeno {n} z {total} nálezů", sample: "Vzorek / ohnisko", date: "Datum", year: "Rok",
@@ -50,7 +58,15 @@
     precOkres: "Poloha jen podle okresu: bod je v okresním městě.",
     precObec: "Poloha = střed obce, ne přesné místo.",
     season: "sezóna {a}/{b}", last: "Poslední potvrzení", thisSeason: "Sezóna {s}", prevSeason: "Sezóna {s}",
-    nFindings: "{n} nálezů", inRegions: "v {n} krajích"
+    nFindings: "{n} nálezů", inRegions: "v {n} krajích",
+    checkTitle: "Kontrola proti EU ADIS",
+    checkCounts: "Za rok {year} eviduje ADIS {n} ohnisek ({parts}). Tato mapa jich má z tabulek SVS {ours}.",
+    checkSame: "Čísla se shodují.",
+    checkDiff: "ADIS jich má o {d} víc.",
+    checkNewer: "V týdnu od {w} hlásí ADIS {what}, tedy po posledním záznamu v tabulkách SVS ({last}).",
+    outbreak1: "1 ohnisko", outbreak24: "{n} ohniska", outbreakN: "{n} ohnisek",
+    checkNote: "ADIS nezveřejňuje souřadnice ani obec, proto je to kontrola počtů, ne další vrstva bodů.",
+    checkSrc: "Zdroj: EU ADIS (Evropská komise, DG SANTE), přehled z {created}, CC BY 4.0."
   };
   var NONE = "__none__";
 
@@ -68,6 +84,11 @@
     return getComputedStyle(tokenHost || document.documentElement).getPropertyValue("--pp-" + name).trim() || "#888";
   }
   function project(lon, lat) { return [(lon - LON0) * KX, (LAT0 - lat) * KY]; }
+  function day(iso) { return iso ? new Date(iso).toLocaleDateString(LOCALE) : "—"; }
+  // Czech counts one outbreak, two to four outbreaks, five outbreaks.
+  function plural(n) {
+    return fmt(n === 1 ? L.outbreak1 : (!EN && n < 5 ? L.outbreak24 : L.outbreakN), { n: n });
+  }
 
   function init(root) {
     var src = root.getAttribute("data-src");
@@ -484,6 +505,44 @@
       document.body.appendChild(a); a.click(); a.remove();
     });
 
+    // ---- cross-check against EU ADIS (counts only; ADIS has no coordinates)
+    function drawAdis() {
+      var box = q("[data-obm-adis]");
+      if (!box) return;
+      var a = doc.adis;
+      var groups = a && a.year.groups.filter(function (g) { return g.pathogen === state.pathogen; });
+      if (!groups || !groups.length) { box.hidden = true; return; }
+      box.hidden = false;
+      box.innerHTML = "";
+      var year = (a.year.period_end || "").slice(0, 4);
+      var total = groups.reduce(function (s, g) { return s + g.n; }, 0);
+      // Ours: only what came from the SVA tables, so the two count the same thing.
+      var ours = doc.records.filter(function (r) {
+        return r.pathogen === state.pathogen && r.source === "svs" && (r.date || "").slice(0, 4) === year;
+      });
+      var lastOurs = ours.concat(doc.records.filter(function (r) {
+        return r.pathogen === state.pathogen && r.source === "svs" && r.date;
+      })).reduce(function (m, r) { return !m || r.date > m ? r.date : m; }, "");
+      box.appendChild(el("h3", { "class": "pp-obm__checkhead" }, L.checkTitle));
+      var p = el("p");
+      p.textContent = fmt(L.checkCounts, {
+        year: year, n: total, ours: ours.length,
+        parts: groups.map(function (g) { return txt(g.label) + " " + g.n; }).join(", ")
+      }) + " " + (total === ours.length ? L.checkSame : fmt(L.checkDiff, { d: Math.abs(total - ours.length) }));
+      box.appendChild(p);
+      // Only when the whole ADIS week starts after our last record: a week that
+      // contains it may well be reporting the very outbreaks the map already has.
+      var wkN = a.week.groups.filter(function (g) { return g.pathogen === state.pathogen; })
+        .reduce(function (s, g) { return s + g.n; }, 0);
+      if (wkN && lastOurs && a.week.period_start > lastOurs) {
+        box.appendChild(el("p", { "class": "pp-obm__checkwarn" }, fmt(L.checkNewer, {
+          what: plural(wkN), w: day(a.week.period_start), last: day(lastOurs)
+        })));
+      }
+      box.appendChild(el("p", { "class": "pp-note" }, L.checkNote + " " +
+        fmt(L.checkSrc, { created: a.year.created ? new Date(a.year.created).toLocaleDateString(LOCALE) : "" })));
+    }
+
     // ---- summary of the selected disease and source (ignores the filters)
     function drawStats() {
       var box = q("[data-obm-stats]");
@@ -502,7 +561,7 @@
         if (sub) d.appendChild(el("div", { "class": "pp-obm__stat-sub" }, sub));
         box.appendChild(d);
       }
-      card(L.last, new Date(last.date).toLocaleDateString(LOCALE),
+      card(L.last, day(last.date),
         [last.place, label("category", last.category)].filter(Boolean).join(" · "));
       [now, prev].forEach(function (sn, i) {
         var inS = rs.filter(function (r) { return seasonOf(r) === sn; });
@@ -538,7 +597,7 @@
       drawCharts(rs, colour);
       drawTable(rs);
     }
-    function update() { drawStats(); drawAll(); applyView(); }  // applyView draws the points
+    function update() { drawStats(); drawAdis(); drawAll(); applyView(); }  // applyView draws the points
 
     var title = doc.meta.title ? txt(doc.meta.title) : null;
     if (title) q("[data-obm-title]").textContent = title;
