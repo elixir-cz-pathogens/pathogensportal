@@ -25,7 +25,10 @@
     <h2 class="pp-card__title" data-obm-title>{{ if $en }}Outbreaks and findings{{ else }}Ohniska a nálezy{{ end }}</h2>
     <div class="pp-resp-seg" role="group" aria-label="{{ if $en }}Disease{{ else }}Nákaza{{ end }}" data-obm-pathogens></div>
   </div>
+  <div class="pp-obm__stats" data-obm-stats hidden></div>
   <div class="pp-obm__filters" data-obm-filters>
+    <label>{{ if $en }}Data{{ else }}Data{{ end }}
+      <select data-obm-source></select></label>
     <fieldset class="pp-obm__chips">
       <legend>{{ if $en }}Category{{ else }}Kategorie{{ end }}</legend>
       <div data-obm-cats></div>
@@ -36,6 +39,8 @@
       <select data-obm-f="genotype"></select></label>
     <label>{{ if $en }}Region{{ else }}Kraj{{ end }}
       <select data-obm-f="region"></select></label>
+    <label>{{ if $en }}Season (Jul–Jun){{ else }}Sezóna (čec–čer){{ end }}
+      <select data-obm-f="season"></select></label>
     <label>{{ if $en }}Year{{ else }}Rok{{ end }}
       <select data-obm-f="year"></select></label>
     <label data-obm-datewrap hidden>{{ if $en }}From{{ else }}Od{{ end }}
@@ -50,7 +55,7 @@
       </select></label>
     <button type="button" class="btn btn-sm btn-outline-secondary" data-obm-reset>{{ if $en }}Clear filters{{ else }}Zrušit filtry{{ end }}</button>
   </div>
-  <p class="pp-obm__count" aria-live="polite" data-obm-count></p>
+  <p class="pp-obm__count"><span aria-live="polite" data-obm-count></span> <span data-obm-sourcenote></span></p>
   <div class="pp-obm__layout">
     <div class="pp-map pp-obm__map" data-obm-map>
             {{ partial "cz-map-svg.html" . | replaceRE `\n\s*\n` "\n" | strings.TrimSpace | safeHTML }}
@@ -88,7 +93,7 @@
           <th>{{ if $en }}Category{{ else }}Kategorie{{ end }}</th>
           <th>{{ if $en }}Species{{ else }}Druh{{ end }}</th>
           <th>{{ if $en }}Genotype{{ else }}Genotyp{{ end }}</th>
-          <th>{{ if $en }}Region{{ else }}Kraj{{ end }}</th>
+          <th>{{ if $en }}Place{{ else }}Místo{{ end }}</th>
         </tr></thead>
         <tbody data-obm-tbody></tbody>
       </table>

@@ -33,14 +33,24 @@
     category: "Category", species: "Species", genotype: "Genotype", subtype: "Subtype",
     region: "Region", samples: "Samples", source: "Source", precision: "Position rounded to about {km} km.",
     yearOnly: "year only (from the sample number)", none: "No finding matches the filters.",
-    origin: "working data, not published", findings: "findings", close: "Close"
+    origin: "working data, not published", findings: "findings", close: "Close",
+    place: "Municipality", district: "District", birds: "Birds in the holding / found", holding: "Holding",
+    precOkres: "Position only by district: the point is in the district town.",
+    precObec: "Position = centre of the municipality, not the exact place.",
+    season: "season {a}/{b}", last: "Last confirmed", thisSeason: "Season {s}", prevSeason: "Season {s}",
+    nFindings: "{n} findings", inRegions: "in {n} regions"
   } : {
     all: "vše", notStated: "neuvedeno", shown: "Zobrazeno {n} z {total} nálezů ({s} vzorků)",
     shownOne: "Zobrazeno {n} z {total} nálezů", sample: "Vzorek / ohnisko", date: "Datum", year: "Rok",
     category: "Kategorie", species: "Druh", genotype: "Genotyp", subtype: "Subtyp",
     region: "Kraj", samples: "Vzorků", source: "Zdroj", precision: "Poloha zaokrouhlená zhruba na {km} km.",
     yearOnly: "jen rok (z čísla vzorku)", none: "Filtrům neodpovídá žádný nález.",
-    origin: "pracovní data, nezveřejněno", findings: "nálezů", close: "Zavřít"
+    origin: "pracovní data, nezveřejněno", findings: "nálezů", close: "Zavřít",
+    place: "Obec", district: "Okres", birds: "Ptáků v chovu / nalezeno", holding: "Chov",
+    precOkres: "Poloha jen podle okresu: bod je v okresním městě.",
+    precObec: "Poloha = střed obce, ne přesné místo.",
+    season: "sezóna {a}/{b}", last: "Poslední potvrzení", thisSeason: "Sezóna {s}", prevSeason: "Sezóna {s}",
+    nFindings: "{n} nálezů", inRegions: "v {n} krajích"
   };
   var NONE = "__none__";
 
@@ -81,7 +91,8 @@
 
     var state = {
       pathogen: root.getAttribute("data-pathogen") || doc.pathogens[0].id,
-      cats: null, species: "", genotype: "", region: "", year: "", from: "", to: "",
+      source: (doc.sources && doc.sources[0] && doc.sources[0].id) || "",
+      cats: null, species: "", genotype: "", region: "", year: "", season: "", from: "", to: "",
       colorBy: "category", selected: null
     };
     var vb = { x: FULL.x, y: FULL.y, w: FULL.w, h: FULL.h };
@@ -105,10 +116,22 @@
       seg.appendChild(b);
     });
 
-    function recs() { return doc.records.filter(function (r) { return r.pathogen === state.pathogen; }); }
+    function recs() {
+      return doc.records.filter(function (r) {
+        return r.pathogen === state.pathogen && (!state.source || r.source === state.source);
+      });
+    }
+    // Season July–June: an avian-influenza wave spans the turn of the year.
+    function seasonOf(r) {
+      if (!r.date) return NONE;
+      var y = +r.date.slice(0, 4), m = +r.date.slice(5, 7);
+      var a = m >= 7 ? y : y - 1;
+      return a + "/" + String(a + 1).slice(2);
+    }
     function val(r, f) {
       if (f === "species") return (EN && r.species_en) || r.species || NONE;
       if (f === "year") return r.year ? String(r.year) : NONE;
+      if (f === "season") return seasonOf(r);
       return r[f] || NONE;
     }
     function label(f, v) {
@@ -119,7 +142,8 @@
     }
 
     function resetFilters() {
-      state.cats = null; state.species = state.genotype = state.region = state.year = state.from = state.to = "";
+      state.cats = null;
+      state.species = state.genotype = state.region = state.year = state.season = state.from = state.to = "";
       state.selected = null;
     }
 
@@ -156,13 +180,22 @@
         lab.appendChild(document.createTextNode(txt(c.label) + " (" + present[c.id] + ")"));
         catBox.appendChild(lab);
       });
-      ["species", "genotype", "region", "year"].forEach(function (f) {
+      var srcSel = q("[data-obm-source]");
+      if (srcSel && !srcSel.options.length) {
+        (doc.sources || []).forEach(function (so) { srcSel.appendChild(el("option", { value: so.id }, txt(so.label))); });
+        srcSel.closest("label").hidden = (doc.sources || []).length < 2;
+      }
+      if (srcSel) srcSel.value = state.source;
+      var srcNote = q("[data-obm-sourcenote]"), so = (doc.sources || []).filter(function (x) { return x.id === state.source; })[0];
+      if (srcNote) srcNote.textContent = so && so.note ? "· " + txt(so.note) : "";
+      ["species", "genotype", "region", "year", "season"].forEach(function (f) {
         var s = q('[data-obm-f="' + f + '"]'), counts = {};
         rs.forEach(function (r) { var v = val(r, f); counts[v] = (counts[v] || 0) + 1; });
         s.innerHTML = "";
         s.appendChild(el("option", { value: "" }, L.all));
         Object.keys(counts).sort(function (a, b) {
           if (a === NONE) return 1; if (b === NONE) return -1;
+          if (f === "season" || f === "year") return b.localeCompare(a);
           return label(f, a).localeCompare(label(f, b), LOCALE);
         }).forEach(function (v) {
           s.appendChild(el("option", { value: v }, label(f, v) + " (" + counts[v] + ")"));
@@ -172,10 +205,16 @@
       });
       var dated = rs.some(function (r) { return r.date; });
       root.querySelectorAll("[data-obm-datewrap]").forEach(function (w) { w.hidden = !dated; });
+      q('[data-obm-f="season"]').closest("label").hidden = !dated;
+      q('[data-obm-f="year"]').closest("label").hidden = dated;
       q("[data-obm-timewrap]").hidden = !dated;
     }
 
-    ["species", "genotype", "region", "year", "from", "to"].forEach(function (f) {
+    var srcSel0 = q("[data-obm-source]");
+    if (srcSel0) srcSel0.addEventListener("change", function (e) {
+      state.source = e.target.value; resetFilters(); renderControls(); update();
+    });
+    ["species", "genotype", "region", "year", "season", "from", "to"].forEach(function (f) {
       q('[data-obm-f="' + f + '"]').addEventListener("change", function (e) { state[f] = e.target.value; update(); });
     });
     q("[data-obm-colorby]").addEventListener("change", function (e) { state.colorBy = e.target.value; update(); });
@@ -188,6 +227,7 @@
         if (state.genotype && val(r, "genotype") !== state.genotype) return false;
         if (state.region && val(r, "region") !== state.region) return false;
         if (state.year && val(r, "year") !== state.year) return false;
+        if (state.season && val(r, "season") !== state.season) return false;
         if (state.from && (!r.date || r.date < state.from)) return false;
         if (state.to && (!r.date || r.date > state.to)) return false;
         return true;
@@ -253,7 +293,11 @@
       rows.push([L.species, label("species", val(r, "species"))]);
       if (r.subtype) rows.push([L.subtype, r.subtype]);
       rows.push([L.genotype, label("genotype", val(r, "genotype"))]);
+      if (r.place) rows.push([L.place, r.place]);
+      if (r.district) rows.push([L.district, r.district]);
       rows.push([L.region, label("region", val(r, "region"))]);
+      if (r.holding) rows.push([L.holding, r.holding]);
+      else if (r.n_birds) rows.push([L.birds, r.n_birds.toLocaleString(LOCALE)]);
       if (r.n_samples > 1) rows.push([L.samples, String(r.n_samples)]);
       return rows;
     }
@@ -262,7 +306,7 @@
       var r = e.target.__rec;
       if (!r) { tip.style.display = "none"; return; }
       var box = mapBox.getBoundingClientRect();
-      tip.textContent = r.id + " · " + label("category", r.category) +
+      tip.textContent = r.id + (r.place ? " · " + r.place : "") + " · " + label("category", r.category) +
         (r.species ? " · " + label("species", val(r, "species")) : "") +
         (r.date ? " · " + new Date(r.date).toLocaleDateString(LOCALE) : (r.year ? " · " + r.year : ""));
       tip.style.display = "block";
@@ -283,7 +327,8 @@
       var dl = el("dl", { "class": "pp-obm__dl" });
       describe(r).forEach(function (row) { dl.appendChild(el("dt", null, row[0])); dl.appendChild(el("dd", null, row[1])); });
       box.appendChild(dl);
-      box.appendChild(el("p", { "class": "pp-note" }, fmt(L.precision, { km: roundKm })));
+      box.appendChild(el("p", { "class": "pp-note" }, r.precision === "okres" ? L.precOkres
+        : r.precision === "obec" ? L.precObec : fmt(L.precision, { km: roundKm })));
       var b = el("button", { type: "button", "class": "btn btn-sm btn-outline-secondary" }, L.close);
       b.addEventListener("click", function () { state.selected = null; update(); });
       box.appendChild(b);
@@ -420,13 +465,14 @@
         var tr = el("tr");
         [r.id, r.date ? new Date(r.date).toLocaleDateString(LOCALE) : (r.year || L.notStated),
           label("category", r.category), label("species", val(r, "species")),
-          label("genotype", val(r, "genotype")), label("region", val(r, "region"))
+          label("genotype", val(r, "genotype")), (r.place ? r.place + ", " : "") + label("region", val(r, "region"))
         ].forEach(function (v) { tr.appendChild(el("td", null, String(v))); });
         tb.appendChild(tr);
       });
     }
     q("[data-obm-csv]").addEventListener("click", function () {
-      var head = ["id", "pathogen", "date", "year", "category", "species", "genotype", "region", "lat", "lon", "n_samples"];
+      var head = ["id", "pathogen", "source", "date", "year", "category", "species", "subtype", "genotype",
+        "place", "district", "region", "lat", "lon", "precision", "n_birds", "n_samples"];
       var lines = [head.join(",")].concat(filtered().map(function (r) {
         return head.map(function (h) {
           var v = r[h] == null ? "" : String(r[h]);
@@ -437,6 +483,34 @@
         download: "nalezy-" + state.pathogen + ".csv" });
       document.body.appendChild(a); a.click(); a.remove();
     });
+
+    // ---- summary of the selected disease and source (ignores the filters)
+    function drawStats() {
+      var box = q("[data-obm-stats]");
+      if (!box) return;
+      box.innerHTML = "";
+      var rs = recs().filter(function (r) { return r.date; });
+      if (!rs.length) { box.hidden = true; return; }
+      box.hidden = false;
+      var last = rs.reduce(function (a, r) { return r.date > a.date ? r : a; });
+      var now = seasonOf({ date: new Date().toISOString().slice(0, 10) });
+      var prev = (+now.slice(0, 4) - 1) + "/" + now.slice(2, 4);
+      function card(title, value, sub) {
+        var d = el("div", { "class": "pp-obm__stat" });
+        d.appendChild(el("div", { "class": "pp-obm__stat-title" }, title));
+        d.appendChild(el("div", { "class": "pp-obm__stat-value" }, value));
+        if (sub) d.appendChild(el("div", { "class": "pp-obm__stat-sub" }, sub));
+        box.appendChild(d);
+      }
+      card(L.last, new Date(last.date).toLocaleDateString(LOCALE),
+        [last.place, label("category", last.category)].filter(Boolean).join(" · "));
+      [now, prev].forEach(function (sn, i) {
+        var inS = rs.filter(function (r) { return seasonOf(r) === sn; });
+        var regs = {}; inS.forEach(function (r) { if (r.region) regs[r.region] = 1; });
+        card(fmt(i ? L.prevSeason : L.thisSeason, { s: sn }), fmt(L.nFindings, { n: inS.length }),
+          inS.length ? fmt(L.inRegions, { n: Object.keys(regs).length }) : "");
+      });
+    }
 
     // ---- one render pass
     function drawAll() {
@@ -464,7 +538,7 @@
       drawCharts(rs, colour);
       drawTable(rs);
     }
-    function update() { drawAll(); applyView(); }  // applyView draws the points
+    function update() { drawStats(); drawAll(); applyView(); }  // applyView draws the points
 
     var title = doc.meta.title ? txt(doc.meta.title) : null;
     if (title) q("[data-obm-title]").textContent = title;

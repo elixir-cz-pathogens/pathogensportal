@@ -60,6 +60,3 @@ genomika:
     - id: rezistence
       url: /dashboards/genomics-amr/
       label: { cs: Geny rezistence, en: Resistance genes }
-    - id: ohniska
-      url: /dashboards/avian-outbreaks-map/
-      label: { cs: Mapa ohnisek u ptáků, en: Map of outbreaks in birds }
