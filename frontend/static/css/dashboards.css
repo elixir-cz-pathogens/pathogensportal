@@ -1888,3 +1888,66 @@
   .pp-isin-pills { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
 }
 .pp-isin-pills[hidden] { display: none; }
+
+/* ---------- Outbreak map (shortcode outbreak-map, /js/pp-outbreaks.js) ---------- */
+
+.pp-obm__filters {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem 1rem;
+  margin-bottom: 0.5rem; font-size: 0.85rem; color: var(--pp-text-secondary);
+}
+.pp-obm__filters label { display: flex; flex-direction: column; gap: 0.15rem; }
+.pp-obm__filters select, .pp-obm__filters input[type="date"] {
+  font-size: 0.85rem; padding: 0.2rem 0.4rem; border: 1px solid var(--pp-border-strong);
+  border-radius: 6px; background: var(--pp-surface-raised); color: var(--pp-text); min-width: 8rem;
+}
+.pp-obm__filters select:disabled { opacity: 0.55; }
+.pp-obm__chips { border: 0; margin: 0; padding: 0; min-width: 0; }
+.pp-obm__chips legend { font-size: 0.85rem; margin-bottom: 0.15rem; float: none; width: auto; }
+.pp-obm__chips > div { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.pp-obm__chip {
+  display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 0.35rem !important;
+  padding: 0.15rem 0.55rem; border: 1px solid var(--pp-border-strong); border-radius: 999px;
+  cursor: pointer; color: var(--pp-text); user-select: none;
+}
+.pp-obm__chip input { margin: 0; }
+.pp-obm__chip:has(input:not(:checked)) { opacity: 0.5; }
+.pp-obm__dot {
+  display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 50%; flex: none;
+  border: 1.5px solid var(--pp-surface-raised); box-shadow: 0 0 0 1px var(--pp-text-muted);
+}
+.pp-obm__dot.is-unknown { background: transparent; border-color: var(--pp-text-secondary); box-shadow: none; }
+.pp-obm__count { font-size: 0.85rem; color: var(--pp-text-muted); margin: 0 0 0.5rem; }
+
+.pp-obm__layout { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 1rem; align-items: start; }
+@media (max-width: 860px) { .pp-obm__layout { grid-template-columns: 1fr; } }
+.pp-obm__map { max-width: none; width: 100%; margin: 0; border: 1px solid var(--pp-border); border-radius: 8px; overflow: hidden; touch-action: none; }
+.pp-obm__map svg { cursor: grab; }
+.pp-obm__map svg:active { cursor: grabbing; }
+.pp-obm__map path[data-region] { fill: var(--pp-grid); stroke: var(--pp-border-strong); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pp-obm__map path[data-region]:hover { fill: var(--pp-border); opacity: 1; }
+.pp-obm__map path[data-region].is-pinned { fill: var(--pp-seq-low); stroke: var(--pp-text); stroke-width: 2; }
+.pp-obm__map svg.is-zoomed [data-region-label] { display: none; }
+.pp-obm__pt {
+  stroke: var(--pp-surface-raised); stroke-width: 1.2; vector-effect: non-scaling-stroke;
+  fill-opacity: 0.9; cursor: pointer;
+}
+.pp-obm__pt:hover { stroke: var(--pp-text); stroke-width: 2; }
+.pp-obm__pt.is-unknown { fill: var(--pp-surface-raised); stroke: var(--pp-text-secondary); stroke-width: 1.6; }
+.pp-obm__pt.is-selected { stroke: var(--pp-text); stroke-width: 3; }
+.pp-obm__zoom { position: absolute; top: 0.5rem; right: 0.5rem; display: flex; flex-direction: column; gap: 2px; }
+.pp-obm__zoom button {
+  width: 2rem; height: 2rem; border: 1px solid var(--pp-border-strong); border-radius: 6px;
+  background: var(--pp-surface-raised); color: var(--pp-text); font-size: 1.1rem; line-height: 1;
+}
+.pp-obm__side { font-size: 0.85rem; }
+.pp-obm__legrow { display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.25rem; }
+.pp-obm__detail { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--pp-border); }
+.pp-obm__dl { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.6rem; margin: 0 0 0.5rem; }
+.pp-obm__dl dt { font-weight: 500; color: var(--pp-text-secondary); }
+.pp-obm__dl dd { margin: 0; }
+.pp-obm__charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.pp-obm__charts figcaption { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.35rem; }
+.pp-obm__canvas { position: relative; height: 260px; }
+.pp-obm__canvas--tall { height: 360px; }
+.pp-obm__table { margin-top: 1rem; font-size: 0.85rem; }
+.pp-obm__table .table-responsive { max-height: 24rem; overflow: auto; }
