@@ -1,45 +1,5 @@
 [
   {
-    "number": 195,
-    "post": 26254,
-    "date_title": "SitRep N°195/MVE-BDBV/25/11/2026",
-    "page": "https://insp.cd/sitrep-n195-mve-bdbv-25-11-2026/",
-    "pdf": "https://insp.cd/wp-content/uploads/2026/11/SitRep_N195_25-11-2026_corrige_VF.pdf",
-    "modified": "2026-11-27T18:41:47",
-    "file": "195-26254.pdf",
-    "sha256": "e412d950e073bdb1c3ecd03dabc02865906547b715622c8044b8896310e3f40d"
-  },
-  {
-    "number": 196,
-    "post": 26257,
-    "date_title": "SitRep N°196/MVE-BDBV/26/11/2026",
-    "page": "https://insp.cd/sitrep-n196-mve-bdbv-26-11-2026/",
-    "pdf": "https://insp.cd/wp-content/uploads/2026/11/SitRep_N196_26-11-2026_corrige_VF.pdf",
-    "modified": "2026-11-27T19:57:38",
-    "file": "196-26257.pdf",
-    "sha256": "bb8a8cb7d3ef7ea0b11e634240094f5018744eeeaa6b46e06f49b2d606304642"
-  },
-  {
-    "number": 197,
-    "post": 26260,
-    "date_title": "SitRep N°197/MVE-BDBV/27/11/2026",
-    "page": "https://insp.cd/sitrep-n197-mve-bdbv-27-11-2026/",
-    "pdf": "https://insp.cd/wp-content/uploads/2026/11/SitRep_N197_27-11-2026_corrigee_VF.pdf",
-    "modified": "2026-11-29T11:38:06",
-    "file": "197-26260.pdf",
-    "sha256": "5533df59ab860386e42692f14a15cc94d5086c220b30dfeabb7ef418d3b0eb77"
-  },
-  {
-    "number": 198,
-    "post": 26275,
-    "date_title": "SitRep N°198/MVE-BDBV/28/11/2026",
-    "page": "https://insp.cd/sitrep-n198-mve-bdbv-28-11-2026/",
-    "pdf": "https://insp.cd/wp-content/uploads/2026/11/SitRep_N198_28-11-2026_corrige_VF-2.pdf",
-    "modified": "2026-11-30T18:53:17",
-    "file": "198-26275.pdf",
-    "sha256": "7a4173d728eef6ea93d100982b389be706a6a79ed9ca2c97ab5ccdf6674230a6"
-  },
-  {
     "number": 199,
     "post": 26278,
     "date_title": "SitRep N°199/MVE-BDBV/29/11/2026",
@@ -208,5 +168,45 @@
     "modified": "2026-12-17T08:08:32",
     "file": "215-26339.pdf",
     "sha256": "55cbb5f2ab877dccb71d95131995debbc24e28e6c93d1e9a31c44aa9cdd78be1"
+  },
+  {
+    "number": 216,
+    "post": 26342,
+    "date_title": "SitRep N°216/MVE-BDBV/16/12/2026",
+    "page": "https://insp.cd/sitrep-n216-mve-bdbv-16-12-2026/",
+    "pdf": "https://insp.cd/wp-content/uploads/2026/12/SitRep_N216_16-12-2026_VF.pdf",
+    "modified": "2026-12-18T15:35:01",
+    "file": "216-26342.pdf",
+    "sha256": "a9aaf6fab4a68048985e10701b374814b3d012be222c1272ec7841f8ccb21343"
+  },
+  {
+    "number": 217,
+    "post": 26346,
+    "date_title": "SitRep N°217/MVE-BDBV/17/12/2026",
+    "page": "https://insp.cd/sitrep-n217-mve-bdbv-17-12-2026/",
+    "pdf": "https://insp.cd/wp-content/uploads/2026/12/SitRep_N217_17-12-2026-1.pdf",
+    "modified": "2026-12-18T15:38:17",
+    "file": "217-26346.pdf",
+    "sha256": "feedcb4c598b3244f7cbc046354e05097f8e2c70551202f80ccc7ef4cd8194d1"
+  },
+  {
+    "number": 218,
+    "post": 26351,
+    "date_title": "SitRep N°218/MVE-BDBV/18/12/2026",
+    "page": "https://insp.cd/sitrep-n218-mve-bdbv-18-12-2026/",
+    "pdf": "https://insp.cd/wp-content/uploads/2026/12/SitRep_N218_18-12-2026_VF.pdf",
+    "modified": "2026-12-21T13:07:44",
+    "file": "218-26351.pdf",
+    "sha256": "b13e71282e53b3e729050d53210a41a14b1dfc7954ddd4db30930bac6b14e4e2"
+  },
+  {
+    "number": 219,
+    "post": 26354,
+    "date_title": "SitRep N°219/MVE-BDBV/19/12/2026",
+    "page": "https://insp.cd/sitrep-n219-mve-bdbv-19-12-2026/",
+    "pdf": "https://insp.cd/wp-content/uploads/2026/12/SitRep_N219_19-12-2026_VF.pdf",
+    "modified": "2026-12-21T13:14:40",
+    "file": "219-26354.pdf",
+    "sha256": "eba1e6c5489ef7fe8707c1b4b5223d96d8e06703f3c7a805d7330f1086bb654f"
   }
 ]
