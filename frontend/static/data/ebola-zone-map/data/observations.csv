@@ -1,280 +1,4 @@
 date,sitrep,page,province,zone,zs_uid,cumulative,daily,daily_cell
-2026-11-25,195,2,Ituri,Adja,CLboGR4F3lj,11,,blank_reconciled
-2026-11-25,195,2,Ituri,Aru,v8PqffapuVl,27,,blank_reconciled
-2026-11-25,195,2,Ituri,Ariwara,fM8IqjhdeyL,11,,blank_reconciled
-2026-11-25,195,2,Ituri,Aungba,DFcltLEKLxj,12,,blank_reconciled
-2026-11-25,195,2,Ituri,Bambu,Uc3GqWS8C0w,220,,blank_reconciled
-2026-11-25,195,2,Ituri,Boga,rLadlFjzCh7,2,,blank_reconciled
-2026-11-25,195,2,Ituri,Bunia,GPi6i83o7l6,2185,9,reported
-2026-11-25,195,2,Ituri,Damas,ApdB8z3Wrxt,41,,blank_reconciled
-2026-11-25,195,2,Ituri,Drodro,OIhgsXcZf6x,17,,blank_reconciled
-2026-11-25,195,2,Ituri,Fataki,FDNwbfrJhkA,90,,blank_reconciled
-2026-11-25,195,2,Ituri,Gethy,X8zFJ7DJlRD,11,,blank_reconciled
-2026-11-25,195,2,Ituri,Kambala,SkEKQLSulmp,3,,blank_reconciled
-2026-11-25,195,2,Ituri,Kilo,sbyWSsdZ3tj,44,,blank_reconciled
-2026-11-25,195,2,Ituri,Komanda,i2mtQy4nTmD,196,,blank_reconciled
-2026-11-25,195,2,Ituri,Lita,xGWcGHazqtw,363,2,reported
-2026-11-25,195,2,Ituri,Logo,qqGoQGSp1Dw,14,,blank_reconciled
-2026-11-25,195,2,Ituri,Lolwa,xp3Y1OXHZLj,37,,blank_reconciled
-2026-11-25,195,2,Ituri,Mahagi,seNn0NUsKYn,6,,blank_reconciled
-2026-11-25,195,2,Ituri,Mambasa,RjHZChl5gJQ,178,,blank_reconciled
-2026-11-25,195,2,Ituri,Mandima,YpXUkTbtAPA,706,5,reported
-2026-11-25,195,2,Ituri,Mangala,YTZmP8g33YJ,468,0,reported
-2026-11-25,195,2,Ituri,Mongbwalu,nv8tx681Gjd,745,,blank_reconciled
-2026-11-25,195,2,Ituri,Nia-Nia,tWlaqwSUheI,348,,blank_reconciled
-2026-11-25,195,2,Ituri,Nizi,TCE5waEW7Fi,904,1,reported
-2026-11-25,195,2,Ituri,Nyankunde,mGTaa8TFifO,146,,blank_reconciled
-2026-11-25,195,3,Ituri,Rimba,a2aJcbwnjoK,29,,blank_reconciled
-2026-11-25,195,3,Ituri,Rwampara,vPxN2nZnBXK,1260,3,reported
-2026-11-25,195,3,Ituri,Tchomia,rhj4btTd3i0,86,,blank_reconciled
-2026-11-25,195,3,Nord-Kivu,Beni,msg2MyMGhKv,1036,17,reported
-2026-11-25,195,3,Nord-Kivu,Biena,TtaXlLIpy8b,31,,blank_reconciled
-2026-11-25,195,3,Nord-Kivu,Butembo,foR0DRLqtdJ,367,1,reported
-2026-11-25,195,3,Nord-Kivu,Goma,t8tjGKVhkl3,1,,blank_reconciled
-2026-11-25,195,3,Nord-Kivu,Kalunguta,XoJ3dLz68aj,129,,blank_reconciled
-2026-11-25,195,3,Nord-Kivu,Katwa,woJBeEpIZdy,722,3,reported
-2026-11-25,195,3,Nord-Kivu,Kayna,ZLgC2OOesbS,3,,blank_reconciled
-2026-11-25,195,3,Nord-Kivu,Kyondo,amGiV9h9C2I,61,3,reported
-2026-11-25,195,3,Nord-Kivu,Kibirizi,OKMskHnAdPh,1,,blank_reconciled
-2026-11-25,195,3,Nord-Kivu,Lubero,oTtGHeQSotN,51,1,reported
-2026-11-25,195,3,Nord-Kivu,Mabalako,svtAZQ9nVl0,152,2,reported
-2026-11-25,195,3,Nord-Kivu,Alimbongo,GLky3WLKZTi,6,,blank_reconciled
-2026-11-25,195,3,Nord-Kivu,Manguredjipa,IyDb5geWMDN,16,,blank_reconciled
-2026-11-25,195,3,Nord-Kivu,Masereka,kQCMPbHKQ93,66,1,reported
-2026-11-25,195,3,Nord-Kivu,Musienene,VooLsNf0dDB,185,2,reported
-2026-11-25,195,3,Nord-Kivu,Mutwanga,TnjfqDbxtwP,148,3,reported
-2026-11-25,195,3,Nord-Kivu,Oicha,zOOAshOz4Cz,174,3,reported
-2026-11-25,195,3,Nord-Kivu,Vuhovi,EsZ68sGXB5Y,68,,blank_reconciled
-2026-11-25,195,3,Haut-Uélé,Boma Mangbetu,qwBasnNFRFW,53,1,reported
-2026-11-25,195,3,Haut-Uélé,Dungu,GkqfQB4CBwt,1,,blank_reconciled
-2026-11-25,195,3,Haut-Uélé,Gombari,h1dItcsoHRw,3,,blank_reconciled
-2026-11-25,195,3,Haut-Uélé,Isiro,lW6NlTXqGcv,129,,blank_reconciled
-2026-11-25,195,3,Haut-Uélé,Watsa,mS2mByLHkzL,16,4,reported
-2026-11-25,195,3,Haut-Uélé,Pawa,ZxQY9szHMx5,155,1,reported
-2026-11-25,195,3,Haut-Uélé,Rungu,EGoMVOvVUAp,12,1,reported
-2026-11-25,195,3,Haut-Uélé,Wamba,ET5R8zSN3gm,201,2,reported
-2026-11-25,195,3,Tshopo,Bafwasende,pLBZiohnxFC,19,,blank_reconciled
-2026-11-25,195,3,Tshopo,Kabondo,Al5GBxzCgMe,30,,blank_reconciled
-2026-11-25,195,3,Tshopo,Lubunga,I9d1F9TGn33,1,,blank_reconciled
-2026-11-25,195,3,Tshopo,Makiso-Kisangani,ZHIrX4z487c,46,3,reported
-2026-11-25,195,3,Tshopo,Mangobo,wOWB7WbNuSN,11,,blank_reconciled
-2026-11-25,195,3,Tshopo,Tshopo,IMkgSD6FVjc,6,,blank_reconciled
-2026-11-25,195,3,Tshopo,Wanie-Rukula,RowlA1nBHee,1,,blank_reconciled
-2026-11-25,195,3,Sud-Kivu,Miti-Murhesa,cXkCT53xxfk,3,,blank_reconciled
-2026-11-25,195,3,Bas Uélé,Buta,pggZxV6O3iF,1,,blank_reconciled
-2026-11-25,195,3,Bas Uélé,Viadana,joxrJQ6anPt,6,,blank_reconciled
-2026-11-25,195,3,Bas Uélé,Dakwa,,1,,blank_reconciled
-2026-11-25,195,3,Bas Uélé,Ganga,QU7amTjhWlQ,5,,blank_reconciled
-2026-11-25,195,4,Sud Ubangi,Bulu,uCYafBxBtO8,2,,blank_reconciled
-2026-11-25,195,4,Nord Ubangi,Wapinda,CSvyaLZJiEt,6,,blank_reconciled
-2026-11-25,195,4,Nord Ubangi,Yakoma,Bou7OgEKEp1,4,,blank_reconciled
-2026-11-26,196,2,Ituri,Adja,CLboGR4F3lj,11,,blank_reconciled
-2026-11-26,196,2,Ituri,Aru,v8PqffapuVl,27,,blank_reconciled
-2026-11-26,196,2,Ituri,Ariwara,fM8IqjhdeyL,11,,blank_reconciled
-2026-11-26,196,2,Ituri,Aungba,DFcltLEKLxj,12,,blank_reconciled
-2026-11-26,196,2,Ituri,Bambu,Uc3GqWS8C0w,220,,blank_reconciled
-2026-11-26,196,2,Ituri,Boga,rLadlFjzCh7,2,,blank_reconciled
-2026-11-26,196,2,Ituri,Bunia,GPi6i83o7l6,2190,5,reported
-2026-11-26,196,2,Ituri,Damas,ApdB8z3Wrxt,41,,blank_reconciled
-2026-11-26,196,2,Ituri,Drodro,OIhgsXcZf6x,17,,blank_reconciled
-2026-11-26,196,2,Ituri,Fataki,FDNwbfrJhkA,92,2,reported
-2026-11-26,196,2,Ituri,Gethy,X8zFJ7DJlRD,11,,blank_reconciled
-2026-11-26,196,2,Ituri,Kambala,SkEKQLSulmp,3,,blank_reconciled
-2026-11-26,196,2,Ituri,Kilo,sbyWSsdZ3tj,44,,blank_reconciled
-2026-11-26,196,2,Ituri,Komanda,i2mtQy4nTmD,196,,blank_reconciled
-2026-11-26,196,2,Ituri,Lita,xGWcGHazqtw,369,6,reported
-2026-11-26,196,2,Ituri,Logo,qqGoQGSp1Dw,14,,blank_reconciled
-2026-11-26,196,2,Ituri,Lolwa,xp3Y1OXHZLj,37,,blank_reconciled
-2026-11-26,196,2,Ituri,Mahagi,seNn0NUsKYn,6,,blank_reconciled
-2026-11-26,196,2,Ituri,Mambasa,RjHZChl5gJQ,180,2,reported
-2026-11-26,196,2,Ituri,Mandima,YpXUkTbtAPA,712,6,reported
-2026-11-26,196,2,Ituri,Mangala,YTZmP8g33YJ,471,3,reported
-2026-11-26,196,2,Ituri,Mongbwalu,nv8tx681Gjd,745,,blank_reconciled
-2026-11-26,196,2,Ituri,Nia-Nia,tWlaqwSUheI,348,,blank_reconciled
-2026-11-26,196,2,Ituri,Nizi,TCE5waEW7Fi,905,1,reported
-2026-11-26,196,2,Ituri,Nyankunde,mGTaa8TFifO,146,,blank_reconciled
-2026-11-26,196,3,Ituri,Rimba,a2aJcbwnjoK,29,,blank_reconciled
-2026-11-26,196,3,Ituri,Rwampara,vPxN2nZnBXK,1262,2,reported
-2026-11-26,196,3,Ituri,Tchomia,rhj4btTd3i0,86,,blank_reconciled
-2026-11-26,196,3,Nord-Kivu,Beni,msg2MyMGhKv,1064,28,reported
-2026-11-26,196,3,Nord-Kivu,Biena,TtaXlLIpy8b,31,,blank_reconciled
-2026-11-26,196,3,Nord-Kivu,Butembo,foR0DRLqtdJ,367,,blank_reconciled
-2026-11-26,196,3,Nord-Kivu,Goma,t8tjGKVhkl3,1,,blank_reconciled
-2026-11-26,196,3,Nord-Kivu,Kalunguta,XoJ3dLz68aj,131,2,reported
-2026-11-26,196,3,Nord-Kivu,Katwa,woJBeEpIZdy,722,0,reported
-2026-11-26,196,3,Nord-Kivu,Kayna,ZLgC2OOesbS,3,,blank_reconciled
-2026-11-26,196,3,Nord-Kivu,Kyondo,amGiV9h9C2I,61,,blank_reconciled
-2026-11-26,196,3,Nord-Kivu,Kibirizi,OKMskHnAdPh,1,,blank_reconciled
-2026-11-26,196,3,Nord-Kivu,Lubero,oTtGHeQSotN,52,1,reported
-2026-11-26,196,3,Nord-Kivu,Mabalako,svtAZQ9nVl0,157,5,reported
-2026-11-26,196,3,Nord-Kivu,Alimbongo,GLky3WLKZTi,6,,blank_reconciled
-2026-11-26,196,3,Nord-Kivu,Manguredjipa,IyDb5geWMDN,16,,blank_reconciled
-2026-11-26,196,3,Nord-Kivu,Masereka,kQCMPbHKQ93,66,,blank_reconciled
-2026-11-26,196,3,Nord-Kivu,Musienene,VooLsNf0dDB,185,0,reported
-2026-11-26,196,3,Nord-Kivu,Mutwanga,TnjfqDbxtwP,161,13,reported
-2026-11-26,196,3,Nord-Kivu,Oicha,zOOAshOz4Cz,177,3,reported
-2026-11-26,196,3,Nord-Kivu,Vuhovi,EsZ68sGXB5Y,70,2,reported
-2026-11-26,196,3,Haut-Uélé,Boma Mangbetu,qwBasnNFRFW,53,,blank_reconciled
-2026-11-26,196,3,Haut-Uélé,Dungu,GkqfQB4CBwt,1,,blank_reconciled
-2026-11-26,196,3,Haut-Uélé,Gombari,h1dItcsoHRw,3,,blank_reconciled
-2026-11-26,196,3,Haut-Uélé,Isiro,lW6NlTXqGcv,129,,blank_reconciled
-2026-11-26,196,3,Haut-Uélé,Watsa,mS2mByLHkzL,16,,blank_reconciled
-2026-11-26,196,3,Haut-Uélé,Pawa,ZxQY9szHMx5,157,2,reported
-2026-11-26,196,3,Haut-Uélé,Rungu,EGoMVOvVUAp,12,,blank_reconciled
-2026-11-26,196,3,Haut-Uélé,Wamba,ET5R8zSN3gm,202,1,reported
-2026-11-26,196,3,Tshopo,Bafwasende,pLBZiohnxFC,19,,blank_reconciled
-2026-11-26,196,3,Tshopo,Kabondo,Al5GBxzCgMe,30,,blank_reconciled
-2026-11-26,196,3,Tshopo,Lubunga,I9d1F9TGn33,1,,blank_reconciled
-2026-11-26,196,3,Tshopo,Makiso-Kisangani,ZHIrX4z487c,49,3,reported
-2026-11-26,196,3,Tshopo,Mangobo,wOWB7WbNuSN,11,,blank_reconciled
-2026-11-26,196,3,Tshopo,Tshopo,IMkgSD6FVjc,6,,blank_reconciled
-2026-11-26,196,3,Tshopo,Wanie-Rukula,RowlA1nBHee,1,,blank_reconciled
-2026-11-26,196,3,Sud-Kivu,Miti-Murhesa,cXkCT53xxfk,3,,blank_reconciled
-2026-11-26,196,3,Bas Uélé,Buta,pggZxV6O3iF,1,,blank_reconciled
-2026-11-26,196,3,Bas Uélé,Viadana,joxrJQ6anPt,6,,blank_reconciled
-2026-11-26,196,3,Bas Uélé,Dakwa,,1,,blank_reconciled
-2026-11-26,196,3,Bas Uélé,Ganga,QU7amTjhWlQ,5,,blank_reconciled
-2026-11-26,196,4,Sud Ubangi,Bulu,uCYafBxBtO8,2,,blank_reconciled
-2026-11-26,196,4,Nord Ubangi,Wapinda,CSvyaLZJiEt,6,,blank_reconciled
-2026-11-26,196,4,Nord Ubangi,Yakoma,Bou7OgEKEp1,4,,blank_reconciled
-2026-11-27,197,2,Ituri,Adja,CLboGR4F3lj,11,,blank_reconciled
-2026-11-27,197,2,Ituri,Aru,v8PqffapuVl,28,1,reported
-2026-11-27,197,2,Ituri,Ariwara,fM8IqjhdeyL,11,,blank_reconciled
-2026-11-27,197,2,Ituri,Aungba,DFcltLEKLxj,12,,blank_reconciled
-2026-11-27,197,2,Ituri,Bambu,Uc3GqWS8C0w,221,1,reported
-2026-11-27,197,2,Ituri,Boga,rLadlFjzCh7,2,,blank_reconciled
-2026-11-27,197,2,Ituri,Bunia,GPi6i83o7l6,2200,10,reported
-2026-11-27,197,2,Ituri,Damas,ApdB8z3Wrxt,41,,blank_reconciled
-2026-11-27,197,2,Ituri,Drodro,OIhgsXcZf6x,17,,blank_reconciled
-2026-11-27,197,2,Ituri,Fataki,FDNwbfrJhkA,95,3,reported
-2026-11-27,197,2,Ituri,Gethy,X8zFJ7DJlRD,11,,blank_reconciled
-2026-11-27,197,2,Ituri,Kambala,SkEKQLSulmp,4,1,reported
-2026-11-27,197,2,Ituri,Kilo,sbyWSsdZ3tj,44,,blank_reconciled
-2026-11-27,197,2,Ituri,Komanda,i2mtQy4nTmD,196,,blank_reconciled
-2026-11-27,197,2,Ituri,Lita,xGWcGHazqtw,375,6,reported
-2026-11-27,197,2,Ituri,Logo,qqGoQGSp1Dw,14,,blank_reconciled
-2026-11-27,197,2,Ituri,Lolwa,xp3Y1OXHZLj,37,,blank_reconciled
-2026-11-27,197,2,Ituri,Mahagi,seNn0NUsKYn,6,,blank_reconciled
-2026-11-27,197,2,Ituri,Mambasa,RjHZChl5gJQ,181,1,reported
-2026-11-27,197,2,Ituri,Mandima,YpXUkTbtAPA,717,5,reported
-2026-11-27,197,2,Ituri,Mangala,YTZmP8g33YJ,471,,blank_reconciled
-2026-11-27,197,2,Ituri,Mongbwalu,nv8tx681Gjd,745,0,reported
-2026-11-27,197,2,Ituri,Nia-Nia,tWlaqwSUheI,348,,blank_reconciled
-2026-11-27,197,2,Ituri,Nizi,TCE5waEW7Fi,907,2,reported
-2026-11-27,197,2,Ituri,Nyankunde,mGTaa8TFifO,146,,blank_reconciled
-2026-11-27,197,2,Ituri,Rimba,a2aJcbwnjoK,29,,blank_reconciled
-2026-11-27,197,2,Ituri,Rwampara,vPxN2nZnBXK,1264,2,reported
-2026-11-27,197,2,Ituri,Tchomia,rhj4btTd3i0,86,,blank_reconciled
-2026-11-27,197,3,Nord-Kivu,Beni,msg2MyMGhKv,1085,21,reported
-2026-11-27,197,3,Nord-Kivu,Biena,TtaXlLIpy8b,31,,blank_reconciled
-2026-11-27,197,3,Nord-Kivu,Butembo,foR0DRLqtdJ,368,1,reported
-2026-11-27,197,3,Nord-Kivu,Goma,t8tjGKVhkl3,1,,blank_reconciled
-2026-11-27,197,3,Nord-Kivu,Kalunguta,XoJ3dLz68aj,132,1,reported
-2026-11-27,197,3,Nord-Kivu,Katwa,woJBeEpIZdy,727,5,reported
-2026-11-27,197,3,Nord-Kivu,Kayna,ZLgC2OOesbS,3,,blank_reconciled
-2026-11-27,197,3,Nord-Kivu,Kyondo,amGiV9h9C2I,61,0,reported
-2026-11-27,197,3,Nord-Kivu,Kibirizi,OKMskHnAdPh,1,,blank_reconciled
-2026-11-27,197,3,Nord-Kivu,Lubero,oTtGHeQSotN,52,,blank_reconciled
-2026-11-27,197,3,Nord-Kivu,Mabalako,svtAZQ9nVl0,162,5,reported
-2026-11-27,197,3,Nord-Kivu,Alimbongo,GLky3WLKZTi,6,,blank_reconciled
-2026-11-27,197,3,Nord-Kivu,Manguredjipa,IyDb5geWMDN,16,,blank_reconciled
-2026-11-27,197,3,Nord-Kivu,Masereka,kQCMPbHKQ93,66,,blank_reconciled
-2026-11-27,197,3,Nord-Kivu,Musienene,VooLsNf0dDB,189,4,reported
-2026-11-27,197,3,Nord-Kivu,Mutwanga,TnjfqDbxtwP,163,2,reported
-2026-11-27,197,3,Nord-Kivu,Oicha,zOOAshOz4Cz,180,3,reported
-2026-11-27,197,3,Nord-Kivu,Vuhovi,EsZ68sGXB5Y,71,1,reported
-2026-11-27,197,3,Haut-Uélé,Boma Mangbetu,qwBasnNFRFW,53,,blank_reconciled
-2026-11-27,197,3,Haut-Uélé,Dungu,GkqfQB4CBwt,1,,blank_reconciled
-2026-11-27,197,3,Haut-Uélé,Gombari,h1dItcsoHRw,3,,blank_reconciled
-2026-11-27,197,3,Haut-Uélé,Isiro,lW6NlTXqGcv,129,,blank_reconciled
-2026-11-27,197,3,Haut-Uélé,Watsa,mS2mByLHkzL,18,2,reported
-2026-11-27,197,3,Haut-Uélé,Pawa,ZxQY9szHMx5,158,1,reported
-2026-11-27,197,3,Haut-Uélé,Rungu,EGoMVOvVUAp,12,,blank_reconciled
-2026-11-27,197,3,Haut-Uélé,Wamba,ET5R8zSN3gm,202,0,reported
-2026-11-27,197,3,Tshopo,Bafwasende,pLBZiohnxFC,19,,blank_reconciled
-2026-11-27,197,3,Tshopo,Kabondo,Al5GBxzCgMe,30,,blank_reconciled
-2026-11-27,197,3,Tshopo,Lubunga,I9d1F9TGn33,1,,blank_reconciled
-2026-11-27,197,3,Tshopo,Makiso-Kisangani,ZHIrX4z487c,49,,blank_reconciled
-2026-11-27,197,3,Tshopo,Mangobo,wOWB7WbNuSN,11,,blank_reconciled
-2026-11-27,197,3,Tshopo,Tshopo,IMkgSD6FVjc,6,,blank_reconciled
-2026-11-27,197,3,Tshopo,Wanie-Rukula,RowlA1nBHee,1,,blank_reconciled
-2026-11-27,197,3,Sud-Kivu,Miti-Murhesa,cXkCT53xxfk,3,,blank_reconciled
-2026-11-27,197,3,Bas Uélé,Buta,pggZxV6O3iF,1,,blank_reconciled
-2026-11-27,197,3,Bas Uélé,Viadana,joxrJQ6anPt,6,,blank_reconciled
-2026-11-27,197,3,Bas Uélé,Dakwa,,1,,blank_reconciled
-2026-11-27,197,3,Bas Uélé,Ganga,QU7amTjhWlQ,5,,blank_reconciled
-2026-11-27,197,3,Sud Ubangi,Bulu,uCYafBxBtO8,2,,blank_reconciled
-2026-11-27,197,3,Nord Ubangi,Wapinda,CSvyaLZJiEt,6,,blank_reconciled
-2026-11-27,197,3,Nord Ubangi,Yakoma,Bou7OgEKEp1,4,,blank_reconciled
-2026-11-28,198,2,Ituri,Adja,CLboGR4F3lj,11,,blank_reconciled
-2026-11-28,198,2,Ituri,Aru,v8PqffapuVl,28,,blank_reconciled
-2026-11-28,198,2,Ituri,Ariwara,fM8IqjhdeyL,11,,blank_reconciled
-2026-11-28,198,2,Ituri,Aungba,DFcltLEKLxj,12,,blank_reconciled
-2026-11-28,198,2,Ituri,Bambu,Uc3GqWS8C0w,221,,blank_reconciled
-2026-11-28,198,2,Ituri,Boga,rLadlFjzCh7,2,,blank_reconciled
-2026-11-28,198,2,Ituri,Bunia,GPi6i83o7l6,2205,5,reported
-2026-11-28,198,2,Ituri,Damas,ApdB8z3Wrxt,41,,blank_reconciled
-2026-11-28,198,2,Ituri,Drodro,OIhgsXcZf6x,17,,blank_reconciled
-2026-11-28,198,2,Ituri,Fataki,FDNwbfrJhkA,96,1,reported
-2026-11-28,198,2,Ituri,Gethy,X8zFJ7DJlRD,11,,blank_reconciled
-2026-11-28,198,2,Ituri,Kambala,SkEKQLSulmp,4,,blank_reconciled
-2026-11-28,198,2,Ituri,Kilo,sbyWSsdZ3tj,44,,blank_reconciled
-2026-11-28,198,2,Ituri,Komanda,i2mtQy4nTmD,196,,blank_reconciled
-2026-11-28,198,2,Ituri,Lita,xGWcGHazqtw,376,1,reported
-2026-11-28,198,2,Ituri,Logo,qqGoQGSp1Dw,14,,blank_reconciled
-2026-11-28,198,2,Ituri,Lolwa,xp3Y1OXHZLj,37,,blank_reconciled
-2026-11-28,198,2,Ituri,Mahagi,seNn0NUsKYn,6,,blank_reconciled
-2026-11-28,198,2,Ituri,Mambasa,RjHZChl5gJQ,184,3,reported
-2026-11-28,198,2,Ituri,Mandima,YpXUkTbtAPA,727,10,reported
-2026-11-28,198,2,Ituri,Mangala,YTZmP8g33YJ,471,,blank_reconciled
-2026-11-28,198,2,Ituri,Mongbwalu,nv8tx681Gjd,749,4,reported
-2026-11-28,198,2,Ituri,Nia-Nia,tWlaqwSUheI,348,,blank_reconciled
-2026-11-28,198,2,Ituri,Nizi,TCE5waEW7Fi,907,,blank_reconciled
-2026-11-28,198,2,Ituri,Nyankunde,mGTaa8TFifO,146,,blank_reconciled
-2026-11-28,198,2,Ituri,Rimba,a2aJcbwnjoK,30,1,reported
-2026-11-28,198,2,Ituri,Rwampara,vPxN2nZnBXK,1269,5,reported
-2026-11-28,198,2,Ituri,Tchomia,rhj4btTd3i0,86,,blank_reconciled
-2026-11-28,198,3,Nord-Kivu,Beni,msg2MyMGhKv,1097,12,reported
-2026-11-28,198,3,Nord-Kivu,Biena,TtaXlLIpy8b,32,1,reported
-2026-11-28,198,3,Nord-Kivu,Butembo,foR0DRLqtdJ,368,,blank_reconciled
-2026-11-28,198,3,Nord-Kivu,Goma,t8tjGKVhkl3,1,,blank_reconciled
-2026-11-28,198,3,Nord-Kivu,Kalunguta,XoJ3dLz68aj,136,4,reported
-2026-11-28,198,3,Nord-Kivu,Katwa,woJBeEpIZdy,729,2,reported
-2026-11-28,198,3,Nord-Kivu,Kayna,ZLgC2OOesbS,3,,blank_reconciled
-2026-11-28,198,3,Nord-Kivu,Kyondo,amGiV9h9C2I,62,1,reported
-2026-11-28,198,3,Nord-Kivu,Kibirizi,OKMskHnAdPh,1,,blank_reconciled
-2026-11-28,198,3,Nord-Kivu,Lubero,oTtGHeQSotN,52,,blank_reconciled
-2026-11-28,198,3,Nord-Kivu,Mabalako,svtAZQ9nVl0,164,2,reported
-2026-11-28,198,3,Nord-Kivu,Alimbongo,GLky3WLKZTi,6,,blank_reconciled
-2026-11-28,198,3,Nord-Kivu,Manguredjipa,IyDb5geWMDN,16,,blank_reconciled
-2026-11-28,198,3,Nord-Kivu,Masereka,kQCMPbHKQ93,67,1,reported
-2026-11-28,198,3,Nord-Kivu,Musienene,VooLsNf0dDB,190,1,reported
-2026-11-28,198,3,Nord-Kivu,Mutwanga,TnjfqDbxtwP,164,1,reported
-2026-11-28,198,3,Nord-Kivu,Oicha,zOOAshOz4Cz,181,1,reported
-2026-11-28,198,3,Nord-Kivu,Vuhovi,EsZ68sGXB5Y,71,,blank_reconciled
-2026-11-28,198,3,Haut-Uélé,Boma Mangbetu,qwBasnNFRFW,55,2,reported
-2026-11-28,198,3,Haut-Uélé,Dungu,GkqfQB4CBwt,1,,blank_reconciled
-2026-11-28,198,3,Haut-Uélé,Gombari,h1dItcsoHRw,3,,blank_reconciled
-2026-11-28,198,3,Haut-Uélé,Isiro,lW6NlTXqGcv,129,,blank_reconciled
-2026-11-28,198,3,Haut-Uélé,Watsa,mS2mByLHkzL,20,2,reported
-2026-11-28,198,3,Haut-Uélé,Pawa,ZxQY9szHMx5,160,2,reported
-2026-11-28,198,3,Haut-Uélé,Rungu,EGoMVOvVUAp,12,,blank_reconciled
-2026-11-28,198,3,Haut-Uélé,Wamba,ET5R8zSN3gm,203,1,reported
-2026-11-28,198,3,Tshopo,Bafwasende,pLBZiohnxFC,19,,blank_reconciled
-2026-11-28,198,3,Tshopo,Kabondo,Al5GBxzCgMe,31,1,reported
-2026-11-28,198,3,Tshopo,Lubunga,I9d1F9TGn33,1,,blank_reconciled
-2026-11-28,198,3,Tshopo,Makiso-Kisangani,ZHIrX4z487c,49,,blank_reconciled
-2026-11-28,198,3,Tshopo,Mangobo,wOWB7WbNuSN,11,,blank_reconciled
-2026-11-28,198,3,Tshopo,Tshopo,IMkgSD6FVjc,6,,blank_reconciled
-2026-11-28,198,3,Tshopo,Wanie-Rukula,RowlA1nBHee,1,,blank_reconciled
-2026-11-28,198,3,Sud-Kivu,Miti-Murhesa,cXkCT53xxfk,3,,blank_reconciled
-2026-11-28,198,3,Bas Uélé,Buta,pggZxV6O3iF,1,,blank_reconciled
-2026-11-28,198,3,Bas Uélé,Viadana,joxrJQ6anPt,6,,blank_reconciled
-2026-11-28,198,3,Bas Uélé,Dakwa,,1,,blank_reconciled
-2026-11-28,198,3,Bas Uélé,Ganga,QU7amTjhWlQ,5,,blank_reconciled
-2026-11-28,198,3,Sud Ubangi,Bulu,uCYafBxBtO8,2,,blank_reconciled
-2026-11-28,198,3,Nord Ubangi,Wapinda,CSvyaLZJiEt,6,,blank_reconciled
-2026-11-28,198,3,Nord Ubangi,Yakoma,Bou7OgEKEp1,4,,blank_reconciled
 2026-11-29,199,2,Ituri,Adja,CLboGR4F3lj,11,,blank_reconciled
 2026-11-29,199,2,Ituri,Aru,v8PqffapuVl,28,,blank_reconciled
 2026-11-29,199,2,Ituri,Ariwara,fM8IqjhdeyL,11,,blank_reconciled
@@ -1448,3 +1172,279 @@ date,sitrep,page,province,zone,zs_uid,cumulative,daily,daily_cell
 2026-12-15,215,3,Sud Ubangi,Bulu,uCYafBxBtO8,2,,blank_reconciled
 2026-12-15,215,3,Nord Ubangi,Wapinda,CSvyaLZJiEt,7,,blank_reconciled
 2026-12-15,215,3,Nord Ubangi,Yakoma,Bou7OgEKEp1,4,,blank_reconciled
+2026-12-16,216,2,Ituri,Adja,CLboGR4F3lj,11,,blank_reconciled
+2026-12-16,216,2,Ituri,Aru,v8PqffapuVl,28,,blank_reconciled
+2026-12-16,216,2,Ituri,Ariwara,fM8IqjhdeyL,11,,blank_reconciled
+2026-12-16,216,2,Ituri,Aungba,DFcltLEKLxj,12,,blank_reconciled
+2026-12-16,216,2,Ituri,Bambu,Uc3GqWS8C0w,223,,blank_reconciled
+2026-12-16,216,2,Ituri,Boga,rLadlFjzCh7,2,,blank_reconciled
+2026-12-16,216,2,Ituri,Bunia,GPi6i83o7l6,2284,3,reported
+2026-12-16,216,2,Ituri,Damas,ApdB8z3Wrxt,41,,blank_reconciled
+2026-12-16,216,2,Ituri,Drodro,OIhgsXcZf6x,19,,blank_reconciled
+2026-12-16,216,2,Ituri,Fataki,FDNwbfrJhkA,99,,blank_reconciled
+2026-12-16,216,2,Ituri,Gethy,X8zFJ7DJlRD,11,,blank_reconciled
+2026-12-16,216,2,Ituri,Kambala,SkEKQLSulmp,4,,blank_reconciled
+2026-12-16,216,2,Ituri,Kilo,sbyWSsdZ3tj,47,,blank_reconciled
+2026-12-16,216,2,Ituri,Komanda,i2mtQy4nTmD,199,,blank_reconciled
+2026-12-16,216,2,Ituri,Lita,xGWcGHazqtw,392,,blank_reconciled
+2026-12-16,216,2,Ituri,Logo,qqGoQGSp1Dw,14,,blank_reconciled
+2026-12-16,216,2,Ituri,Lolwa,xp3Y1OXHZLj,50,,blank_reconciled
+2026-12-16,216,2,Ituri,Mahagi,seNn0NUsKYn,7,,blank_reconciled
+2026-12-16,216,2,Ituri,Mambasa,RjHZChl5gJQ,221,3,reported
+2026-12-16,216,2,Ituri,Mandima,YpXUkTbtAPA,807,3,reported
+2026-12-16,216,2,Ituri,Mangala,YTZmP8g33YJ,508,2,reported
+2026-12-16,216,2,Ituri,Mongbwalu,nv8tx681Gjd,769,,blank_reconciled
+2026-12-16,216,2,Ituri,Nia-Nia,tWlaqwSUheI,351,,blank_reconciled
+2026-12-16,216,2,Ituri,Nizi,TCE5waEW7Fi,948,3,reported
+2026-12-16,216,2,Ituri,Nyankunde,mGTaa8TFifO,146,,blank_reconciled
+2026-12-16,216,2,Ituri,Rimba,a2aJcbwnjoK,31,,blank_reconciled
+2026-12-16,216,3,Ituri,Rwampara,vPxN2nZnBXK,1343,3,reported
+2026-12-16,216,3,Ituri,Tchomia,rhj4btTd3i0,86,,blank_reconciled
+2026-12-16,216,3,Nord-Kivu,Beni,msg2MyMGhKv,1411,7,reported
+2026-12-16,216,3,Nord-Kivu,Biena,TtaXlLIpy8b,34,,blank_reconciled
+2026-12-16,216,3,Nord-Kivu,Butembo,foR0DRLqtdJ,389,7,reported
+2026-12-16,216,3,Nord-Kivu,Goma,t8tjGKVhkl3,1,,blank_reconciled
+2026-12-16,216,3,Nord-Kivu,Kalunguta,XoJ3dLz68aj,159,4,reported
+2026-12-16,216,3,Nord-Kivu,Katwa,woJBeEpIZdy,794,4,reported
+2026-12-16,216,3,Nord-Kivu,Kayna,ZLgC2OOesbS,3,,blank_reconciled
+2026-12-16,216,3,Nord-Kivu,Kyondo,amGiV9h9C2I,79,,blank_reconciled
+2026-12-16,216,3,Nord-Kivu,Kibirizi,OKMskHnAdPh,1,,blank_reconciled
+2026-12-16,216,3,Nord-Kivu,Lubero,oTtGHeQSotN,58,0,reported
+2026-12-16,216,3,Nord-Kivu,Mabalako,svtAZQ9nVl0,196,2,reported
+2026-12-16,216,3,Nord-Kivu,Alimbongo,GLky3WLKZTi,6,,blank_reconciled
+2026-12-16,216,3,Nord-Kivu,Manguredjipa,IyDb5geWMDN,16,,blank_reconciled
+2026-12-16,216,3,Nord-Kivu,Masereka,kQCMPbHKQ93,81,1,reported
+2026-12-16,216,3,Nord-Kivu,Musienene,VooLsNf0dDB,225,3,reported
+2026-12-16,216,3,Nord-Kivu,Mutwanga,TnjfqDbxtwP,237,4,reported
+2026-12-16,216,3,Nord-Kivu,Oicha,zOOAshOz4Cz,249,4,reported
+2026-12-16,216,3,Nord-Kivu,Vuhovi,EsZ68sGXB5Y,79,,blank_reconciled
+2026-12-16,216,3,Haut-Uélé,Boma Mangbetu,qwBasnNFRFW,57,,blank_reconciled
+2026-12-16,216,3,Haut-Uélé,Dungu,GkqfQB4CBwt,1,,blank_reconciled
+2026-12-16,216,3,Haut-Uélé,Gombari,h1dItcsoHRw,3,,blank_reconciled
+2026-12-16,216,3,Haut-Uélé,Isiro,lW6NlTXqGcv,131,,blank_reconciled
+2026-12-16,216,3,Haut-Uélé,Watsa,mS2mByLHkzL,34,,blank_reconciled
+2026-12-16,216,3,Haut-Uélé,Pawa,ZxQY9szHMx5,164,,blank_reconciled
+2026-12-16,216,3,Haut-Uélé,Rungu,EGoMVOvVUAp,12,,blank_reconciled
+2026-12-16,216,3,Haut-Uélé,Wamba,ET5R8zSN3gm,211,,blank_reconciled
+2026-12-16,216,3,Tshopo,Bafwasende,pLBZiohnxFC,19,,blank_reconciled
+2026-12-16,216,3,Tshopo,Kabondo,Al5GBxzCgMe,33,,blank_reconciled
+2026-12-16,216,3,Tshopo,Lubunga,I9d1F9TGn33,1,,blank_reconciled
+2026-12-16,216,3,Tshopo,Makiso-Kisangani,ZHIrX4z487c,50,,blank_reconciled
+2026-12-16,216,3,Tshopo,Mangobo,wOWB7WbNuSN,11,,blank_reconciled
+2026-12-16,216,3,Tshopo,Tshopo,IMkgSD6FVjc,6,,blank_reconciled
+2026-12-16,216,3,Tshopo,Wanie-Rukula,RowlA1nBHee,1,,blank_reconciled
+2026-12-16,216,3,Sud-Kivu,Miti-Murhesa,cXkCT53xxfk,3,,blank_reconciled
+2026-12-16,216,3,Bas Uélé,Buta,pggZxV6O3iF,1,,blank_reconciled
+2026-12-16,216,3,Bas Uélé,Viadana,joxrJQ6anPt,6,,blank_reconciled
+2026-12-16,216,3,Bas Uélé,Dakwa,,1,,blank_reconciled
+2026-12-16,216,3,Bas Uélé,Ganga,QU7amTjhWlQ,5,,blank_reconciled
+2026-12-16,216,3,Sud Ubangi,Bulu,uCYafBxBtO8,2,,blank_reconciled
+2026-12-16,216,3,Nord Ubangi,Wapinda,CSvyaLZJiEt,7,,blank_reconciled
+2026-12-16,216,3,Nord Ubangi,Yakoma,Bou7OgEKEp1,4,,blank_reconciled
+2026-12-17,217,2,Ituri,Adja,CLboGR4F3lj,11,,blank_reconciled
+2026-12-17,217,2,Ituri,Aru,v8PqffapuVl,28,,blank_reconciled
+2026-12-17,217,2,Ituri,Ariwara,fM8IqjhdeyL,11,,blank_reconciled
+2026-12-17,217,2,Ituri,Aungba,DFcltLEKLxj,12,,blank_reconciled
+2026-12-17,217,2,Ituri,Bambu,Uc3GqWS8C0w,223,,blank_reconciled
+2026-12-17,217,2,Ituri,Boga,rLadlFjzCh7,2,,blank_reconciled
+2026-12-17,217,2,Ituri,Bunia,GPi6i83o7l6,2285,1,reported
+2026-12-17,217,2,Ituri,Damas,ApdB8z3Wrxt,41,,blank_reconciled
+2026-12-17,217,2,Ituri,Drodro,OIhgsXcZf6x,19,,blank_reconciled
+2026-12-17,217,2,Ituri,Fataki,FDNwbfrJhkA,99,,blank_reconciled
+2026-12-17,217,2,Ituri,Gethy,X8zFJ7DJlRD,11,,blank_reconciled
+2026-12-17,217,2,Ituri,Kambala,SkEKQLSulmp,4,,blank_reconciled
+2026-12-17,217,2,Ituri,Kilo,sbyWSsdZ3tj,47,,blank_reconciled
+2026-12-17,217,2,Ituri,Komanda,i2mtQy4nTmD,200,1,reported
+2026-12-17,217,2,Ituri,Lita,xGWcGHazqtw,393,1,reported
+2026-12-17,217,2,Ituri,Logo,qqGoQGSp1Dw,14,,blank_reconciled
+2026-12-17,217,2,Ituri,Lolwa,xp3Y1OXHZLj,50,,blank_reconciled
+2026-12-17,217,2,Ituri,Mahagi,seNn0NUsKYn,7,,blank_reconciled
+2026-12-17,217,2,Ituri,Mambasa,RjHZChl5gJQ,223,2,reported
+2026-12-17,217,2,Ituri,Mandima,YpXUkTbtAPA,809,2,reported
+2026-12-17,217,2,Ituri,Mangala,YTZmP8g33YJ,511,3,reported
+2026-12-17,217,2,Ituri,Mongbwalu,nv8tx681Gjd,770,1,reported
+2026-12-17,217,2,Ituri,Nia-Nia,tWlaqwSUheI,351,,blank_reconciled
+2026-12-17,217,2,Ituri,Nizi,TCE5waEW7Fi,951,3,reported
+2026-12-17,217,2,Ituri,Nyankunde,mGTaa8TFifO,146,,blank_reconciled
+2026-12-17,217,2,Ituri,Rimba,a2aJcbwnjoK,31,,blank_reconciled
+2026-12-17,217,3,Ituri,Rwampara,vPxN2nZnBXK,1344,1,reported
+2026-12-17,217,3,Ituri,Tchomia,rhj4btTd3i0,86,,blank_reconciled
+2026-12-17,217,3,Nord-Kivu,Beni,msg2MyMGhKv,1426,15,reported
+2026-12-17,217,3,Nord-Kivu,Biena,TtaXlLIpy8b,34,,blank_reconciled
+2026-12-17,217,3,Nord-Kivu,Butembo,foR0DRLqtdJ,390,1,reported
+2026-12-17,217,3,Nord-Kivu,Goma,t8tjGKVhkl3,1,,blank_reconciled
+2026-12-17,217,3,Nord-Kivu,Kalunguta,XoJ3dLz68aj,162,3,reported
+2026-12-17,217,3,Nord-Kivu,Katwa,woJBeEpIZdy,796,2,reported
+2026-12-17,217,3,Nord-Kivu,Kayna,ZLgC2OOesbS,3,,blank_reconciled
+2026-12-17,217,3,Nord-Kivu,Kyondo,amGiV9h9C2I,79,,blank_reconciled
+2026-12-17,217,3,Nord-Kivu,Kibirizi,OKMskHnAdPh,1,,blank_reconciled
+2026-12-17,217,3,Nord-Kivu,Lubero,oTtGHeQSotN,58,,blank_reconciled
+2026-12-17,217,3,Nord-Kivu,Mabalako,svtAZQ9nVl0,197,1,reported
+2026-12-17,217,3,Nord-Kivu,Alimbongo,GLky3WLKZTi,6,,blank_reconciled
+2026-12-17,217,3,Nord-Kivu,Manguredjipa,IyDb5geWMDN,16,,blank_reconciled
+2026-12-17,217,3,Nord-Kivu,Masereka,kQCMPbHKQ93,82,1,reported
+2026-12-17,217,3,Nord-Kivu,Musienene,VooLsNf0dDB,225,,blank_reconciled
+2026-12-17,217,3,Nord-Kivu,Mutwanga,TnjfqDbxtwP,237,,blank_reconciled
+2026-12-17,217,3,Nord-Kivu,Oicha,zOOAshOz4Cz,257,8,reported
+2026-12-17,217,3,Nord-Kivu,Vuhovi,EsZ68sGXB5Y,81,2,reported
+2026-12-17,217,3,Haut-Uélé,Boma Mangbetu,qwBasnNFRFW,57,,blank_reconciled
+2026-12-17,217,3,Haut-Uélé,Dungu,GkqfQB4CBwt,1,,blank_reconciled
+2026-12-17,217,3,Haut-Uélé,Gombari,h1dItcsoHRw,3,,blank_reconciled
+2026-12-17,217,3,Haut-Uélé,Isiro,lW6NlTXqGcv,131,,blank_reconciled
+2026-12-17,217,3,Haut-Uélé,Watsa,mS2mByLHkzL,34,,blank_reconciled
+2026-12-17,217,3,Haut-Uélé,Pawa,ZxQY9szHMx5,164,,blank_reconciled
+2026-12-17,217,3,Haut-Uélé,Rungu,EGoMVOvVUAp,12,,blank_reconciled
+2026-12-17,217,3,Haut-Uélé,Wamba,ET5R8zSN3gm,211,,blank_reconciled
+2026-12-17,217,3,Tshopo,Bafwasende,pLBZiohnxFC,19,,blank_reconciled
+2026-12-17,217,3,Tshopo,Kabondo,Al5GBxzCgMe,33,,blank_reconciled
+2026-12-17,217,3,Tshopo,Lubunga,I9d1F9TGn33,1,,blank_reconciled
+2026-12-17,217,3,Tshopo,Makiso-Kisangani,ZHIrX4z487c,50,,blank_reconciled
+2026-12-17,217,3,Tshopo,Mangobo,wOWB7WbNuSN,11,,blank_reconciled
+2026-12-17,217,3,Tshopo,Tshopo,IMkgSD6FVjc,6,,blank_reconciled
+2026-12-17,217,3,Tshopo,Wanie-Rukula,RowlA1nBHee,1,,blank_reconciled
+2026-12-17,217,3,Sud-Kivu,Miti-Murhesa,cXkCT53xxfk,3,,blank_reconciled
+2026-12-17,217,3,Bas-Uélé,Buta,pggZxV6O3iF,1,,blank_reconciled
+2026-12-17,217,3,Bas-Uélé,Viadana,joxrJQ6anPt,6,,blank_reconciled
+2026-12-17,217,3,Bas-Uélé,Dakwa,,1,,blank_reconciled
+2026-12-17,217,3,Bas-Uélé,Ganga,QU7amTjhWlQ,5,,blank_reconciled
+2026-12-17,217,3,Sud-Ubangi,Bulu,uCYafBxBtO8,2,,blank_reconciled
+2026-12-17,217,3,Nord-Ubangi,Wapinda,CSvyaLZJiEt,7,,blank_reconciled
+2026-12-17,217,3,Nord-Ubangi,Yakoma,Bou7OgEKEp1,4,,blank_reconciled
+2026-12-18,218,2,Ituri,Adja,CLboGR4F3lj,11,,blank_reconciled
+2026-12-18,218,2,Ituri,Aru,v8PqffapuVl,28,,blank_reconciled
+2026-12-18,218,2,Ituri,Ariwara,fM8IqjhdeyL,11,,blank_reconciled
+2026-12-18,218,2,Ituri,Aungba,DFcltLEKLxj,12,,blank_reconciled
+2026-12-18,218,2,Ituri,Bambu,Uc3GqWS8C0w,223,,blank_reconciled
+2026-12-18,218,2,Ituri,Boga,rLadlFjzCh7,2,,blank_reconciled
+2026-12-18,218,2,Ituri,Bunia,GPi6i83o7l6,2294,9,reported
+2026-12-18,218,2,Ituri,Damas,ApdB8z3Wrxt,41,,blank_reconciled
+2026-12-18,218,2,Ituri,Drodro,OIhgsXcZf6x,19,,blank_reconciled
+2026-12-18,218,2,Ituri,Fataki,FDNwbfrJhkA,100,1,reported
+2026-12-18,218,2,Ituri,Gethy,X8zFJ7DJlRD,11,,blank_reconciled
+2026-12-18,218,2,Ituri,Kambala,SkEKQLSulmp,4,,blank_reconciled
+2026-12-18,218,2,Ituri,Kilo,sbyWSsdZ3tj,47,,blank_reconciled
+2026-12-18,218,2,Ituri,Komanda,i2mtQy4nTmD,200,,blank_reconciled
+2026-12-18,218,2,Ituri,Lita,xGWcGHazqtw,393,,blank_reconciled
+2026-12-18,218,2,Ituri,Logo,qqGoQGSp1Dw,14,,blank_reconciled
+2026-12-18,218,2,Ituri,Lolwa,xp3Y1OXHZLj,51,1,reported
+2026-12-18,218,2,Ituri,Mahagi,seNn0NUsKYn,7,,blank_reconciled
+2026-12-18,218,2,Ituri,Mambasa,RjHZChl5gJQ,223,,blank_reconciled
+2026-12-18,218,2,Ituri,Mandima,YpXUkTbtAPA,811,2,reported
+2026-12-18,218,2,Ituri,Mangala,YTZmP8g33YJ,512,1,reported
+2026-12-18,218,2,Ituri,Mongbwalu,nv8tx681Gjd,772,2,reported
+2026-12-18,218,2,Ituri,Nia-Nia,tWlaqwSUheI,351,,blank_reconciled
+2026-12-18,218,2,Ituri,Nizi,TCE5waEW7Fi,951,,blank_reconciled
+2026-12-18,218,2,Ituri,Nyankunde,mGTaa8TFifO,146,,blank_reconciled
+2026-12-18,218,2,Ituri,Rimba,a2aJcbwnjoK,31,,blank_reconciled
+2026-12-18,218,3,Ituri,Rwampara,vPxN2nZnBXK,1347,3,reported
+2026-12-18,218,3,Ituri,Tchomia,rhj4btTd3i0,86,,blank_reconciled
+2026-12-18,218,3,Nord-Kivu,Beni,msg2MyMGhKv,1443,17,reported
+2026-12-18,218,3,Nord-Kivu,Biena,TtaXlLIpy8b,34,,blank_reconciled
+2026-12-18,218,3,Nord-Kivu,Butembo,foR0DRLqtdJ,393,3,reported
+2026-12-18,218,3,Nord-Kivu,Goma,t8tjGKVhkl3,1,,blank_reconciled
+2026-12-18,218,3,Nord-Kivu,Kalunguta,XoJ3dLz68aj,170,8,reported
+2026-12-18,218,3,Nord-Kivu,Katwa,woJBeEpIZdy,797,1,reported
+2026-12-18,218,3,Nord-Kivu,Kayna,ZLgC2OOesbS,3,,blank_reconciled
+2026-12-18,218,3,Nord-Kivu,Kyondo,amGiV9h9C2I,82,3,reported
+2026-12-18,218,3,Nord-Kivu,Kibirizi,OKMskHnAdPh,1,,blank_reconciled
+2026-12-18,218,3,Nord-Kivu,Lubero,oTtGHeQSotN,58,,blank_reconciled
+2026-12-18,218,3,Nord-Kivu,Mabalako,svtAZQ9nVl0,200,3,reported
+2026-12-18,218,3,Nord-Kivu,Alimbongo,GLky3WLKZTi,6,,blank_reconciled
+2026-12-18,218,3,Nord-Kivu,Manguredjipa,IyDb5geWMDN,16,,blank_reconciled
+2026-12-18,218,3,Nord-Kivu,Masereka,kQCMPbHKQ93,83,1,reported
+2026-12-18,218,3,Nord-Kivu,Musienene,VooLsNf0dDB,226,1,reported
+2026-12-18,218,3,Nord-Kivu,Mutwanga,TnjfqDbxtwP,251,14,reported
+2026-12-18,218,3,Nord-Kivu,Oicha,zOOAshOz4Cz,258,1,reported
+2026-12-18,218,3,Nord-Kivu,Vuhovi,EsZ68sGXB5Y,82,1,reported
+2026-12-18,218,3,Haut-Uélé,Boma Mangbetu,qwBasnNFRFW,57,,blank_reconciled
+2026-12-18,218,3,Haut-Uélé,Dungu,GkqfQB4CBwt,1,,blank_reconciled
+2026-12-18,218,3,Haut-Uélé,Gombari,h1dItcsoHRw,3,,blank_reconciled
+2026-12-18,218,3,Haut-Uélé,Isiro,lW6NlTXqGcv,131,,blank_reconciled
+2026-12-18,218,3,Haut-Uélé,Watsa,mS2mByLHkzL,35,1,reported
+2026-12-18,218,3,Haut-Uélé,Pawa,ZxQY9szHMx5,164,,blank_reconciled
+2026-12-18,218,3,Haut-Uélé,Rungu,EGoMVOvVUAp,12,,blank_reconciled
+2026-12-18,218,3,Haut-Uélé,Wamba,ET5R8zSN3gm,211,,blank_reconciled
+2026-12-18,218,3,Tshopo,Bafwasende,pLBZiohnxFC,19,,blank_reconciled
+2026-12-18,218,3,Tshopo,Kabondo,Al5GBxzCgMe,33,,blank_reconciled
+2026-12-18,218,3,Tshopo,Lubunga,I9d1F9TGn33,1,,blank_reconciled
+2026-12-18,218,3,Tshopo,Makiso-Kisangani,ZHIrX4z487c,50,,blank_reconciled
+2026-12-18,218,3,Tshopo,Mangobo,wOWB7WbNuSN,11,,blank_reconciled
+2026-12-18,218,3,Tshopo,Tshopo,IMkgSD6FVjc,6,,blank_reconciled
+2026-12-18,218,3,Tshopo,Wanie-Rukula,RowlA1nBHee,1,,blank_reconciled
+2026-12-18,218,3,Sud-Kivu,Miti-Murhesa,cXkCT53xxfk,3,,blank_reconciled
+2026-12-18,218,3,Bas Uélé,Buta,pggZxV6O3iF,1,,blank_reconciled
+2026-12-18,218,3,Bas Uélé,Viadana,joxrJQ6anPt,6,,blank_reconciled
+2026-12-18,218,3,Bas Uélé,Dakwa,,1,,blank_reconciled
+2026-12-18,218,3,Bas Uélé,Ganga,QU7amTjhWlQ,5,,blank_reconciled
+2026-12-18,218,3,Sud Ubangi,Bulu,uCYafBxBtO8,2,,blank_reconciled
+2026-12-18,218,3,Nord Ubangi,Wapinda,CSvyaLZJiEt,7,,blank_reconciled
+2026-12-18,218,3,Nord Ubangi,Yakoma,Bou7OgEKEp1,4,,blank_reconciled
+2026-12-19,219,2,Ituri,Adja,CLboGR4F3lj,11,,blank_reconciled
+2026-12-19,219,2,Ituri,Aru,v8PqffapuVl,28,,blank_reconciled
+2026-12-19,219,2,Ituri,Ariwara,fM8IqjhdeyL,12,1,reported
+2026-12-19,219,2,Ituri,Aungba,DFcltLEKLxj,12,,blank_reconciled
+2026-12-19,219,2,Ituri,Bambu,Uc3GqWS8C0w,223,,blank_reconciled
+2026-12-19,219,2,Ituri,Boga,rLadlFjzCh7,2,,blank_reconciled
+2026-12-19,219,2,Ituri,Bunia,GPi6i83o7l6,2302,8,reported
+2026-12-19,219,2,Ituri,Damas,ApdB8z3Wrxt,41,,blank_reconciled
+2026-12-19,219,2,Ituri,Drodro,OIhgsXcZf6x,19,,blank_reconciled
+2026-12-19,219,2,Ituri,Fataki,FDNwbfrJhkA,100,,blank_reconciled
+2026-12-19,219,2,Ituri,Gethy,X8zFJ7DJlRD,11,,blank_reconciled
+2026-12-19,219,2,Ituri,Kambala,SkEKQLSulmp,4,,blank_reconciled
+2026-12-19,219,2,Ituri,Kilo,sbyWSsdZ3tj,47,,blank_reconciled
+2026-12-19,219,2,Ituri,Komanda,i2mtQy4nTmD,200,,blank_reconciled
+2026-12-19,219,2,Ituri,Lita,xGWcGHazqtw,393,,blank_reconciled
+2026-12-19,219,2,Ituri,Logo,qqGoQGSp1Dw,14,,blank_reconciled
+2026-12-19,219,2,Ituri,Lolwa,xp3Y1OXHZLj,51,,blank_reconciled
+2026-12-19,219,2,Ituri,Mahagi,seNn0NUsKYn,7,,blank_reconciled
+2026-12-19,219,2,Ituri,Mambasa,RjHZChl5gJQ,230,7,reported
+2026-12-19,219,2,Ituri,Mandima,YpXUkTbtAPA,814,3,reported
+2026-12-19,219,2,Ituri,Mangala,YTZmP8g33YJ,512,0,reported
+2026-12-19,219,2,Ituri,Mongbwalu,nv8tx681Gjd,772,,blank_reconciled
+2026-12-19,219,2,Ituri,Nia-Nia,tWlaqwSUheI,351,,blank_reconciled
+2026-12-19,219,2,Ituri,Nizi,TCE5waEW7Fi,952,1,reported
+2026-12-19,219,2,Ituri,Nyankunde,mGTaa8TFifO,146,,blank_reconciled
+2026-12-19,219,2,Ituri,Rimba,a2aJcbwnjoK,31,,blank_reconciled
+2026-12-19,219,3,Ituri,Rwampara,vPxN2nZnBXK,1352,5,reported
+2026-12-19,219,3,Ituri,Tchomia,rhj4btTd3i0,86,,blank_reconciled
+2026-12-19,219,3,Nord-Kivu,Beni,msg2MyMGhKv,1460,17,reported
+2026-12-19,219,3,Nord-Kivu,Biena,TtaXlLIpy8b,34,,blank_reconciled
+2026-12-19,219,3,Nord-Kivu,Butembo,foR0DRLqtdJ,393,0,reported
+2026-12-19,219,3,Nord-Kivu,Goma,t8tjGKVhkl3,1,,blank_reconciled
+2026-12-19,219,3,Nord-Kivu,Kalunguta,XoJ3dLz68aj,172,2,reported
+2026-12-19,219,3,Nord-Kivu,Katwa,woJBeEpIZdy,798,1,reported
+2026-12-19,219,3,Nord-Kivu,Kayna,ZLgC2OOesbS,3,,blank_reconciled
+2026-12-19,219,3,Nord-Kivu,Kyondo,amGiV9h9C2I,83,1,reported
+2026-12-19,219,3,Nord-Kivu,Kibirizi,OKMskHnAdPh,1,,blank_reconciled
+2026-12-19,219,3,Nord-Kivu,Lubero,oTtGHeQSotN,58,,blank_reconciled
+2026-12-19,219,3,Nord-Kivu,Mabalako,svtAZQ9nVl0,202,2,reported
+2026-12-19,219,3,Nord-Kivu,Alimbongo,GLky3WLKZTi,6,,blank_reconciled
+2026-12-19,219,3,Nord-Kivu,Manguredjipa,IyDb5geWMDN,16,,blank_reconciled
+2026-12-19,219,3,Nord-Kivu,Masereka,kQCMPbHKQ93,83,,blank_reconciled
+2026-12-19,219,3,Nord-Kivu,Musienene,VooLsNf0dDB,231,5,reported
+2026-12-19,219,3,Nord-Kivu,Mutwanga,TnjfqDbxtwP,262,11,reported
+2026-12-19,219,3,Nord-Kivu,Oicha,zOOAshOz4Cz,263,5,reported
+2026-12-19,219,3,Nord-Kivu,Vuhovi,EsZ68sGXB5Y,84,2,reported
+2026-12-19,219,3,Haut-Uélé,Boma Mangbetu,qwBasnNFRFW,57,,blank_reconciled
+2026-12-19,219,3,Haut-Uélé,Dungu,GkqfQB4CBwt,1,,blank_reconciled
+2026-12-19,219,3,Haut-Uélé,Gombari,h1dItcsoHRw,3,,blank_reconciled
+2026-12-19,219,3,Haut-Uélé,Isiro,lW6NlTXqGcv,131,,blank_reconciled
+2026-12-19,219,3,Haut-Uélé,Watsa,mS2mByLHkzL,35,,blank_reconciled
+2026-12-19,219,3,Haut-Uélé,Pawa,ZxQY9szHMx5,164,,blank_reconciled
+2026-12-19,219,3,Haut-Uélé,Rungu,EGoMVOvVUAp,12,,blank_reconciled
+2026-12-19,219,3,Haut-Uélé,Wamba,ET5R8zSN3gm,211,,blank_reconciled
+2026-12-19,219,3,Tshopo,Bafwasende,pLBZiohnxFC,19,,blank_reconciled
+2026-12-19,219,3,Tshopo,Kabondo,Al5GBxzCgMe,33,,blank_reconciled
+2026-12-19,219,3,Tshopo,Lubunga,I9d1F9TGn33,1,,blank_reconciled
+2026-12-19,219,3,Tshopo,Makiso-Kisangani,ZHIrX4z487c,50,,blank_reconciled
+2026-12-19,219,3,Tshopo,Mangobo,wOWB7WbNuSN,11,,blank_reconciled
+2026-12-19,219,3,Tshopo,Tshopo,IMkgSD6FVjc,6,,blank_reconciled
+2026-12-19,219,3,Tshopo,Wanie-Rukula,RowlA1nBHee,1,,blank_reconciled
+2026-12-19,219,3,Sud-Kivu,Miti-Murhesa,cXkCT53xxfk,3,,blank_reconciled
+2026-12-19,219,3,Bas Uélé,Buta,pggZxV6O3iF,1,,blank_reconciled
+2026-12-19,219,3,Bas Uélé,Viadana,joxrJQ6anPt,6,,blank_reconciled
+2026-12-19,219,3,Bas Uélé,Dakwa,,1,,blank_reconciled
+2026-12-19,219,3,Bas Uélé,Ganga,QU7amTjhWlQ,5,,blank_reconciled
+2026-12-19,219,3,Sud Ubangi,Bulu,uCYafBxBtO8,2,,blank_reconciled
+2026-12-19,219,3,Nord Ubangi,Wapinda,CSvyaLZJiEt,7,,blank_reconciled
+2026-12-19,219,3,Nord Ubangi,Yakoma,Bou7OgEKEp1,4,,blank_reconciled
