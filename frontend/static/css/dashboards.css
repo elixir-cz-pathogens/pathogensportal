@@ -1827,7 +1827,13 @@
 .pp-isin-tiles .pp-stat__value { font-size: 1.75rem; }
 .pp-isin-tiles .pp-stat__note { margin: 0; }
 
-.pp-isin-age { margin: 4px 0 8px; }
+/* Let long age-group annotations wrap before they push the bars and
+   counts off the screen on narrow dashboards. */
+.pp-isin-age {
+  margin: 4px 0 8px;
+  grid-template-columns: fit-content(45%) minmax(0, 1fr) max-content;
+}
+.pp-isin-age .pp-gen-bar__label { min-width: 0; overflow-wrap: anywhere; }
 
 /* Ranked rows: name, bar in two segments, value. The name column is wide
    enough for the longest diagnosis name and wraps instead of pushing the bar. */
