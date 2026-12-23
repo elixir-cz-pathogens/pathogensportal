@@ -6,7 +6,7 @@ weight: 50
 ---
 
 {{< faq q="Je Pathogen Portal CZ úředním zdrojem dat?" >}}
-Ne. Portál přebírá a zpracovává otevřená data veřejných institucí. Pro rozhodování v ochraně
+Ne. Portál zpracovává veřejně dostupná data a bibliografické záznamy. Podmínky dalšího využití najdete u jednotlivých zdrojů v [katalogu](/about/data/). Pro rozhodování v ochraně
 veřejného zdraví jsou závazné údaje a stanoviska MZČR, SZÚ, ÚZIS a krajských hygienických stanic.
 {{< /faq >}}
 

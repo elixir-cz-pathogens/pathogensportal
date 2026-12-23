@@ -3,7 +3,7 @@
      If a feed has not shipped yet, omit only that comparison. */}}
 {{- $part := .Get "part" -}}
 {{- $en := eq .Site.Language.Lang "en" -}}
-{{- if not (in (slice "tbe" "gastro" "flu" "sweden" "papers") $part) }}{{ errorf "Unknown European panel %q" $part }}{{ end -}}
+{{- if not (in (slice "tbe" "gastro" "gastro-link" "flu" "sweden" "papers") $part) }}{{ errorf "Unknown European panel %q" $part }}{{ end -}}
 {{- $charts := slice -}}
 {{- range slice (.Get "src") (.Get "other") -}}
   {{- with . -}}
@@ -12,17 +12,34 @@
     {{- if os.FileExists $path }}{{ $charts = $charts | append (os.ReadFile $path | transform.Unmarshal) }}{{ end -}}
   {{- end -}}
 {{- end -}}
+{{- $gastroTitle := "" -}}
+{{- $gastroLink := "" -}}
+{{- if and $charts (in (slice "gastro" "gastro-link") $part) -}}
+  {{- $cs := "salmonelózy a shigelózy" -}}
+  {{- $acc := "salmonelózu a shigelózu" -}}
+  {{- $diseases := "salmonellosis and shigellosis" -}}
+  {{- if eq (len $charts) 1 -}}
+    {{- $a02 := eq (index $charts 0).code "A02" -}}
+    {{- $cs = cond $a02 "salmonelózy" "shigelózy" -}}
+    {{- $acc = cond $a02 "salmonelózu" "shigelózu" -}}
+    {{- $diseases = cond $a02 "salmonellosis" "shigellosis" -}}
+  {{- end -}}
+  {{- $gastroTitle = cond $en (printf "Which months have the most recorded cases of %s?" $diseases) (printf "Na které měsíce připadá nejvíce případů %s?" $cs) -}}
+  {{- $gastroLink = cond $en (printf "See the monthly comparison for %s." $diseases) (printf "Prohlédněte si také měsíční přehled pro %s." $acc) -}}
+{{- end -}}
 {{- $checks := dict -}}
 {{- $path := "static/data/charts/last_checked.json" -}}
 {{- if os.FileExists $path }}{{ $checks = (os.ReadFile $path | transform.Unmarshal).charts }}{{ end -}}
-{{- if or $charts (eq $part "papers") }}
+{{- if eq $part "gastro-link" }}
+  {{ with $gastroLink }}<p><a href="{{ "dashboards/infectious-diseases-gastro/#europe-gastro" | relLangURL }}">{{ . }}</a></p>{{ end }}
+{{- else if or $charts (eq $part "papers") }}
 <section class="pp-card pp-eu" id="europe-{{ $part }}" data-eu="{{ $part }}" lang="{{ .Site.Language.Lang }}" aria-labelledby="europe-{{ $part }}-title">
   <header class="eu-heading">
     <div>
       <span class="eu-kicker">{{ cond (eq $part "papers") (cond $en "Czech research" "Česká pracoviště") (cond $en "European context" "Evropské souvislosti") }}</span>
       <h3 id="europe-{{ $part }}-title">{{ index (dict
         "tbe" (cond $en "What share of tick-borne encephalitis cases falls in autumn?" "Jaký podíl případů klíšťové encefalitidy připadá na podzim?")
-        "gastro" (cond $en "When are intestinal infections recorded?" "Kdy se hlásí nejvíc střevních infekcí?")
+        "gastro" $gastroTitle
         "flu" (cond $en "Influenza in Czechia and its neighbours" "Chřipka v Česku a sousedních zemích")
         "sweden" (cond $en "Respiratory viruses in Swedish wastewater" "Respirační viry v odpadních vodách ve Švédsku")
         "papers" (cond $en "Tick-borne encephalitis in the literature" "Výzkum klíšťové encefalitidy")) $part }}</h3>
@@ -47,8 +64,8 @@
   {{ end }}
   {{ if eq $part "papers" }}
     <p class="eu-search">
-      <a href="https://pubmed.ncbi.nlm.nih.gov/?term=%22tick-borne%20encephalitis%22%5Btiab%5D%20AND%20%28%22Czech%20Republic%22%5Bad%5D%20OR%20Czechia%5Bad%5D%29&amp;sort=date">{{ cond $en "Search all years in PubMed" "Vyhledat v PubMed za všechny roky" }} ↗</a>
-      <span>{{ cond $en "Title or abstract, Czech affiliation, most recently indexed first." "Hledá v názvu i abstraktu u článků s českou afiliací. Nejnověji přidané záznamy jsou nahoře." }}</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/?term=%22tick-borne%20encephalitis%22%5Btiab%5D%20AND%20%28%22Czech%20Republic%22%5Bad%5D%20OR%20Czechia%5Bad%5D%29&amp;sort=date">{{ cond $en "Search all years in PubMed" "Vyhledat v databázi PubMed bez omezení roku vydání" }} ↗</a>
+      <span>{{ cond $en "PubMed searches for “tick-borne encephalitis” in titles, abstracts and author keywords. Results include a Czech affiliation and are sorted by the date the record was added, most recent first." "PubMed hledá výraz „tick-borne encephalitis“ v názvu, abstraktu nebo autorských klíčových slovech. Zobrazí publikace s českou afiliací. Nahoře najdete záznamy přidané do databáze jako poslední." }}</span>
     </p>
   {{ end }}
 </section>

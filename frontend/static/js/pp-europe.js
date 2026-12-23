@@ -9,6 +9,14 @@
   const number = new Intl.NumberFormat(locale);
   const decimal = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const percent = n => decimal.format(n) + t('%', ' %');
+  // Match the static counts in europe/ratio.html, including Czech z/ze.
+  function ratio(count, total) {
+    const whole = number.format(total);
+    if (en) return number.format(count) + ' / ' + whole;
+    const first = whole.match(/^[0-9]+/)[0];
+    const ze = /^([23467]|1[23467]|[23467][0-9]|[123467][0-9]{2})$/.test(first);
+    return number.format(count) + (ze ? ' ze ' : ' z ') + whole;
+  }
   const sum = row => row.reduce((a, b) => a + b, 0);
   const option = select => select.options[select.selectedIndex].text;
   const element = (tag, text, cls) => {
@@ -63,8 +71,8 @@
       const box = panel.querySelector('[data-eu-share="' + key + '"]');
       return { key, box, name: box.querySelector('.eu-label').textContent.trim() };
     });
-    const monthName = new Intl.DateTimeFormat(locale, { month: 'long', timeZone: 'UTC' });
-    const months = rows.map((row, i) => monthName.format(Date.UTC(2020, i, 1)));
+    const months = rows.map(row => row.cells[0].textContent);
+    const missing = panel.querySelector('[data-eu-missing]');
     let chosen;
 
     function select(i) {
@@ -78,6 +86,11 @@
       const allYears = panel.querySelector('[data-eu-all]');
       if (allYears) allYears.hidden = selected !== 'all';
       panel.querySelector('[data-eu-period]').textContent = option(period);
+      if (missing) {
+        const dates = d.no_report.filter(m => selected === 'all' || m.slice(0, 4) === selected);
+        missing.parentElement.hidden = dates.length === 0;
+        missing.textContent = dates.map(m => months[Number(m.slice(5)) - 1] + ' ' + m.slice(0, 4)).join(', ');
+      }
       for (const s of series) {
         const values = d[s.key].filter((_, j) => selected === 'all' || d.years[j] === Number(selected));
         s.counts = rows.map((_, i) => sum(values.map(y => y[i])));
@@ -85,8 +98,7 @@
         s.shares = s.counts.map(n => 100 * n / s.total);
         const autumn = sum(s.counts.slice(8, 11));
         s.box.querySelector('b').textContent = percent(100 * autumn / s.total);
-        s.box.querySelector('[data-eu-count]').textContent =
-          number.format(autumn) + ' / ' + number.format(s.total);
+        s.box.querySelector('[data-eu-count]').textContent = ratio(autumn, s.total);
       }
       const top = Math.ceil(Math.max(...series.flatMap(s => s.shares)) / 5) * 5;
       bars.replaceChildren();
@@ -105,8 +117,8 @@
           columns.append(bar);
         });
         button.dataset.readout = texts.join(' · ');
-        button.setAttribute('aria-label', row.cells[0].textContent + ' · ' + button.dataset.readout);
-        button.append(columns, element('span', row.cells[0].textContent));
+        button.setAttribute('aria-label', button.dataset.readout);
+        button.append(columns, element('span', months[i], 'eu-month'));
         button.addEventListener('click', () => select(i));
         button.addEventListener('focus', () => select(i));
         button.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') select(i); });
@@ -120,7 +132,7 @@
         bars.append(button);
       });
       // One shared scale, always starting at zero.
-      bars.dataset.scale = top + '%';
+      bars.dataset.scale = top + t('%', ' %');
       select(chosen ?? series[0].counts.indexOf(Math.max(...series[0].counts)));
     }
     period.addEventListener('change', draw);
@@ -149,12 +161,22 @@
       for (const row of table.rows) {
         for (const cell of row.cells) cell.classList.toggle('eu-chosen', cell.cellIndex === i + 1);
       }
-      const cell = table.rows[0].cells[i + 1];
-      const margin = table.rows[0].cells[0].offsetWidth;
+      revealColumn();
+    }
+    function revealColumn() {
+      const row = table.rows[0];
+      const cell = row.cells[Number(date.value) + 1];
+      const margin = row.cells[0].offsetWidth;
       const x = cell.offsetLeft - scroll.scrollLeft;
       if (x < margin || x + cell.offsetWidth > scroll.clientWidth) {
         scroll.scrollLeft = cell.offsetLeft - (scroll.clientWidth + margin - cell.offsetWidth) / 2;
       }
+    }
+    // A web font or a viewport change can move the selected column off screen.
+    if (typeof ResizeObserver === 'function') {
+      const observer = new ResizeObserver(revealColumn);
+      observer.observe(table);
+      observer.observe(scroll);
     }
     date.addEventListener('change', update);
     if (virus) virus.addEventListener('change', update);
@@ -179,7 +201,7 @@
         const item = element('div');
         const valid = cell !== 'conflict' && cell[0] != null;
         const result = valid ? percent(cell[0]) : cell === 'conflict' ? '!' : '·';
-        const count = valid ? number.format(cell[1]) + ' / ' + number.format(cell[2]) : row.cells[i + 1].title;
+        const count = row.cells[i + 1].title;
         item.append(element('span', country), element('b', result), element('span', count));
         totals.append(item);
       }
@@ -198,6 +220,7 @@
 
   function sweden(panel, d) {
     const totals = panel.querySelector('.eu-water-summary');
+    const dates = panel.querySelector('[data-eu-date]').options;
     const labels = {};
     for (const span of panel.querySelectorAll('[data-label]')) labels[span.dataset.label] = span.textContent;
     const rows = [...panel.querySelectorAll('.eu-se tbody tr')];
@@ -211,17 +234,18 @@
           cell.dataset.result = value;
           cell.textContent = value;
           cell.setAttribute('aria-label', labels[value]);
-          cell.title = d.sites[r] + ' · ' + d.dates[j] + ' · ' + labels[value];
+          cell.title = d.sites[r] + ' · ' + dates[j].text + ' · ' + labels[value];
         }));
       }
       const count = key => d.results[current].filter(row => row[i] === key).length;
       const valid = count('+') + count('-');
       const detail = [
-        label, option(virus), labels['.'] + ' ' + count('.'), labels.x + ' ' + count('x')
+        label, option(virus), t('Sites without a record', 'Místa bez záznamu') + ' ' + count('.'),
+        t('Invalid samples', 'Neplatné vzorky') + ' ' + count('x')
       ];
-      totals.replaceChildren(element('b', valid ? count('+') + ' / ' + valid : '—'),
-        element('span', valid ? t('detections / valid samples', 'záchyty / platné vzorky') :
-          t('No valid samples', 'Žádné platné vzorky')),
+      totals.replaceChildren(
+        element('span', valid ? t('Positive samples', 'Pozitivní vzorky') : t('No valid samples', 'Žádné platné vzorky')),
+        element('b', valid ? ratio(count('+'), valid) : '—'),
         element('span', detail.join(' · ')));
     });
     totals.hidden = false;

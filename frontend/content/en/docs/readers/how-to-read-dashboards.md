@@ -1,7 +1,7 @@
 ---
 title: "How to read dashboards"
 translationKey: docs-read-dashboards
-description: "Update date, data origin, absolute counts and rates, the table under a chart and the icons on cards."
+description: "Update date, data origin, counts, shares and rates, the table under a chart and the icons on cards."
 weight: 10
 ---
 
@@ -19,10 +19,7 @@ Every dashboard states how current its data are. Depending on the data, it shows
 The date is always read from the data file itself, not from when the page was last edited.
 
 {{% if-data file="last_checked.json" %}}
-Next to it there may be **Source last checked: 26 Nov 2026**. It says when the portal last asked
-the data source and found nothing newer than the dashboard shows. It does not change the date of
-the data: an annual file stays the same all year, even though the portal asks for it every day.
-When the source cannot be reached, the check date does not move.
+Some charts also show **Source last checked**, the date when the portal last checked successfully for new data. A failed check leaves the date unchanged. For charts with multiple sources, we show the earliest of their most recent successful checks. The check date can change even if the values stay the same.
 {{% /if-data %}}
 
 Processing can run today and still contain data for an older period. For example, the open ISIN
@@ -35,16 +32,15 @@ page evaluates December 2025 even though the "Updated" date is more recent. How 
 Every dashboard carries a badge with the origin of its data: **Public source**, **Own analysis** or
 **AI-assisted**. The badges are explained on the [About](/en/about/#where-the-data-comes-from) page.
 
-## Absolute counts and rates per population
+## Counts, shares and rates per population
 
-The note under every chart says whether it shows **absolute counts** or a **rate per 100,000
-population** (incidence). To compare regions or periods with populations of different size, use
-the rates; absolute counts mostly reflect the size of the population. More on reading the data is
+Check what each chart measures. Alongside **case counts** and **rates per 100,000 people**, some charts show **shares**. Seasonal comparisons show the share of cases in each month. The influenza table shows the share of positive tests in participating practices.
+Use rates to compare regions or periods with different population sizes. Counts depend heavily on population size. More on reading the data is
 on the page [Interpreting the data](/en/docs/readers/interpreting-the-data/).
 
 ## Table and exact values
 
-The **Table** button under a chart shows the values the chart is drawn from. Hover over a point or
+Where available, the **Table** button shows exact values. For seasonal comparisons, expand the monthly counts and shares below the chart. The influenza and wastewater panels show results in a table. Hover over a point or
 a region with the mouse, or tap it on a phone, to see its exact value. The downloadable data files
 are described on the page [Downloads and licences](/en/docs/readers/downloads-and-licences/).
 

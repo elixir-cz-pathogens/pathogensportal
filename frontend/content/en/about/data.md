@@ -10,8 +10,7 @@ layout: about_navbar
 outputs: ["html", "sources"]
 ---
 
-The portal does not collect primary data. It takes **open data from public institutions** and
-only processes them. This page summarises the sources used, their licences, how often they are
+The portal does not collect primary data. It processes **publicly available data and bibliographic records**. For some sources it provides links only. This page summarises the sources used, their licences, how often they are
 updated and their **known limitations**.
 
 The original source is always authoritative. If a value on the portal differs from the source,

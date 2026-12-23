@@ -99,6 +99,7 @@
 .eu-label i { display: inline-block; width: .68rem; height: .68rem; border-radius: 2px; margin-right: .4rem; }
 .eu-cz, [data-eu-share="cz"] i { background: var(--pp-series-1); }
 .eu-chfl, [data-eu-share="chfl"] i { background: var(--pp-series-2); }
+[data-eu-plot] { container-type: inline-size; }
 .eu-bars {
   position: relative;
   display: grid;
@@ -111,6 +112,7 @@
 .eu-bars::before { content: attr(data-scale); top: -.35rem; }
 .eu-bars::after { content: "0"; bottom: 1.3rem; }
 .eu-bars button {
+  min-width: 0;
   color: inherit;
   background: transparent;
   cursor: pointer;
@@ -118,6 +120,18 @@
   border: 0;
   font: inherit;
   border-radius: .3rem;
+}
+.eu-month { display: block; white-space: nowrap; }
+@container (max-width: 56rem) {
+  .eu-month {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-align: right;
+    margin: 0 auto;
+    height: 5.7em;
+    font-size: .75rem;
+  }
+  .eu-bars::after { bottom: 4.65rem; }
 }
 .eu-bars .eu-autumn { background: var(--eu-amber); }
 .eu-bars button[aria-pressed="true"], .eu-bars button:hover {
@@ -196,8 +210,9 @@
 .pp-eu .eu-conflict, .pp-eu [data-result="x"] { color: #6a3503; background: #ffe3b5; font-weight: 700; }
 .eu-research { display: grid; grid-template-columns: 2fr 3fr; gap: 2.5rem; margin-top: 1.5rem; }
 .eu-research h4 { font-size: 1rem; font-weight: 600; margin: 0 0 .8rem; }
-.eu-stat { align-items: flex-start; justify-content: space-evenly; }
-.eu-stat a { display: flex; flex-direction: column; font-size: .85rem; }
+.eu-stat { align-items: baseline; justify-content: space-evenly; }
+.eu-stat a { font-size: .85rem; }
+.eu-stat a span { display: block; }
 .eu-stat b { color: inherit; }
 .eu-papers { list-style: none; padding: 0; margin: 0; }
 .eu-papers li { line-height: 1.35; }
@@ -220,9 +235,7 @@
   .eu-summary [data-eu-count] { margin-inline-start: 0; }
   .eu-totals { display: grid; grid-template-columns: repeat(3, 1fr); }
   .eu-totals span { font-size: .76rem; }
-  .eu-bars { margin-left: 1.6rem; font-size: .64rem; }
-  .eu-bars::after { bottom: 1.1rem; }
-  .eu-bars button > span:last-child { letter-spacing: -.05em; }
+  .eu-bars { margin-left: 2rem; }
   .eu-control select { font-size: 1rem; }
   .eu-selects { gap: .6rem; }
   .eu-se th:first-child { max-width: 7rem; white-space: normal; font-size: .7rem; }

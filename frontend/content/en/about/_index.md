@@ -9,7 +9,7 @@ menu:
     weight: 1
 layout: about_navbar
 ---
-**Pathogen Portal CZ** brings together in one place data on the occurrence of infectious diseases in the Czech Republic: reported cases, laboratory test results and genetic analyses of pathogens, and it links to wastewater monitoring. It serves researchers, public health professionals and the public.
+**Pathogen Portal CZ** brings together reported cases of infectious diseases in Czechia, laboratory results and genetic analyses of pathogens. It also offers selected European comparisons. For wastewater, the portal links to the SZÚ map and displays weekly results from Sweden. It serves researchers, public health professionals and the public.
 
 ## What you will find here
 

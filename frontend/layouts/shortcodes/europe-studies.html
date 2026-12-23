@@ -1,13 +1,13 @@
 {{/* Fixed study periods from the cited BioStudies records. No sample data. */}}
 {{- $en := eq .Site.Language.Lang "en" -}}
 {{- $studies := slice
-  (dict "label" (cond $en "Dead captive birds" "Uhynulí ptáci v zajetí") "author" "van den Brand" "id" "S-BSST1505" "start" 2016)
-  (dict "label" (cond $en "Live wild birds" "Živí volně žijící ptáci") "author" "van der Jeugd" "id" "S-BSST1522" "start" 2016)
-  (dict "label" (cond $en "Dead wild birds" "Uhynulí volně žijící ptáci") "author" "van den Brand" "id" "S-BSST1523" "start" 2016)
-  (dict "label" (cond $en "Mosquitoes" "Komáři") "author" "Münger" "id" "S-BSST1868" "start" 2020) -}}
+  (dict "label" (cond $en "Dead captive birds" "Uhynulí ptáci chovaní v zajetí") "author" "van den Brand" "id" "S-BSST1505" "start" 2016)
+  (dict "label" (cond $en "Live wild birds" "Volně žijící ptáci – živí") "author" "van der Jeugd" "id" "S-BSST1522" "start" 2016)
+  (dict "label" (cond $en "Dead wild birds" "Volně žijící ptáci – uhynulí") "author" "van den Brand" "id" "S-BSST1523" "start" 2016)
+  (dict "label" (cond $en "Mosquitoes at bird ringing sites" "Komáři z míst, kde se kroužkují ptáci") "author" "Münger" "id" "S-BSST1868" "start" 2020) -}}
 <details class="pp-card pp-eu eu-studies" id="europe-studies">
-  <summary>{{ cond $en "One Health in the Netherlands · Four studies of birds and mosquitoes" "Jedno zdraví v Nizozemsku · Čtyři studie ptáků a komárů" }}</summary>
-  <p>{{ cond $en "The bars show when each Dutch study took place. They describe the study periods only. Open a record for the investigators and methods." "Pruhy ukazují, kdy jednotlivé nizozemské studie probíhaly. Údaje o autorech a metodách najdete v záznamech studií." }}</p>
+  <summary>{{ cond $en "One Health in the Netherlands · Four studies of arboviruses in birds and mosquitoes" "One Health v Nizozemsku · Čtyři studie o výskytu arbovirů u ptáků a komárů" }}</summary>
+  <p>{{ cond $en "One Health recognises that human, animal and plant health are linked to the environment. All four studies tracked Usutu virus and three also tracked West Nile virus. The bars show when each study took place. See the BioStudies records for the researchers and their methods." "Přístup One Health vychází z toho, že zdraví lidí, zvířat a rostlin souvisí se stavem životního prostředí. Ve všech čtyřech studiích vědci sledovali virus Usutu, ve třech také virus západonilské horečky. Pruhy ukazují, kdy studie probíhaly. Údaje o autorech a metodách najdete v databázi BioStudies." }}</p>
   {{ range $studies }}
     <div class="eu-study">
       <span>{{ .label }}<small>{{ .author }} et al.</small></span>
@@ -15,5 +15,5 @@
       <a href="https://www.ebi.ac.uk/biostudies/studies/{{ .id }}">{{ .id }}</a>
     </div>
   {{ end }}
-  <p class="eu-credit"><a href="https://www.pathogensportal.nl/arboviruses_in_birds.html">Pathogens Portal Netherlands</a> · RRID:SCR_026710 · BioStudies (CC0) · {{ cond $en "Accessed 23 Dec 2026" "Ověřeno 23. 12. 2026" }}</p>
+  <p class="eu-credit"><a href="https://www.pathogensportal.nl/arboviruses_in_birds.html">Pathogens Portal Netherlands</a> · RRID:SCR_026710 · BioStudies (CC0) · {{ cond $en "Accessed 23 Dec 2026" "Ověřeno 23. 12. 2026" }}</p>
 </details>

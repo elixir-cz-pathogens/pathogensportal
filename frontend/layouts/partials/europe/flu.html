@@ -4,18 +4,29 @@
 {{- $week := cond $en "Week" "Týden" -}}
 {{- $none := cond $en "Incomplete" "Neúplná data" -}}
 {{- $conflict := cond $en "Conflicting results" "Rozporné údaje" -}}
+{{- $labels := slice -}}
+{{- range $w := $d.weeks -}}
+  {{- $number := strings.TrimPrefix "0" (substr $w 6) -}}
+  {{- $labels = $labels | append (cond $en $w (printf "%s. týden %s" $number (substr $w 0 4))) -}}
+{{- end -}}
+{{- $first := index $d.weeks 0 -}}
+{{- $last := index (last 1 $d.weeks) 0 -}}
+{{- $period := printf "%s – %s" (index $labels 0) (index (last 1 $labels) 0) -}}
+{{- if and (not $en) (eq (substr $first 0 4) (substr $last 0 4)) -}}
+  {{- $period = printf "%s.–%s. týden roku %s" (strings.TrimPrefix "0" (substr $first 6)) (strings.TrimPrefix "0" (substr $last 6)) (substr $first 0 4) -}}
+{{- end -}}
 <div class="eu-line eu-intro">
-  <p>{{ cond $en "Share of tests positive for influenza in participating primary care practices, all ages. This sentinel network is separate from the laboratory series above." "Podíl pozitivních testů na chřipku ve vybraných ordinacích praktických lékařů, všechny věkové skupiny. Jde o sentinelovou síť. Laboratorní řada výše vychází z jiného výběru vzorků." }}</p>
+  <p>{{ cond $en "The table shows the share of influenza tests that were positive across all age groups in sentinel primary care practices. Non-sentinel surveillance uses different sampling criteria." "Tabulka ukazuje podíl pozitivních testů na chřipku u pacientů všech věkových skupin. Údaje pocházejí z vybraných ordinací primární péče zapojených do sentinelové surveillance. V nesentinelovém systému se vzorky vybírají jinak." }}</p>
   <label class="eu-control" hidden>{{ $week }}
-    <select data-eu-date>{{ range $i, $w := $d.weeks }}<option value="{{ $i }}" {{ if eq (add $i 1) (len $d.weeks) }}selected{{ end }}>{{ $w }}</option>{{ end }}</select>
+    <select data-eu-date>{{ range $i, $w := $d.weeks }}<option value="{{ $i }}" {{ if eq (add $i 1) (len $d.weeks) }}selected{{ end }}>{{ index $labels $i }}</option>{{ end }}</select>
   </label>
 </div>
 <div class="eu-totals" aria-live="polite" aria-atomic="true" hidden></div>
-<p class="eu-period">{{ index $d.weeks 0 }} – {{ index (last 1 $d.weeks) 0 }} · {{ cond $en "Positive tests (%)" "Pozitivní testy (%)" }}</p>
+<p class="eu-period">{{ $period }} · {{ cond $en "Positive tests (%)" "Podíl pozitivních testů (%)" }}</p>
 <div class="eu-scroll" tabindex="0" role="region" aria-label="{{ cond $en "Weekly influenza positivity" "Podíl pozitivních testů podle týdnů" }}">
   <table data-no-datatable class="eu-matrix eu-flu">
     <thead><tr><th scope="col">{{ $week }}</th>
-      {{ range $i, $w := $d.weeks }}<th scope="col" title="{{ $w }}">{{ substr $w 6 }}</th>{{ end }}
+      {{ range $i, $w := $d.weeks }}<th scope="col" title="{{ index $labels $i }}" aria-label="{{ index $labels $i }}">{{ if $en }}{{ substr $w 6 }}{{ else }}{{ strings.TrimPrefix "0" (substr $w 6) }}.{{ end }}</th>{{ end }}
     </tr></thead>
     <tbody>
       {{ range $i, $c := slice "CZ" "DE" "AT" "PL" "SK" }}
@@ -24,10 +35,16 @@
           {{ if not (reflect.IsSlice .) }}
             <td class="eu-conflict" title="{{ $conflict }}"><span aria-hidden="true">!</span><span class="visually-hidden">{{ $conflict }}</span></td>
           {{ else if eq (index . 0) nil }}
-            <td class="eu-missing" title="{{ $none }}{{ if ne (index . 2) nil }} · {{ index . 2 }} {{ cond $en "tests" "testů" }}{{ end }}"><span aria-hidden="true">·</span><span class="visually-hidden">{{ $none }}{{ if ne (index . 2) nil }} · {{ index . 2 }} {{ cond $en "tests" "testů" }}{{ end }}</span></td>
+            {{ $detail := $none }}
+            {{ if ne (index . 2) nil }}
+              {{ $tests := lang.FormatNumber 0 (index . 2) }}
+              {{ $detail = printf "%s · %s" $none (cond $en (printf "%s tests" $tests) (printf "Počet testů %s" $tests)) }}
+            {{ end }}
+            <td class="eu-missing" title="{{ $detail }}"><span aria-hidden="true">·</span><span class="visually-hidden">{{ $detail }}</span></td>
           {{ else }}
             {{ $p := printf "%.1f" (float (index . 0)) }}
-            <td data-bin="{{ math.Min 5 (math.Floor (div (float (index . 0)) 5.0)) }}" title="{{ index . 1 }} / {{ index . 2 }}">{{ cond $en $p (replace $p "." ",") }}<span class="visually-hidden">% · {{ index . 1 }} / {{ index . 2 }}</span></td>
+            {{ $counts := partial "europe/ratio.html" (dict "en" $en "count" (index . 1) "total" (index . 2)) }}
+            <td data-bin="{{ math.Min 5 (math.Floor (div (float (index . 0)) 5.0)) }}" title="{{ $counts }}">{{ cond $en $p (replace $p "." ",") }}<span class="visually-hidden">{{ cond $en "% · " " % · Pozitivních testů " }}{{ $counts }}</span></td>
           {{ end }}
         {{ end }}</tr>
       {{ end }}
@@ -35,9 +52,9 @@
   </table>
 </div>
 <div class="eu-key">
-  <span>0% <i class="eu-gradient" aria-hidden="true"></i> ≥25%</span>
+  <span>{{ cond $en "0%" "0 %" }} <i class="eu-gradient" aria-hidden="true"></i> {{ cond $en "≥25%" "25 % a více" }}</span>
   <span><b class="eu-missing">·</b> {{ $none }}</span>
   <span><b class="eu-conflict">!</b> {{ $conflict }}</span>
 </div>
-<p class="eu-note">{{ cond $en "Counts show positive tests out of all tests. Sampling and test volumes differ between countries. These percentages describe those tested in the network, so they cannot be used to rank countries by infection risk." "Zlomky udávají počet pozitivních testů z celkového počtu testů. Výběr pacientů i počty testů se v jednotlivých zemích liší. Podíly se týkají testovaných v síti a nelze podle nich řadit země podle rizika nákazy." }}</p>
-<p class="eu-credit"><a href="https://erviss.org/">ERVISS</a> · ECDC / WHO Europe · {{ cond $en "Pathogen Portal CZ selected the countries and weeks, removed identical records and withheld conflicting results." "Pathogen Portal CZ vybral země a týdny, odstranil shodné záznamy a vynechal rozporné výsledky." }}<br><span lang="en">{{ (index $d.meta.sources 0).citation }}</span></p>
+<p class="eu-note">{{ cond $en "Counts show positive tests out of all tests. Sampling and test volumes differ between countries. These percentages describe those tested in the network, so they cannot be used to rank countries by infection risk." "U každé země uvádíme, kolik testů z celkového počtu bylo pozitivních. Výběr pacientů i počty testů se mezi zeměmi liší. Z těchto výsledků proto nelze určit, ve které zemi je riziko nákazy vyšší." }}</p>
+<p class="eu-credit"><a href="https://erviss.org/">ERVISS</a> · ECDC / WHO Europe · {{ cond $en "Pathogen Portal CZ selected the countries and weeks, counted identical records once and marked conflicting results with an exclamation mark." "Pathogen Portal CZ vybral země a týdny. Shodné záznamy započítal jen jednou. Místo rozporných výsledků zobrazuje vykřičník." }}<br><span lang="en">{{ (index $d.meta.sources 0).citation }}</span></p>

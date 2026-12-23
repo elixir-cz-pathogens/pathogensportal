@@ -6,7 +6,7 @@ weight: 50
 ---
 
 {{< faq q="Is Pathogen Portal CZ an official source of data?" >}}
-No. The portal takes over and processes open data from public institutions. For public health
+No. The portal processes publicly available data and bibliographic records. The [source catalogue](/en/about/data/) lists the terms of reuse for each source. For public health
 decisions, the data and statements of the Ministry of Health, SZÚ, ÚZIS and the regional public
 health authorities are authoritative.
 {{< /faq >}}

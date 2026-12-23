@@ -1,0 +1,10 @@
+{{/* Spoken Czech uses z/ze according to the first group of the denominator.
+     Keep this in sync with ratio() in pp-europe.js. */}}
+{{- $total := lang.FormatNumber 0 .total -}}
+{{- $join := " / " -}}
+{{- if not .en -}}
+  {{- $first := index (findRE "^[0-9]+" $total) 0 -}}
+  {{- $ze := findRE "^([23467]|1[23467]|[23467][0-9]|[123467][0-9]{2})$" $first -}}
+  {{- $join = cond (gt (len $ze) 0) " ze " " z " -}}
+{{- end -}}
+{{- return (printf "%s%s%s" (lang.FormatNumber 0 .count) $join $total) -}}

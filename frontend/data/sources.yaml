@@ -327,7 +327,7 @@
 
 - id: szu-wastewater
   link_only: true
-  name: {cs: "Česká mapa sledování odpadních vod", en: "Czech wastewater surveillance map"}
+  name: {cs: "Mapa koncentrace SARS-CoV-2 v odpadních vodách v Česku", en: "Map of SARS-CoV-2 concentrations in Czech wastewater"}
   publisher: {cs: "Státní zdravotní ústav", en: "National Institute of Public Health (SZÚ)"}
   url: "https://arcg.is/PyKSy1"
   spatial:
@@ -552,7 +552,7 @@
 
 - id: ecdc-sentinel
   chart: europe_flu
-  name: {cs: "Chřipka ve vybraných ordinacích v pěti zemích", en: "Sentinel influenza testing across five countries"}
+  name: {cs: "Sentinelová surveillance chřipky v pěti zemích", en: "Sentinel influenza testing across five countries"}
   publisher: "ECDC / WHO Europe"
   url: "https://erviss.org/"
   download: "https://raw.githubusercontent.com/EU-ECDC/Respiratory_viruses_weekly_data/main/data/sentinelTestsDetectionsPositivity.csv"
@@ -590,7 +590,7 @@
   coverage: {cs: "Až 15 týdnů po změně metodiky", en: "Up to 15 weeks after the method change"}
   grain: {cs: "odběrné místo, datum a virus", en: "site, sampling date and virus"}
   frequency: {cs: "týdně", en: "weekly"}
-  limits: {cs: "Záchyt ve vzorku neurčuje počet nemocných. Do součtu zahrnujeme pouze platné vzorky.", en: "Only valid samples enter the total. A detection cannot establish the number of people who are ill."}
+  limits: {cs: "Nález genetického materiálu viru ve vzorku nevypovídá o počtu nemocných. Počítáme jen vzorky s pozitivním nebo negativním výsledkem.", en: "Detecting viral genetic material in a sample cannot establish how many people were ill. We count only positive and negative samples."}
   pages: ["/dashboards/wastewater-monitoring"]
 
 - id: europe-pmc
@@ -605,8 +605,8 @@
     verified: "2026-12-23"
   citation: "Europe PMC, EMBL-EBI. Bibliographic metadata for PubMed records. https://europepmc.org/"
   format: "JSON"
-  coverage: {cs: "Tři novější články a přehled za šest uzavřených let", en: "Three recent titles and six full years of records"}
+  coverage: {cs: "Tři nedávné články a přehled za šest předchozích kalendářních let", en: "Three recent titles and six full years of records"}
   grain: {cs: "publikace", en: "publication"}
-  frequency: {cs: "dotaz jednou týdně", en: "checked weekly"}
-  limits: {cs: "Adresa pracoviště autora neurčuje místo studie. U přehledu za šest let prohledáváme i abstrakty.", en: "An affiliation does not establish a study location. The six-year search also covers abstracts."}
+  frequency: {cs: "Portál vyhledává publikace zpravidla jednou týdně.", en: "The portal usually searches for publications once a week."}
+  limits: {cs: "Česká afiliace neznamená, že výzkum probíhal v Česku. V šestiletém přehledu hledáme v názvech i abstraktech, u tří nedávných článků jen v názvech.", en: "An affiliation does not establish a study location. The six-year search also covers abstracts."}
   pages: ["/dashboards/infectious-diseases-vector"]

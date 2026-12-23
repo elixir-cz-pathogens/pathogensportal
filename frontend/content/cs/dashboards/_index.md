@@ -1,4 +1,4 @@
 ---
 title: "Panely"
-description: "Interaktivní přehledy dat ze surveillance patogenů v České republice"
+description: "Interaktivní přehledy o výskytu patogenů v Česku a vybraná evropská srovnání"
 ---

@@ -30,7 +30,7 @@ weight: 15
 | **Quantile** | The value below which a given share of a distribution lies (the median is the 50% quantile). |
 | **Phylogenetic tree** | A diagram of the relatedness of pathogen sequences. It shows how variants evolved and spread. |
 | **Antigenic drift** | Gradual changes in the surface antigens of a virus (in influenza, haemagglutinin and neuraminidase), which is why the vaccine composition is updated every year. |
-| **Wastewater surveillance (WBE)** | Monitoring the genetic material of pathogens in wastewater from treatment plants. An indicator of circulation in the population that does not depend on testing individuals. |
+| **Wastewater-based epidemiology (WBE)** | Wastewater analysis can track health indicators in a population without testing individuals. For example, the Swedish table shows which untreated wastewater samples contained genetic material from the viruses under surveillance. |
 
 ## Data sources and institutions
 

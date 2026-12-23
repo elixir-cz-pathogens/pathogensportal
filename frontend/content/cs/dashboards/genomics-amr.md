@@ -47,6 +47,6 @@ Portál nic nepočítá — jen z výsledků vybírá české izoláty a sčít�
   Úpravy: výběr českých izolátů, zařazení genů do skupin a součty dělá Pathogen Portal.
 </p>
 
-### Jak Norsko zveřejňuje výsledky laboratorních testů
+### Rezistence bakterií k antibiotikům v Norsku
 
-[Atlas NORM na norském portálu](https://www.pathogens.no/dashboards/norm-atlas) ukazuje výsledky laboratorních testů citlivosti na antibiotika. Gen nalezený v genomu může být neaktivní. Obě metody proto odpovídají na různé otázky a jejich výsledky nelze přímo srovnávat.
+Norský [atlas NORM](https://www.pathogens.no/dashboards/norm-atlas) ukazuje, jaký podíl vyšetřených izolátů byl podle laboratorních testů rezistentní k vybranému antibiotiku. Český portál uvádí počty izolátů, u nichž se našly geny rezistence. Samotný nález genu ještě nedokládá rezistenci bakterie. Oba ukazatele proto nelze přímo srovnávat.

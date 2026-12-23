@@ -1,11 +1,11 @@
 {{- $d := .d -}}
 {{- $en := .en -}}
-{{- $date := cond $en "2 Jan 2006" "2. 1. 2006" -}}
-{{- $short := cond $en "2 Jan" "2. 1." -}}
-{{- $labels := dict "+" (cond $en "Detected" "Záchyt") "-" (cond $en "Negative" "Negativní") "x" (cond $en "Invalid" "Neplatný") "." (cond $en "No record" "Bez záznamu") -}}
-{{- $viruses := dict "fluA" (cond $en "Influenza A" "Chřipka A") "fluB" (cond $en "Influenza B" "Chřipka B") "rsv" "RSV" "covid" "SARS-CoV-2" -}}
+{{- $date := cond $en "2 Jan 2006" "2. 1. 2006" -}}
+{{- $short := cond $en "2 Jan" "2. 1." -}}
+{{- $labels := dict "+" (cond $en "Positive sample" "Pozitivní vzorek") "-" (cond $en "Negative sample" "Negativní vzorek") "x" (cond $en "Invalid sample" "Neplatný vzorek") "." (cond $en "No record" "Bez záznamu") -}}
+{{- $viruses := dict "fluA" (cond $en "Influenza A" "Virus chřipky A") "fluB" (cond $en "Influenza B" "Virus chřipky B") "rsv" "RSV" "covid" "SARS-CoV-2" -}}
 <div class="eu-line eu-intro">
-  <p>{{ cond $en "One result per treatment plant and sampling week. A detection shows that the virus was found in the sample. It cannot tell us how many people were ill." "Každý řádek představuje jednu čistírnu odpadních vod. Záchyt ukazuje přítomnost viru ve vzorku. Počet nemocných z něj určit nelze." }}</p>
+  <p>{{ cond $en "Each row represents one sampling site. A positive result means the sample contained genetic material from the virus. It cannot tell us how many people were ill." "Každý řádek odpovídá jednomu odběrnému místu. Pozitivní výsledek znamená, že se ve vzorku našel genetický materiál sledovaného viru. Z výsledku nelze určit, kolik lidí bylo nemocných." }}</p>
   <div class="eu-selects">
     <label class="eu-control" hidden>Virus
       <select data-eu-virus>{{ range slice "fluA" "fluB" "rsv" "covid" }}<option value="{{ . }}">{{ index $viruses . }}</option>{{ end }}</select>
@@ -25,7 +25,7 @@
 <div class="eu-scroll" tabindex="0" role="region" aria-label="{{ cond $en "Results by site and date" "Výsledky podle místa a data" }}">
   <table data-no-datatable class="eu-matrix eu-se">
     <thead><tr><th scope="col">{{ cond $en "Sampling site" "Odběrné místo" }}</th>
-      {{ range $d.dates }}<th scope="col" title="{{ . }}">{{ (time.AsTime .).Format $short }}</th>{{ end }}
+      {{ range $d.dates }}<th scope="col" title="{{ (time.AsTime .).Format $date }}">{{ (time.AsTime .).Format $short }}</th>{{ end }}
     </tr></thead>
     <tbody>{{ range $i, $site := $d.sites }}
       <tr><th scope="row">{{ $site }}</th>
@@ -36,5 +36,5 @@
     {{ end }}</tbody>
   </table>
 </div>
-<p class="eu-note">{{ cond $en "Only valid samples enter the total. The Swedish series starts after the laboratory method changed in week 36 of 2026." "Do součtu vstupují pouze platné vzorky. Švédská řada začíná po změně laboratorní metody ve 36. týdnu roku 2026." }}</p>
+<p class="eu-note">{{ cond $en "RSV stands for respiratory syncytial virus." "Respirační syncytiální virus (RSV) je jedním ze čtyř sledovaných virů." }} {{ cond $en "We count only samples with a positive or negative result. The laboratory method changed in week 36 of 2026. We include results from the following week onwards." "Počítáme jen vzorky s pozitivním nebo negativním výsledkem. Ve Švédsku se ve 36. týdnu roku 2026 změnila laboratorní metoda. Do přehledu zařazujeme výsledky až od následujícího týdne." }}</p>
 <p class="eu-credit">Székely et al. · SLU–SEEC / <a href="https://www.pathogens.se/dashboards/slu-wastewater/">Pathogens Portal Sweden</a> · <a href="https://doi.org/10.17044/scilifelab.14256317">SciLifeLab</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>

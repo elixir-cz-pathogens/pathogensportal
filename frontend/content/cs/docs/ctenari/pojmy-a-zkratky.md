@@ -30,7 +30,7 @@ weight: 15
 | **Kvantil** | Hodnota, pod kterou leží daný podíl rozdělení (např. medián je 50% kvantil). |
 | **Fylogenetický strom** | Diagram příbuznosti sekvencí patogenu. Ukazuje, jak se varianty vyvíjely a šířily. |
 | **Antigenní drift** | Postupné změny povrchových antigenů viru (u chřipky hemaglutininu a neuraminidázy), kvůli kterým se každoročně aktualizuje složení vakcíny. |
-| **Sledování odpadních vod (WBE)** | Sledování genetického materiálu patogenů v odpadních vodách z čistíren. Ukazatel cirkulace patogenu v populaci, který nezávisí na testování jednotlivců. |
+| **Epidemiologie odpadních vod (wastewater-based epidemiology, WBE)** | Z rozborů odpadních vod lze sledovat zdravotní ukazatele v populaci bez testování jednotlivých lidí. Švédský přehled například ukazuje, ve kterých vzorcích nečištěné odpadní vody se našel genetický materiál sledovaných virů. |
 
 ## Zdroje dat a instituce
 

@@ -1,0 +1,4 @@
+{{/* Standalone (nominative) month names for the table, plot and source note. */}}
+{{- $cs := split "leden únor březen duben květen červen červenec srpen září říjen listopad prosinec" " " -}}
+{{- $en := split "January February March April May June July August September October November December" " " -}}
+{{- return (cond . $en $cs) -}}

@@ -10,7 +10,7 @@ layout: about_navbar
 outputs: ["html", "sources"]
 ---
 
-Portál nesbírá primární data. Přebírá **otevřená data veřejných institucí** a pouze je zpracovává. Tato stránka shrnuje použité zdroje, jejich licence, frekvenci
+Portál nesbírá primární data. Zpracovává **veřejně dostupná data a bibliografické záznamy**. Na některé zdroje pouze odkazuje. Tato stránka shrnuje použité zdroje, jejich licence, frekvenci
 aktualizace a **známá omezení**.
 
 Závazný je vždy původní zdroj. Liší-li se hodnota na portálu od zdroje, platí údaj zdroje.

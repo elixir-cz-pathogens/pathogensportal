@@ -51,6 +51,6 @@ found.
   Modifications: the selection of Czech isolates, the grouping of genes and the totals are done by the portal.
 </p>
 
-### How Norway reports laboratory results
+### Antibiotic resistance in bacteria in Norway
 
-The [NORM atlas on the Norwegian portal](https://www.pathogens.no/dashboards/norm-atlas) shows results of laboratory susceptibility testing. A gene detected in a genome may be inactive, so the two measures answer different questions. Their percentages cannot be compared directly.
+Norway’s [NORM atlas](https://www.pathogens.no/dashboards/norm-atlas) shows the proportion of tested isolates that were resistant to a given antibiotic in laboratory tests. The Czech portal reports counts of isolates with resistance genes. Finding a gene alone does not establish resistance. The two measures cannot be compared directly.

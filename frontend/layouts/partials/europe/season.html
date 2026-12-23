@@ -2,14 +2,14 @@
 {{- $en := .en -}}
 {{- $start := index $d.years 0 -}}
 {{- $end := index (last 1 $d.years) 0 -}}
-{{- $months := cond $en (split "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec" " ") (split "led úno bře dub kvě čvn čvc srp zář říj lis pro" " ") -}}
+{{- $months := partial "europe/months.html" $en -}}
 {{- $cz := cond $en "Czechia" "Česko" -}}
-{{- $ch := cond $en "Switzerland and Liechtenstein" "Švýcarsko a Lichtenštejnsko" -}}
+{{- $ch := cond $en "Switzerland and Liechtenstein" "Švýcarsko a Lichtenštejnsko" -}}
 <div class="eu-line eu-intro">
   <p>
     {{ if eq $d.code "A02" }}<strong>{{ cond $en "Salmonellosis" "Salmonelóza" }} · A02</strong><br>
     {{ else if eq $d.code "A03" }}<strong>{{ cond $en "Shigellosis" "Shigelóza" }} · A03</strong><br>{{ end }}
-    {{ cond $en "Each month’s share of recorded cases, calculated separately for the two reporting systems." "Podíl případů v jednotlivých měsících. V každém systému počítáme podíly z jeho vlastního součtu." }}
+    {{ cond $en "Each month’s share of recorded cases, calculated separately for the two reporting systems." "Graf ukazuje, jaký podíl všech evidovaných případů za vybrané období připadá na jednotlivé měsíce. Podíly počítáme zvlášť pro Česko a společně pro Švýcarsko a Lichtenštejnsko." }}
   </p>
   <label class="eu-control" hidden>{{ cond $en "Period" "Období" }}
     <select data-eu-year>
@@ -19,7 +19,7 @@
   </label>
 </div>
 <div class="eu-summary" aria-live="polite" aria-atomic="true">
-  <div class="eu-season-label">{{ cond $en "Share in autumn" "Podíl na podzim" }}<span>{{ cond $en "September to November" "září až listopad" }}</span></div>
+  <div class="eu-season-label">{{ cond $en "Share in autumn" "Podíl případů na podzim" }}<span>{{ cond $en "September to November" "září až listopad" }}</span></div>
   {{ range $key := slice "cz" "chfl" }}
     {{ $n := 0 }}{{ $autumn := 0 }}
     {{ range index $d $key }}
@@ -28,17 +28,17 @@
     {{ end }}
     <div data-eu-share="{{ $key }}">
       <span class="eu-label"><i aria-hidden="true"></i>{{ cond (eq $key "cz") $cz $ch }}</span>
-      <b>{{ $val := printf "%.1f" (div (mul $autumn 100.0) $n) }}{{ cond $en $val (replace $val "." ",") }}%</b>
-      <span data-eu-count>{{ $autumn }} / {{ $n }}</span>
+      <b>{{ $val := printf "%.1f" (div (mul $autumn 100.0) $n) }}{{ cond $en $val (replace $val "." ",") }}{{ cond $en "%" " %" }}</b>
+      <span data-eu-count>{{ partial "europe/ratio.html" (dict "en" $en "count" $autumn "total" $n) }}</span>
     </div>
   {{ end }}
 </div>
 <div data-eu-plot hidden>
-  <div class="eu-bars" role="group" aria-label="{{ cond $en "Share by month" "Podíl podle měsíce" }}"></div>
+  <div class="eu-bars" role="group" aria-label="{{ cond $en "Share by month" "Podíl případů podle měsíců" }}"></div>
   <p class="eu-readout" aria-live="polite" aria-atomic="true"></p>
 </div>
 <details class="eu-values" open>
-  <summary>{{ cond $en "Monthly totals and shares" "Měsíční počty a podíly" }} · <span data-eu-period>{{ $start }}–{{ $end }}</span></summary>
+  <summary>{{ cond $en "Monthly totals and shares" "Počty a podíly případů podle měsíců" }} · <span data-eu-period>{{ $start }}–{{ $end }}</span></summary>
   <div class="eu-scroll" tabindex="0" role="region" aria-label="{{ cond $en "Monthly cases" "Případy podle měsíců" }}">
     <table data-no-datatable class="eu-table">
       <thead><tr><th scope="col">{{ cond $en "Month" "Měsíc" }}</th><th scope="col">{{ $cz }}</th><th scope="col">{{ $ch }}</th></tr></thead>
@@ -48,7 +48,7 @@
             {{ $sum := 0 }}{{ $total := 0 }}
             {{ range index $d $key }}{{ $sum = add $sum (index . $i) }}{{ $total = add $total (math.Sum .) }}{{ end }}
             {{ $pct := printf "%.1f" (div (mul $sum 100.0) $total) }}
-            <td>{{ $sum }} ({{ cond $en $pct (replace $pct "." ",") }}%)</td>
+            <td>{{ lang.FormatNumber 0 $sum }} ({{ cond $en $pct (replace $pct "." ",") }}{{ cond $en "%" " %" }})</td>
           {{ end }}
         </tr>
       {{ end }}</tbody>
@@ -67,10 +67,10 @@
     {{ end }}
   {{ end }}
   {{ if and $higher (gt (len $d.years) 1) }}
-    <strong data-eu-all>{{ if $en }}Czechia had a larger autumn share in every year from {{ $start }} to {{ $end }}.{{ else }}V každém roce od {{ $start }} do {{ $end }} byl podíl podzimních případů v Česku vyšší.{{ end }}</strong>
+    <strong data-eu-all>{{ if $en }}Czechia had a larger autumn share in every year from {{ $start }} to {{ $end }}.{{ else }}V každém z let {{ $start }}–{{ $end }} připadal v Česku na podzim větší podíl případů než ve Švýcarsku a Lichtenštejnsku dohromady.{{ end }}</strong>
   {{ end }}
-  {{ cond $en "Czechia uses the month of notification. The Swiss system usually uses the first sample date. The chart shows timing. It cannot tell us where infection is more likely." "V Česku rozhoduje měsíc hlášení, ve švýcarském systému obvykle datum prvního odběru. Z grafu lze vyčíst rozložení v čase. Nelze z něj určit, kde je vyšší riziko nákazy." }}
+  {{ cond $en "Czechia uses the month of notification. The Swiss system usually uses the first sample date. The chart shows timing. It cannot tell us where infection is more likely." "V Česku se případy řadí podle měsíce hlášení, ve Švýcarsku a Lichtenštejnsku obvykle podle data prvního odběru vzorku. Z grafu nelze určit, kde je riziko nákazy vyšší." }}
   {{ if ne $d.code "A84" }}{{ cond $en "This comparison is exploratory because case definitions differ." "Jde o orientační srovnání, protože se definice případů liší." }}{{ end }}
-  {{ if eq $d.code "A03" }}{{ cond $en "Small counts make this pattern sensitive to individual cases." "Při malých počtech ovlivní podíly i jednotlivé případy." }}{{ end }}
+  {{ if eq $d.code "A03" }}{{ cond $en "Small counts make this pattern sensitive to individual cases." "Případů shigelózy je málo. I několik případů navíc může měsíční podíl výrazně změnit." }}{{ end }}
 </p>
 <p class="eu-credit">ÚZIS ČR · ISIN {{ $d.code }} &nbsp; / &nbsp; <a href="{{ (index $d.meta.sources 1).landing_page }}">FOPH</a> · <a href="https://pathogensportal.ch/">Swiss Pathogens Portal</a></p>
