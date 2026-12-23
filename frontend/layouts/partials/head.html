@@ -39,7 +39,18 @@
 
     <link rel="stylesheet" href="{{ "vendor/bootstrap-icons/font/bootstrap-icons.css" | relURL }}">
 
-    {{ $css := resources.Get "theme.css" | minify | fingerprint }}
+    {{/* The SIB theme (submodule) imports IBM Plex Sans from Google Fonts. That
+         would send every visitor's IP address to Google, which the privacy page
+         says we do not do, and the CSP on staging blocks it anyway. The import
+         is cut out here and the font is served from vendor/ibm-plex-sans. The
+         build fails if the theme ever loads anything else from outside. */}}
+    <link rel="stylesheet" href="{{ "vendor/ibm-plex-sans/ibm-plex-sans.css" | relURL }}">
+    {{ $theme := resources.Get "theme.css" }}
+    {{ $themeCSS := $theme.Content | replaceRE `@import\s+url\(["']?https://fonts\.googleapis\.com/[^)]*\)\s*;?` "" }}
+    {{ if findRE `@import|https?://fonts\.` $themeCSS 1 }}
+      {{ errorf "theme.css loads something from outside the portal; host it locally (see head.html)" }}
+    {{ end }}
+    {{ $css := $themeCSS | resources.FromString "theme.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 
     <link rel="stylesheet" href="{{ "vendor/datatables/css/dataTables.bootstrap5.min.css" | relURL }}">

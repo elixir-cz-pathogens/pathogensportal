@@ -9,7 +9,7 @@ layout: about_navbar
 
 {{< person name="Mgr. Jan Pačes, Ph.D." photo="/images/people/paces.jpg" >}}
 Portal administrator and contact person for the ELIXIR IMPACT2
-project at IMG CAS.
+project — IMG CAS.
 Contact: [hpaces@img.cas.cz](mailto:hpaces@img.cas.cz)
 {{< /person >}}
 

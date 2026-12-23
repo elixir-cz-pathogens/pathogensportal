@@ -5,10 +5,13 @@
 <div style="border-radius: 5px;" class="bg-light p-5">
 <img class="img-fluid " src="{{ relURL .Params.image }}" alt="{{ .Title }}">
 </div>
+{{/* No author line at all when the post has none: an empty "Autor:" looked broken. */}}
+{{ with .Params.author }}
 <div id="author" class="text-muted mt-3">
-    <small>{{ i18n "author" }}: {{ .Params.author }}</small>
+    <small>{{ i18n "author" }}: {{ . }}</small>
 </div>
-<div id="published_date" class="text-muted">
+{{ end }}
+<div id="published_date" class="text-muted{{ if not .Params.author }} mt-3{{ end }}">
     <small>{{ i18n "publishedDate" }}: {{ .Date | time.Format ":date_long" }}</small>
 </div>
 <section id="content" class="mt-3">
