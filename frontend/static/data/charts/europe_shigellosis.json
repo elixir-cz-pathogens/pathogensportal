@@ -1,0 +1,335 @@
+{
+  "code": "A03",
+  "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "cz": [
+    [
+      2,
+      5,
+      6,
+      3,
+      5,
+      9,
+      3,
+      25,
+      34,
+      22,
+      20,
+      11
+    ],
+    [
+      5,
+      2,
+      5,
+      6,
+      7,
+      8,
+      11,
+      16,
+      17,
+      23,
+      9,
+      25
+    ],
+    [
+      7,
+      15,
+      10,
+      6,
+      0,
+      11,
+      2,
+      4,
+      11,
+      4,
+      2,
+      1
+    ],
+    [
+      0,
+      2,
+      6,
+      2,
+      1,
+      2,
+      4,
+      6,
+      5,
+      5,
+      3,
+      5
+    ],
+    [
+      1,
+      5,
+      4,
+      3,
+      3,
+      3,
+      17,
+      6,
+      12,
+      27,
+      28,
+      11
+    ],
+    [
+      15,
+      8,
+      12,
+      9,
+      7,
+      7,
+      8,
+      24,
+      14,
+      25,
+      28,
+      11
+    ],
+    [
+      7,
+      7,
+      4,
+      3,
+      2,
+      1,
+      5,
+      4,
+      4,
+      13,
+      15,
+      5
+    ],
+    [
+      6,
+      5,
+      7,
+      3,
+      2,
+      2,
+      12,
+      8,
+      33,
+      11,
+      12,
+      15
+    ]
+  ],
+  "chfl": [
+    [
+      12,
+      9,
+      18,
+      15,
+      13,
+      24,
+      22,
+      39,
+      21,
+      37,
+      22,
+      16
+    ],
+    [
+      21,
+      14,
+      21,
+      9,
+      9,
+      10,
+      13,
+      20,
+      22,
+      36,
+      27,
+      12
+    ],
+    [
+      14,
+      10,
+      10,
+      3,
+      4,
+      3,
+      4,
+      0,
+      1,
+      2,
+      2,
+      5
+    ],
+    [
+      4,
+      2,
+      1,
+      3,
+      6,
+      5,
+      10,
+      16,
+      16,
+      20,
+      9,
+      7
+    ],
+    [
+      8,
+      12,
+      13,
+      10,
+      15,
+      14,
+      11,
+      23,
+      17,
+      27,
+      27,
+      15
+    ],
+    [
+      18,
+      11,
+      12,
+      12,
+      17,
+      10,
+      10,
+      19,
+      12,
+      24,
+      27,
+      17
+    ],
+    [
+      16,
+      17,
+      13,
+      15,
+      16,
+      14,
+      13,
+      20,
+      19,
+      17,
+      25,
+      17
+    ],
+    [
+      24,
+      11,
+      10,
+      11,
+      27,
+      20,
+      20,
+      19,
+      25,
+      25,
+      26,
+      14
+    ]
+  ],
+  "no_report": [
+    "2020-05",
+    "2021-01"
+  ],
+  "ews": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "calculation": "Pool each calendar month within one system and divide by its own total. Autumn = September to November. ISIN notification month and Swiss case month (usually first sample) differ. These shares do not measure exposure or risk.",
+  "meta": {
+    "chart_id": "europe_shigellosis",
+    "title": {
+      "cs": "Shigelóza podle měsíců v Česku, Švýcarsku a Lichtenštejnsku",
+      "en": "Shigellosis by month in Czechia, Switzerland and Liechtenstein"
+    },
+    "metric": "cases",
+    "unit": "count",
+    "grain": "month_of_year",
+    "region": "CZ, CHFL",
+    "generated_at": "2026-12-23T15:48:53Z",
+    "source_ids": [
+      "uzis-isin",
+      "foph-shigellosis"
+    ],
+    "licence": {
+      "id": "CC-BY-4.0",
+      "name": {
+        "cs": "CC BY 4.0",
+        "en": "CC BY 4.0"
+      },
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "sources": [
+      {
+        "id": "uzis-isin",
+        "publisher": "ÚZIS ČR",
+        "landing_page": "https://www.nzip.cz/data/2621-infekcni-nemoci-otevrena-data",
+        "licence": {
+          "name": "CC BY 4.0",
+          "open": true,
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "note": "CC BY 4.0 uvádí stránka sady na NZIP i záznam v NKOD (autorské dílo; databáze není autorskoprávně ani zvláštním právem chráněná). CSVW popis sady má v dc:license dosud „volný přístup“ — zdroje si odporují, platí stránka sady.",
+          "verified": "2026-10-25",
+          "url_claimed_by_source": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+        },
+        "citation": "Šanca O., Májek T., Davidová H., Rázková K., Klimeš D., Kubát J., Blaha M., Jarkovský J.. Infekční nemoci v ČR. Národní zdravotnický informační portál [online]. Praha: Ministerstvo zdravotnictví ČR a Ústav zdravotnických informací a statistiky ČR, 2026. Dostupné z: http://www.nzip.cz/data/2621-infekcni-nemoci-otevrena-data. ISSN 2695-0340",
+        "title": "Infekční nemoci v ČR",
+        "modified_at_publisher": "2026-01-22T09:09:17Z",
+        "fetched_at": "2026-12-23T15:44:05Z",
+        "snapshot_date": "2026-12-23"
+      },
+      {
+        "id": "foph-shigellosis",
+        "publisher": "Swiss Federal Office of Public Health (FOPH)",
+        "landing_page": "https://www.idd.bag.admin.ch/en/diseases/shigellosis/data",
+        "licence": {
+          "name": "Open use with attribution",
+          "url": "https://opendata.swiss/en/terms-of-use#terms_by",
+          "open": true,
+          "verified": "2026-12-23"
+        },
+        "citation": "Swiss Federal Office of Public Health. Shigellosis, mandatory reporting system. https://www.idd.bag.admin.ch/en/diseases/shigellosis/data. Via Swiss Pathogens Portal (RRID:SCR_025457).",
+        "fetched_at": "2026-12-23T15:44:05Z",
+        "snapshot_date": "2026-12-23"
+      }
+    ],
+    "caveats": [
+      {
+        "id": "isin-horizont-2025-12",
+        "since": "2025-12",
+        "action": "poznamka",
+        "description": "Otevřený export ISIN končí prosincem 2025 — „poslední měsíc“ v detekci je proto starý; ticho v novějších obdobích není důkaz klidu, ale chybějící data.",
+        "impact": "žádný vliv na výpočet; zásadní pro interpretaci čerstvosti signálů",
+        "public": {
+          "cs": "Otevřená data ISIN zatím končí prosincem 2025. Novější měsíce chybí a to, že v nich nic není, neznamená, že se nemoci nevyskytovaly.",
+          "en": "The open ISIN data currently end in December 2025. Later months are missing; an empty period does not mean the diseases did not occur."
+        }
+      }
+    ],
+    "period": {
+      "start_date": "2018-01-01",
+      "end_date": "2025-12-31"
+    },
+    "input": "https://idd.bag.admin.ch/api/v1/export/latest/SHIGELLOSIS_oblig/zip",
+    "input_sha256": "8c660fda4cd6e50cb41a9459afc5b6761be925a50d63e4f052abe581140f0c0a",
+    "isin_sha256": "0af9f9f99ac37a4f38f790c8939696bb2eb80b9db1f83b6ef5e432ec3f8594a2",
+    "release": "2026-12-09"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "dates": [
+    "2026-09-07",
+    "2026-09-14",
+    "2026-09-21",
+    "2026-09-28",
+    "2026-10-05",
+    "2026-10-12",
+    "2026-10-19",
+    "2026-10-26",
+    "2026-11-02",
+    "2026-11-09",
+    "2026-11-16",
+    "2026-11-23",
+    "2026-11-30",
+    "2026-12-07",
+    "2026-12-14"
+  ],
+  "sites": [
+    "Gävle",
+    "Göteborg",
+    "Helsingborg",
+    "Jönköping",
+    "Kalmar",
+    "Karlstad",
+    "Linköping",
+    "Luleå",
+    "Malmö",
+    "Stockholm-Bromma",
+    "Stockholm-Grödinge",
+    "Stockholm-Henriksdal",
+    "Stockholm-Käppala",
+    "Umeå",
+    "Uppsala",
+    "Västerås",
+    "Örebro",
+    "Östersund",
+    "Östhammar"
+  ],
+  "results": {
+    "fluA": [
+      "+..-+-----..+++",
+      "...-----+-+++..",
+      "-+.-...+-+.+...",
+      "-----x-++-++.++",
+      "----..++-++-++.",
+      "x--++.+---+++++",
+      "-----++.-.-.+++",
+      "-.------+-+-+-+",
+      "+--.-++++-+-+.+",
+      "+----x++.++-+.+",
+      "-.--x--.-++++++",
+      "...--..-+++++.+",
+      "+....-+++.+.+.+",
+      "-+-+.-+..-+..+.",
+      "+-+---+-+-+++++",
+      "--+----.+-+++++",
+      "+-.--.--.+.+.++",
+      "-----..+--+++.+",
+      "-.--..---..--.+"
+    ],
+    "fluB": [
+      "-..-------..+-+",
+      "...-------+-+..",
+      "--.-...-x-.-...",
+      "-----+------.--",
+      "----..--------.",
+      "-----.+-----x--",
+      "-------.-.-.--+",
+      "-.----------x-+",
+      "---.-+++---++.+",
+      "-----x--.----.-",
+      "-.-----.-----+-",
+      "...--..-----x.+",
+      "-....----.-.+.-",
+      "----.--..--..-.",
+      "-------+------+",
+      "-------.----+++",
+      "--.--.--.-.-.-+",
+      "-----..------.-",
+      "-.--..---..--.-"
+    ],
+    "rsv": [
+      "-..-------..+--",
+      "...---------+..",
+      "--.-...---.-...",
+      "----------++.++",
+      "----..----+---.",
+      "----+.-++---+++",
+      "-------.-.-.---",
+      "-.-------------",
+      "---.--+-----+.-",
+      "-----x--.---+.-",
+      "-.-----.----+--",
+      "...+-..+----+.-",
+      "-....----.-.+.-",
+      "----.--..--..+.",
+      "-------+----+++",
+      "-------.------+",
+      "--.--.--.-.-.++",
+      "-----..------.-",
+      "-.--..---..--.-"
+    ],
+    "covid": [
+      "+..++-++++..+++",
+      "...++++++++++..",
+      "++.+...+++.+...",
+      "++++++++++++.++",
+      "++++..++++++++.",
+      "+++++.+++++++++",
+      "+++++++.+.+.+++",
+      "+.+++++++++++++",
+      "+++.+++++++++.+",
+      "+++++x++.++++.+",
+      "+.+++++.+++++++",
+      "...++..++++++.+",
+      "+....++++.+.+.+",
+      "++++.++..++..+.",
+      "+++++++++++++++",
+      "+++-+++.+++++++",
+      "++.++.++.+.+.++",
+      "+++++..++++++.+",
+      "+.++..--+..-+.+"
+    ]
+  },
+  "calculation": "Selected weeks and four respiratory targets. Restored Swedish site accents. Each site string follows dates. + detection, - negative, x invalid, . no record. Only + and - count towards the denominator.",
+  "meta": {
+    "chart_id": "europe_sweden",
+    "title": {
+      "cs": "Záchyty respiračních virů v odpadních vodách ve Švédsku",
+      "en": "Respiratory virus detections in Swedish wastewater"
+    },
+    "metric": "wastewater_detection",
+    "unit": "category",
+    "grain": "week",
+    "region": "SE",
+    "generated_at": "2026-12-23T15:44:36Z",
+    "source_ids": [
+      "slu-seec"
+    ],
+    "licence": {
+      "id": "CC-BY-4.0",
+      "name": {
+        "cs": "CC BY 4.0",
+        "en": "CC BY 4.0"
+      },
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "sources": [
+      {
+        "id": "slu-seec",
+        "publisher": "SLU–SEEC / SciLifeLab",
+        "landing_page": "https://www.pathogens.se/dashboards/slu-wastewater/",
+        "licence": {
+          "name": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "open": true,
+          "verified": "2026-12-23"
+        },
+        "citation": "Székely AJ, Malmberg M, Coker S, Vargas J, Mohamed N, Dafalla I, Petrini F, Davies L, Cekol A (2026). Dataset of SARS-CoV-2, RSV, influenza A and influenza B virus content in wastewater samples from wastewater treatment plants in Sweden. https://doi.org/10.17044/scilifelab.14256317. Pathogens Portal Sweden.",
+        "fetched_at": "2026-12-23T15:44:05Z",
+        "snapshot_date": "2026-12-23"
+      }
+    ],
+    "period": {
+      "start_date": "2026-09-07",
+      "end_date": "2026-12-14"
+    },
+    "input": "https://www.pathogens.se/media/dashboard_data/data_2026-12-21.csv",
+    "input_sha256": "154246595e4308f90a70a854e1fc6a0d611b49848148c4e0b92b0e5760fb663b",
+    "release": "2026-12-21"
+  }
+}

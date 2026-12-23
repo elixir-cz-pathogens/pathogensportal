@@ -1,0 +1,339 @@
+{
+  "code": "A84",
+  "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "cz": [
+    [
+      2,
+      0,
+      0,
+      0,
+      29,
+      108,
+      176,
+      169,
+      65,
+      88,
+      63,
+      19
+    ],
+    [
+      10,
+      0,
+      0,
+      5,
+      33,
+      72,
+      179,
+      134,
+      109,
+      126,
+      79,
+      28
+    ],
+    [
+      9,
+      2,
+      1,
+      4,
+      34,
+      109,
+      211,
+      222,
+      77,
+      91,
+      55,
+      45
+    ],
+    [
+      7,
+      2,
+      1,
+      4,
+      14,
+      53,
+      132,
+      175,
+      109,
+      48,
+      25,
+      27
+    ],
+    [
+      3,
+      2,
+      5,
+      2,
+      24,
+      90,
+      136,
+      188,
+      60,
+      89,
+      83,
+      28
+    ],
+    [
+      3,
+      1,
+      1,
+      9,
+      23,
+      68,
+      110,
+      124,
+      60,
+      59,
+      39,
+      19
+    ],
+    [
+      6,
+      1,
+      1,
+      20,
+      45,
+      96,
+      202,
+      128,
+      52,
+      35,
+      70,
+      27
+    ],
+    [
+      7,
+      1,
+      0,
+      6,
+      54,
+      101,
+      205,
+      146,
+      70,
+      52,
+      42,
+      23
+    ]
+  ],
+  "chfl": [
+    [
+      2,
+      1,
+      1,
+      11,
+      67,
+      113,
+      70,
+      32,
+      23,
+      18,
+      13,
+      6
+    ],
+    [
+      0,
+      0,
+      1,
+      15,
+      21,
+      67,
+      75,
+      24,
+      13,
+      17,
+      9,
+      2
+    ],
+    [
+      1,
+      1,
+      7,
+      22,
+      78,
+      115,
+      118,
+      45,
+      22,
+      10,
+      12,
+      2
+    ],
+    [
+      1,
+      2,
+      6,
+      12,
+      38,
+      71,
+      69,
+      32,
+      21,
+      12,
+      6,
+      3
+    ],
+    [
+      1,
+      1,
+      6,
+      8,
+      55,
+      118,
+      75,
+      42,
+      23,
+      28,
+      22,
+      2
+    ],
+    [
+      2,
+      3,
+      6,
+      18,
+      40,
+      61,
+      75,
+      31,
+      13,
+      30,
+      15,
+      6
+    ],
+    [
+      2,
+      8,
+      14,
+      26,
+      64,
+      91,
+      85,
+      62,
+      13,
+      41,
+      21,
+      5
+    ],
+    [
+      2,
+      1,
+      5,
+      31,
+      70,
+      133,
+      127,
+      63,
+      27,
+      30,
+      11,
+      2
+    ]
+  ],
+  "no_report": [
+    "2018-02",
+    "2018-03",
+    "2018-04",
+    "2019-02",
+    "2019-03",
+    "2025-03"
+  ],
+  "ews": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "calculation": "Pool each calendar month within one system and divide by its own total. Autumn = September to November. ISIN notification month and Swiss case month (usually first sample) differ. These shares do not measure exposure or risk.",
+  "meta": {
+    "chart_id": "europe_tbe",
+    "title": {
+      "cs": "Klíšťová encefalitida podle měsíců v Česku, Švýcarsku a Lichtenštejnsku",
+      "en": "Tick-borne encephalitis by month in Czechia, Switzerland and Liechtenstein"
+    },
+    "metric": "cases",
+    "unit": "count",
+    "grain": "month_of_year",
+    "region": "CZ, CHFL",
+    "generated_at": "2026-12-23T15:48:53Z",
+    "source_ids": [
+      "uzis-isin",
+      "foph-tbe"
+    ],
+    "licence": {
+      "id": "CC-BY-4.0",
+      "name": {
+        "cs": "CC BY 4.0",
+        "en": "CC BY 4.0"
+      },
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "sources": [
+      {
+        "id": "uzis-isin",
+        "publisher": "ÚZIS ČR",
+        "landing_page": "https://www.nzip.cz/data/2621-infekcni-nemoci-otevrena-data",
+        "licence": {
+          "name": "CC BY 4.0",
+          "open": true,
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "note": "CC BY 4.0 uvádí stránka sady na NZIP i záznam v NKOD (autorské dílo; databáze není autorskoprávně ani zvláštním právem chráněná). CSVW popis sady má v dc:license dosud „volný přístup“ — zdroje si odporují, platí stránka sady.",
+          "verified": "2026-10-25",
+          "url_claimed_by_source": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+        },
+        "citation": "Šanca O., Májek T., Davidová H., Rázková K., Klimeš D., Kubát J., Blaha M., Jarkovský J.. Infekční nemoci v ČR. Národní zdravotnický informační portál [online]. Praha: Ministerstvo zdravotnictví ČR a Ústav zdravotnických informací a statistiky ČR, 2026. Dostupné z: http://www.nzip.cz/data/2621-infekcni-nemoci-otevrena-data. ISSN 2695-0340",
+        "title": "Infekční nemoci v ČR",
+        "modified_at_publisher": "2026-01-22T09:09:17Z",
+        "fetched_at": "2026-12-23T15:44:05Z",
+        "snapshot_date": "2026-12-23"
+      },
+      {
+        "id": "foph-tbe",
+        "publisher": "Swiss Federal Office of Public Health (FOPH)",
+        "landing_page": "https://www.idd.bag.admin.ch/en/diseases/fsme/data",
+        "licence": {
+          "name": "Open use with attribution",
+          "url": "https://opendata.swiss/en/terms-of-use#terms_by",
+          "open": true,
+          "verified": "2026-12-23"
+        },
+        "citation": "Swiss Federal Office of Public Health. Tick-borne encephalitis, mandatory reporting system. https://www.idd.bag.admin.ch/en/diseases/fsme/data. Via Swiss Pathogens Portal (RRID:SCR_025457).",
+        "fetched_at": "2026-12-23T15:44:05Z",
+        "snapshot_date": "2026-12-23"
+      }
+    ],
+    "caveats": [
+      {
+        "id": "isin-horizont-2025-12",
+        "since": "2025-12",
+        "action": "poznamka",
+        "description": "Otevřený export ISIN končí prosincem 2025 — „poslední měsíc“ v detekci je proto starý; ticho v novějších obdobích není důkaz klidu, ale chybějící data.",
+        "impact": "žádný vliv na výpočet; zásadní pro interpretaci čerstvosti signálů",
+        "public": {
+          "cs": "Otevřená data ISIN zatím končí prosincem 2025. Novější měsíce chybí a to, že v nich nic není, neznamená, že se nemoci nevyskytovaly.",
+          "en": "The open ISIN data currently end in December 2025. Later months are missing; an empty period does not mean the diseases did not occur."
+        }
+      }
+    ],
+    "period": {
+      "start_date": "2018-01-01",
+      "end_date": "2025-12-31"
+    },
+    "input": "https://idd.bag.admin.ch/api/v1/export/latest/TBE_oblig/zip",
+    "input_sha256": "ba7750d123a95c6285ac1df4196c6bf612e2b72b24f010e486265b7cc7fcc5ef",
+    "isin_sha256": "0af9f9f99ac37a4f38f790c8939696bb2eb80b9db1f83b6ef5e432ec3f8594a2",
+    "release": "2026-12-16"
+  }
+}
