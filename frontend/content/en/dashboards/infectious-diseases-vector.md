@@ -30,6 +30,10 @@ The diagnoses of this group that ÚZIS publishes by week, up to the previous wee
 {{< isin part="weekly" group="vector_animal" note="Absolute counts of reported cases per calendar week (Monday to Sunday), whole country, from the weekly ÚZIS data summary. “From EWS reports” are records based on automated reporting; they are part of the total, not additional cases. The number of reported cases is not the number of people ill." note_age="Rates per population are computed by the portal (denominators from the Czech Statistical Office), not an official statistic. Age groups differ in width, so the rate per 100,000 population of the group is shown instead of the count." >}}
 {{% /if-data %}}
 
+{{< europe part="tbe" src="/data/charts/europe_tbe.json" >}}
+
+[Find publications with Czech affiliations](#europe-papers)
+
 ---
 
 ### Annual counts
@@ -72,3 +76,7 @@ How many reported cases of this group fall on 100,000 people of the same age. Th
 <p class="stat-source">
   Weekly data: Šanca O., Májek T., Davidová H., Rázková K., Klimeš D., Kubát J., Blaha M., Jarkovský J. Meziroční srovnání počtu infekčních nemocí po týdnech v ČR. Národní zdravotnický informační portál [online]. Praha: Ministerstvo zdravotnictví ČR a Ústav zdravotnických informací a statistiky ČR, 2026. Dostupné z: <a href="https://www.nzip.cz/data/2620-infekcni-nemoci-mezirocni-srovnani-datovy-souhrn" target="_blank">https://www.nzip.cz/data/2620-infekcni-nemoci-mezirocni-srovnani-datovy-souhrn</a>. ISSN 2695-0340. Modifications: totals for the year and the last four weeks, the share of records from EWS reports and age-group rates per 100,000 population computed by the portal.
 </p>
+
+{{< europe part="papers" src="/data/charts/europe_papers.json" >}}
+
+{{< europe-studies >}}

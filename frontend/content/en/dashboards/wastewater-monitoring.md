@@ -1,28 +1,21 @@
 ---
 title: "Wastewater monitoring"
 origin: aggregated
-description: "Surveillance of SARS-CoV-2 and polioviruses in municipal wastewater — an early warning signal for pathogen circulation at the population level."
+description: "Open the Czech surveillance map or explore weekly results for four respiratory viruses at Swedish treatment plants."
 image: "/images/cards/wastewater.webp"
 highlight: true
 tags: ["wastewater", "SARS-CoV-2", "poliovirus", "surveillance", "Czech Republic"]
-data_source: '<a href="https://szu.gov.cz/temata-zdravi-a-bezpecnosti/surveillance-odpadnich-vod/" target="_blank">NIPH — wastewater surveillance</a>'
-update_freq: "Continuous"
-redirect_url: "https://arcg.is/PyKSy1"
+data_source: '<a href="https://szu.gov.cz/temata-zdravi-a-bezpecnosti/surveillance-odpadnich-vod/" target="_blank">NIPH — wastewater surveillance</a> · <a href="https://www.pathogens.se/dashboards/slu-wastewater/">SLU–SEEC</a>'
 ---
 
-This dashboard presents the results of wastewater surveillance (wastewater-based epidemiology, WBE) — molecular detection of pathogens in wastewater at treatment plants across the Czech Republic.
+### Czech wastewater surveillance
 
-### Monitored pathogens
+The National Institute of Public Health (SZÚ) publishes the Czech results on its interactive map. Surveillance covers SARS-CoV-2 and polioviruses.
 
-- **SARS-CoV-2** — RNA concentration in wastewater as an indicator of community transmission
-- **Poliovirus** — environmental surveillance within the WHO polio eradication network
+<a href="https://arcg.is/PyKSy1" class="btn btn-primary mb-3">Open the Czech map at SZÚ ↗</a>
 
-### Interactive map
+{{< europe part="sweden" src="/data/charts/europe_sweden.json" >}}
 
-The data are visualised in an ArcGIS map. Open the interactive overview with the button below:
+### Wastewater research in five European cities
 
-<a href="https://arcg.is/PyKSy1" target="_blank" class="btn btn-primary mt-2 mb-3">
-  Open the interactive map (ArcGIS)
-</a>
-
-<p class="stat-source">Data: NIPH — National Institute of Public Health · ArcGIS Online</p>
+The [Hungarian Pathogen Data Portal](https://pathogensportal.vo.elte.hu/datasets/sewagedb/) links a study of seven treatment plants, including sites in Budapest, to the publication and the archived project **PRJEB68319**. The project covers a fixed study period.

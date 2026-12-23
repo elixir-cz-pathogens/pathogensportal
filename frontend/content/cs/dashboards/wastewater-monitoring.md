@@ -1,28 +1,21 @@
 ---
 title: "Monitoring odpadních vod"
 origin: aggregated
-description: "Surveillance SARS-CoV-2 a poliovirů v komunálních odpadních vodách — časný varovný signál pro cirkulaci patogenů na populační úrovni."
+description: "Otevřete českou mapu sledování odpadních vod nebo si prohlédněte týdenní výsledky pro čtyři respirační viry ve švédských čistírnách."
 image: "/images/cards/wastewater.webp"
 highlight: true
 tags: ["odpadní vody", "SARS-CoV-2", "poliovirus", "surveillance", "ČR"]
-data_source: '<a href="https://szu.gov.cz/temata-zdravi-a-bezpecnosti/surveillance-odpadnich-vod/" target="_blank">SZÚ — surveillance odpadních vod</a>'
-update_freq: "Průběžně"
-redirect_url: "https://arcg.is/PyKSy1"
+data_source: '<a href="https://szu.gov.cz/temata-zdravi-a-bezpecnosti/surveillance-odpadnich-vod/" target="_blank">SZÚ — surveillance odpadních vod</a> · <a href="https://www.pathogens.se/dashboards/slu-wastewater/">SLU–SEEC</a>'
 ---
 
-Tento panel zobrazuje výsledky sledování odpadních vod (wastewater-based epidemiology, WBE) — molekulární detekce patogenů v odpadních vodách čistíren odpadních vod (ČOV) po celé ČR.
+### Sledování odpadních vod v Česku
 
-### Monitorované patogeny
+Státní zdravotní ústav (SZÚ) zveřejňuje výsledky za Česko v interaktivní mapě. V odpadních vodách sleduje SARS-CoV-2 a polioviry.
 
-- **SARS-CoV-2** — koncentrace RNA v odpadních vodách jako ukazatel komunitního přenosu
-- **Poliovirus** — environmentální surveillance v rámci polio-eradikační sítě WHO
+<a href="https://arcg.is/PyKSy1" class="btn btn-primary mb-3">Otevřít českou mapu SZÚ ↗</a>
 
-### Interaktivní mapa
+{{< europe part="sweden" src="/data/charts/europe_sweden.json" >}}
 
-Data jsou vizualizována v mapě ArcGIS. Interaktivní přehled otevřete tlačítkem níže:
+### Výzkum odpadních vod v pěti evropských městech
 
-<a href="https://arcg.is/PyKSy1" target="_blank" class="btn btn-primary mt-2 mb-3">
-  Otevřít interaktivní mapu (ArcGIS)
-</a>
-
-<p class="stat-source">Data: SZÚ — Státní zdravotní ústav · ArcGIS Online</p>
+[Maďarský portál](https://pathogensportal.vo.elte.hu/datasets/sewagedb/) představuje studii sedmi čistíren odpadních vod včetně budapešťských. Najdete tam odkaz na publikaci i na archivovaný projekt **PRJEB68319**. Studie se týká uzavřeného období.

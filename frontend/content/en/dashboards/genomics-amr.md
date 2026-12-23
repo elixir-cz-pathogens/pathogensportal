@@ -50,3 +50,7 @@ found.
   restrictions on the use of molecular data ·
   Modifications: the selection of Czech isolates, the grouping of genes and the totals are done by the portal.
 </p>
+
+### How Norway reports laboratory results
+
+The [NORM atlas on the Norwegian portal](https://www.pathogens.no/dashboards/norm-atlas) shows results of laboratory susceptibility testing. A gene detected in a genome may be inactive, so the two measures answer different questions. Their percentages cannot be compared directly.

@@ -45,6 +45,10 @@
   {{/* `$` points to the whole template context (the page), not to this range
        item — so the source has to be kept in a variable. */}}
   {{ $src := . }}
+  {{/* An external map is credited on its own page, but contributes no records.
+       Only list optional sources once the corresponding data has shipped. */}}
+  {{ if .link_only }}{{ continue }}{{ end }}
+  {{ with .chart }}{{ if not (os.FileExists (printf "static/data/charts/%s.json" .)) }}{{ continue }}{{ end }}{{ end }}
   {{ range .pages }}
     {{ if eq (strings.TrimSuffix "/" .) $path }}
       {{ $sources = $sources | append $src }}
@@ -78,7 +82,7 @@
   {{ end }}
 
   {{/* No Dataset is emitted without our own machine-readable data. Some pages
-       (Nextstrain, wastewater) only link to external dashboards — we do not
+       (e.g. Nextstrain) only link to external dashboards — we do not
        republish that data and have nothing to back it with. Declaring them a
        dataset would promise crawlers a file that does not exist. */}}
   {{ if $distribution }}
@@ -92,9 +96,10 @@
         "creator" (dict "@type" "Organization" "name" (partial "functions/lang-value.html" (dict "v" .publisher "lang" $lang))) }}
     {{ with .licence.url }}{{ $d = merge $d (dict "license" .) }}{{ end }}
     {{ with .citation }}{{ $d = merge $d (dict "creditText" (partial "functions/lang-value.html" (dict "v" . "lang" $lang))) }}{{ end }}
+    {{ $encoding := .download_type | default "text/csv" }}
     {{ with .download }}
       {{ $d = merge $d (dict "distribution" (dict
-          "@type" "DataDownload" "contentUrl" . "encodingFormat" "text/csv")) }}
+          "@type" "DataDownload" "contentUrl" . "encodingFormat" $encoding)) }}
     {{ end }}
     {{ $based = $based | append $d }}
   {{ end }}

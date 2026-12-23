@@ -78,6 +78,8 @@ stejných vyšetřených vzorků, SARS-CoV-2 měl vlastní počet vzorků. Po na
 
 {{< chart id="fluPositivityWeekly" src="/data/charts/flu_positivity_weekly.json" type="line" title="Týdenní pozitivita — chřipka, RSV, SARS-CoV-2" height="340" note="Podíl pozitivních mezi vyšetřenými vzorky v procentech, celá ČR, data ECDC ERVISS. Řada začíná 1/2025, od kdy ERVISS souvisle uvádí počet vzorků vyšetřených na RSV. SARS-CoV-2 končí týdnem 33/2026: od dalšího týdne se hlásí jiný počet vyšetřených a čísla na řadu nenavazují. Poslední 2–3 týdny chybějí, dokud laboratoře nenahlásí výsledky." >}}
 
+{{< europe part="flu" src="/data/charts/europe_flu.json" >}}
+
 ---
 
 ### Respirační viry v jednotlivých sezónách

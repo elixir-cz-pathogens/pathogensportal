@@ -1,0 +1,21 @@
+{{- $d := .d -}}
+{{- $en := .en -}}
+{{- $w := $d.window -}}
+{{- $format := cond $en "2 Jan 2006" "2. 1. 2006" -}}
+<div class="eu-research">
+  <div>
+    <h4>{{ cond $en "Czech affiliations" "Autoři z českých pracovišť" }} · {{ $w.start }}–{{ $w.end }}</h4>
+    <div class="eu-stat">
+      <a href="https://pubmed.ncbi.nlm.nih.gov/?term={{ delimit $w.papers.ids "," }}"><b>{{ len $w.papers.ids }}</b> {{ cond $en "publications" "publikací" }}</a>
+      {{ if $w.linked.ids }}<a href="https://pubmed.ncbi.nlm.nih.gov/?term={{ delimit $w.linked.ids "," }}"><b>{{ len $w.linked.ids }}</b> {{ cond $en "with data links" "s odkazy na data" }}</a>{{ end }}
+    </div>
+    <p class="eu-note">{{ cond $en "The six-year Europe PMC search covers titles and abstracts. A Czech affiliation identifies an author’s institution. The study could have taken place anywhere." "Za šest let jsme v Europe PMC prohledali názvy i abstrakty. Česká afiliace vypovídá o pracovišti autora. Studie mohla probíhat i v jiné zemi." }}</p>
+  </div>
+  <div>
+    <h4>{{ cond $en "Recent papers with the disease in the title" "Novější články s diagnózou v názvu" }}</h4>
+    <ol class="eu-papers">{{ range $d.articles }}
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/{{ .pmid }}/" lang="en">{{ .title }}</a>
+        <span>{{ .journal }} · <time datetime="{{ .date }}">{{ (time.AsTime .date).Format $format }}</time></span></li>
+    {{ end }}</ol>
+  </div>
+</div>

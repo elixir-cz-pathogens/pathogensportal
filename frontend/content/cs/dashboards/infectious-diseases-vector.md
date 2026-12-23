@@ -30,6 +30,10 @@ Diagnózy této skupiny, které ÚZIS zveřejňuje po týdnech až do minulého 
 {{< isin part="weekly" group="vector_animal" note="Absolutní počty hlášených případů za kalendářní týden (pondělí až neděle), celá ČR, podle týdenního datového souhrnu ÚZIS. „Z hlášení EWS“ jsou záznamy založené na automatizovaném hlášení; jsou součástí celkového počtu, ne případy navíc. Počet hlášených případů není počet nemocných." note_age="Přepočet na obyvatele je výpočet portálu (jmenovatele ČSÚ), ne oficiální statistika. Věkové skupiny jsou různě široké, proto se neuvádí počet, ale přepočet na 100 tis. obyvatel dané skupiny." >}}
 {{% /if-data %}}
 
+{{< europe part="tbe" src="/data/charts/europe_tbe.json" >}}
+
+[Publikace s českou afiliací](#europe-papers)
+
 ---
 
 ### Roční počty
@@ -72,3 +76,7 @@ Kolik hlášených případů této skupiny připadá na 100 tis. lidí stejnéh
 <p class="stat-source">
   Týdenní data: Šanca O., Májek T., Davidová H., Rázková K., Klimeš D., Kubát J., Blaha M., Jarkovský J. Meziroční srovnání počtu infekčních nemocí po týdnech v ČR. Národní zdravotnický informační portál [online]. Praha: Ministerstvo zdravotnictví ČR a Ústav zdravotnických informací a statistiky ČR, 2026. Dostupné z: <a href="https://www.nzip.cz/data/2620-infekcni-nemoci-mezirocni-srovnani-datovy-souhrn" target="_blank">https://www.nzip.cz/data/2620-infekcni-nemoci-mezirocni-srovnani-datovy-souhrn</a>. ISSN 2695-0340. Úpravy: součty za rok a poslední čtyři týdny, podíl záznamů z hlášení EWS a přepočet věkových skupin na 100 tis. obyvatel vypočítal portál.
 </p>
+
+{{< europe part="papers" src="/data/charts/europe_papers.json" >}}
+
+{{< europe-studies >}}

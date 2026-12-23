@@ -12,6 +12,8 @@
      anywhere else. */}}
 {{ if .Params.report }}<link rel="stylesheet" href="{{ "css/reports.css" | relURL }}">{{ end }}
 
+{{ if .HasShortcode "europe" }}<link rel="stylesheet" href="{{ partial "asset-url.html" "css/europe.css" }}">{{ end }}
+
 {{/* Full-window overlay shown until data has loaded. On a page without charts
      it disappears before it becomes visible — see page-loader.html. */}}
 {{ partial "page-loader.html" . }}
@@ -140,6 +142,7 @@
 {{ if .HasShortcode "genomics" }}<script src="{{ "js/pp-genomics.js" | relURL }}"></script>{{ end }}
 {{/* Infectious-disease overview blocks (this year by week, top diagnoses, age) — same rule. */}}
 {{ if .HasShortcode "isin" }}<script src="{{ "js/pp-isin.js" | relURL }}"></script>{{ end }}
+{{ if .HasShortcode "europe" }}<script src="{{ partial "asset-url.html" "js/pp-europe.js" }}"></script>{{ end }}
 {{/* Outbreak point map (avian influenza, Newcastle disease) — same rule. */}}
 {{ if .HasShortcode "outbreak-map" }}<script src="{{ "js/pp-outbreaks.js" | relURL }}"></script>{{ end }}
 {{ end }}

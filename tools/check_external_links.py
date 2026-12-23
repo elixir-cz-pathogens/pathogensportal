@@ -35,7 +35,8 @@ SOFT = {401, 403, 429}
 
 def linked_out_pages() -> list[Path]:
     return sorted(p for p in CONTENT.glob("*/dashboards/*.md")
-                  if re.search(r"^redirect_url:", p.read_text(encoding="utf-8"), re.M))
+                  if p.name == "wastewater-monitoring.md"
+                  or re.search(r"^redirect_url:", p.read_text(encoding="utf-8"), re.M))
 
 
 def collect() -> dict[str, list[str]]:

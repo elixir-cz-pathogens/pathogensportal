@@ -34,6 +34,9 @@
 #   - Order = order on the page: Czech surveillance first, then context.
 
 - id: uzis-isin
+  spatial:
+    identifier: "https://www.geonames.org/3077311/"
+    name: {cs: "Česko", en: "Czechia"}
   name: { cs: "Infekční nemoci v ČR (ISIN)", en: "Infectious diseases in Czechia (ISIN)" }
   publisher: { cs: "ÚZIS ČR", en: "ÚZIS CZ" }
   url: "https://www.nzip.cz/data/2621-infekcni-nemoci-otevrena-data"
@@ -309,18 +312,40 @@
   pages: ["/dashboards/covid19-surveillance"]
 
 - id: external
-  name: { cs: "Externí panely (Nextstrain, odpadní vody SZÚ)", en: "External dashboards (Nextstrain, SZÚ wastewater)" }
-  publisher: { cs: "Nextstrain · SZÚ", en: "Nextstrain · NIPH" }
+  name: {cs: "Externí panely Nextstrain", en: "External Nextstrain dashboards"}
+  publisher: "Nextstrain"
   url: "https://nextstrain.org/"
-  licence: { name: { cs: "podle provozovatele — data nepřebíráme, jen odkazujeme", en: "per the operator — we link to the data, we do not take it over" } }
-  format: { cs: "odkaz", en: "link" }
+  licence: {name: {cs: "Podmínky provozovatele, pouze odkaz", en: "Operator’s terms, link only"}}
+  format: {cs: "odkaz", en: "link"}
   coverage: "—"
-  grain: { cs: "—", en: "—" }
-  frequency: { cs: "podle provozovatele", en: "set by the operator" }
+  grain: {cs: "—", en: "—"}
+  frequency: {cs: "podle provozovatele", en: "set by the operator"}
   limits:
-    cs: "Provozuje je třetí strana; portál neodpovídá za jejich obsah ani dostupnost. Fylogenetické stromy nejsou specifické pro ČR. Odpadní vody SZÚ nemají strojově čitelný export."
-    en: "Run by third parties; the portal is not responsible for their content or availability. The phylogenetic trees are not specific to Czechia. SZÚ wastewater data have no machine-readable export."
-  pages: ["/dashboards/nextstrain-sarscov2", "/dashboards/nextstrain-influenza", "/dashboards/wastewater-monitoring"]
+    cs: "Externí fylogenetické stromy zahrnují i jiné země než Česko."
+    en: "The external phylogenetic trees include countries beyond Czechia."
+  pages: ["/dashboards/nextstrain-sarscov2", "/dashboards/nextstrain-influenza"]
+
+- id: szu-wastewater
+  link_only: true
+  name: {cs: "Česká mapa sledování odpadních vod", en: "Czech wastewater surveillance map"}
+  publisher: {cs: "Státní zdravotní ústav", en: "National Institute of Public Health (SZÚ)"}
+  url: "https://arcg.is/PyKSy1"
+  spatial:
+    identifier: "https://www.geonames.org/3077311/"
+    name: {cs: "Česko", en: "Czechia"}
+  licence:
+    name: {cs: "Pouze k prohlížení na webu SZÚ", en: "View only on the provider’s site"}
+    url: "https://www.arcgis.com/home/item.html?id=edf5d157c31741a3b28e9aaa99d21d93"
+    open: false
+    verified: "2026-12-23"
+  format: {cs: "odkaz", en: "link"}
+  coverage: {cs: "Česko", en: "Czechia"}
+  grain: {cs: "mapa", en: "map"}
+  frequency: {cs: "podle SZÚ", en: "set by SZÚ"}
+  limits:
+    cs: "Na mapu odkazujeme. O dalším využití dat rozhoduje SZÚ."
+    en: "The portal links to the map. Contact SZÚ about further reuse."
+  pages: ["/dashboards/wastewater-monitoring"]
 
 - id: ena
   name: { cs: "Evropský archiv nukleotidových sekvencí (ENA)", en: "European Nucleotide Archive (ENA)" }
@@ -454,3 +479,134 @@
   frequency: {cs: "týdně", en: "weekly"}
   limits: {cs: "Veřejně bez souřadnic a bez obce; okresy jsou v tabulce jako seznam nezávislý na číslech ohnisek, takže je k nim nelze přiřadit. Slouží jen ke kontrole počtů a čerstvosti.", en: "Publicly without coordinates or municipality; districts appear as a list independent of the outbreak references, so they cannot be paired. Used only to check counts and freshness."}
   pages: ["/dashboards/animal-diseases"]
+
+# European context
+- id: foph-tbe
+  chart: europe_tbe
+  download_type: application/zip
+  name: {cs: "Klíšťová encefalitida ve Švýcarsku a Lichtenštejnsku", en: "Tick-borne encephalitis in Switzerland and Liechtenstein"}
+  publisher: "Swiss Federal Office of Public Health (FOPH)"
+  url: "https://www.idd.bag.admin.ch/en/diseases/fsme/data"
+  download: "https://idd.bag.admin.ch/api/v1/export/latest/TBE_oblig/zip"
+  spatial:
+    identifier: "CHFL"
+    name: {cs: "Švýcarsko a Lichtenštejnsko", en: "Switzerland and Liechtenstein"}
+  licence:
+    name: {cs: "Volné užití s uvedením zdroje", en: "Open use with attribution"}
+    url: "https://opendata.swiss/en/terms-of-use#terms_by"
+    open: true
+    verified: "2026-12-23"
+  citation: "Swiss Federal Office of Public Health. Tick-borne encephalitis, mandatory reporting system. https://www.idd.bag.admin.ch/en/diseases/fsme/data. Via Swiss Pathogens Portal (RRID:SCR_025457)."
+  format: "CSV + JSON (ZIP)"
+  coverage: {cs: "Společná řada od roku 2018", en: "Combined series from 2018"}
+  grain: {cs: "měsíc, obě země dohromady", en: "month, both countries together"}
+  frequency: {cs: "měsíčně, srovnání po uzavření roku", en: "monthly, comparison uses full years"}
+  limits: {cs: "FOPH obvykle používá datum prvního odběru. Česko pracuje s měsícem hlášení. Podíly nevypovídají o riziku nákazy.", en: "FOPH generally uses the first sample date. Czechia uses the month of notification. Shares cannot establish infection risk."}
+  pages: ["/dashboards/infectious-diseases-vector"]
+
+- id: foph-salmonellosis
+  chart: europe_salmonellosis
+  download_type: application/zip
+  name: {cs: "Salmonelóza ve Švýcarsku a Lichtenštejnsku", en: "Salmonellosis in Switzerland and Liechtenstein"}
+  publisher: "Swiss Federal Office of Public Health (FOPH)"
+  url: "https://www.idd.bag.admin.ch/en/diseases/salmonellosis/data"
+  download: "https://idd.bag.admin.ch/api/v1/export/latest/SALMONELLOSIS_oblig/zip"
+  spatial:
+    identifier: "CHFL"
+    name: {cs: "Švýcarsko a Lichtenštejnsko", en: "Switzerland and Liechtenstein"}
+  licence:
+    name: {cs: "Volné užití s uvedením zdroje", en: "Open use with attribution"}
+    url: "https://opendata.swiss/en/terms-of-use#terms_by"
+    open: true
+    verified: "2026-12-23"
+  citation: "Swiss Federal Office of Public Health. Salmonellosis, mandatory reporting system. https://www.idd.bag.admin.ch/en/diseases/salmonellosis/data. Via Swiss Pathogens Portal (RRID:SCR_025457)."
+  format: "CSV + JSON (ZIP)"
+  coverage: {cs: "Společná řada od roku 2018", en: "Combined series from 2018"}
+  grain: {cs: "měsíc, obě země dohromady", en: "month, both countries together"}
+  frequency: {cs: "měsíčně, srovnání po uzavření roku", en: "monthly, comparison uses full years"}
+  limits: {cs: "FOPH obvykle používá datum prvního odběru. Česko pracuje s měsícem hlášení. Podíly nevypovídají o riziku nákazy.", en: "FOPH generally uses the first sample date. Czechia uses the month of notification. Shares cannot establish infection risk."}
+  pages: ["/dashboards/infectious-diseases-gastro"]
+
+- id: foph-shigellosis
+  chart: europe_shigellosis
+  download_type: application/zip
+  name: {cs: "Shigelóza ve Švýcarsku a Lichtenštejnsku", en: "Shigellosis in Switzerland and Liechtenstein"}
+  publisher: "Swiss Federal Office of Public Health (FOPH)"
+  url: "https://www.idd.bag.admin.ch/en/diseases/shigellosis/data"
+  download: "https://idd.bag.admin.ch/api/v1/export/latest/SHIGELLOSIS_oblig/zip"
+  spatial:
+    identifier: "CHFL"
+    name: {cs: "Švýcarsko a Lichtenštejnsko", en: "Switzerland and Liechtenstein"}
+  licence:
+    name: {cs: "Volné užití s uvedením zdroje", en: "Open use with attribution"}
+    url: "https://opendata.swiss/en/terms-of-use#terms_by"
+    open: true
+    verified: "2026-12-23"
+  citation: "Swiss Federal Office of Public Health. Shigellosis, mandatory reporting system. https://www.idd.bag.admin.ch/en/diseases/shigellosis/data. Via Swiss Pathogens Portal (RRID:SCR_025457)."
+  format: "CSV + JSON (ZIP)"
+  coverage: {cs: "Společná řada od roku 2018", en: "Combined series from 2018"}
+  grain: {cs: "měsíc, obě země dohromady", en: "month, both countries together"}
+  frequency: {cs: "měsíčně, srovnání po uzavření roku", en: "monthly, comparison uses full years"}
+  limits: {cs: "FOPH obvykle používá datum prvního odběru. Česko pracuje s měsícem hlášení. Podíly nevypovídají o riziku nákazy.", en: "FOPH generally uses the first sample date. Czechia uses the month of notification. Shares cannot establish infection risk."}
+  pages: ["/dashboards/infectious-diseases-gastro"]
+
+- id: ecdc-sentinel
+  chart: europe_flu
+  name: {cs: "Chřipka ve vybraných ordinacích v pěti zemích", en: "Sentinel influenza testing across five countries"}
+  publisher: "ECDC / WHO Europe"
+  url: "https://erviss.org/"
+  download: "https://raw.githubusercontent.com/EU-ECDC/Respiratory_viruses_weekly_data/main/data/sentinelTestsDetectionsPositivity.csv"
+  spatial:
+    identifier: "CZ DE AT PL SK"
+    name: {cs: "Česko, Německo, Rakousko, Polsko a Slovensko", en: "Czechia, Germany, Austria, Poland and Slovakia"}
+  licence:
+    name: {cs: "Podmínky ECDC pro data třetích stran", en: "ECDC third-party data notice"}
+    url: "https://www.ecdc.europa.eu/en/ecdc-intellectual-property-notices"
+    open: false
+    verified: "2026-12-23"
+  citation: "Dataset provided by ECDC based on data provided by public health authorities, scientific institutes or health care providers in the relevant reporting countries and/or by WHO."
+  format: "CSV"
+  coverage: {cs: "Posledních 11 týdnů v souboru", en: "Last 11 weeks of the file"}
+  grain: {cs: "týden a země", en: "week and country"}
+  frequency: {cs: "týdně", en: "weekly"}
+  limits: {cs: "Výběr pacientů i počty testů se liší. Podíl pozitivních testů nelze vztáhnout na celou populaci. Rozporná data nezobrazujeme.", en: "Testing policies and sample sizes differ. Positivity cannot be extrapolated to all residents. Conflicting results are withheld."}
+  pages: ["/dashboards/influenza-surveillance"]
+
+- id: slu-seec
+  chart: europe_sweden
+  name: {cs: "Respirační viry v odpadních vodách ve Švédsku", en: "Respiratory viruses in Swedish wastewater"}
+  publisher: "SLU–SEEC / SciLifeLab"
+  url: "https://www.pathogens.se/dashboards/slu-wastewater/"
+  spatial:
+    identifier: "https://www.geonames.org/2661886/"
+    name: {cs: "Švédsko", en: "Sweden"}
+  licence:
+    name: {cs: "CC BY 4.0", en: "CC BY 4.0"}
+    url: "https://creativecommons.org/licenses/by/4.0/"
+    open: true
+    verified: "2026-12-23"
+  citation: "Székely AJ, Malmberg M, Coker S, Vargas J, Mohamed N, Dafalla I, Petrini F, Davies L, Cekol A (2026). Dataset of SARS-CoV-2, RSV, influenza A and influenza B virus content in wastewater samples from wastewater treatment plants in Sweden. https://doi.org/10.17044/scilifelab.14256317. Pathogens Portal Sweden."
+  format: "CSV"
+  coverage: {cs: "Až 15 týdnů po změně metodiky", en: "Up to 15 weeks after the method change"}
+  grain: {cs: "odběrné místo, datum a virus", en: "site, sampling date and virus"}
+  frequency: {cs: "týdně", en: "weekly"}
+  limits: {cs: "Záchyt ve vzorku neurčuje počet nemocných. Do součtu zahrnujeme pouze platné vzorky.", en: "Only valid samples enter the total. A detection cannot establish the number of people who are ill."}
+  pages: ["/dashboards/wastewater-monitoring"]
+
+- id: europe-pmc
+  chart: europe_papers
+  name: {cs: "Publikace s českou afiliací", en: "Publications with a Czech affiliation"}
+  publisher: "EMBL-EBI / Europe PMC"
+  url: "https://europepmc.org/"
+  licence:
+    name: {cs: "Podmínky užití EMBL-EBI", en: "EMBL-EBI terms of use"}
+    url: "https://www.ebi.ac.uk/about/terms-of-use/"
+    open: false
+    verified: "2026-12-23"
+  citation: "Europe PMC, EMBL-EBI. Bibliographic metadata for PubMed records. https://europepmc.org/"
+  format: "JSON"
+  coverage: {cs: "Tři novější články a přehled za šest uzavřených let", en: "Three recent titles and six full years of records"}
+  grain: {cs: "publikace", en: "publication"}
+  frequency: {cs: "dotaz jednou týdně", en: "checked weekly"}
+  limits: {cs: "Adresa pracoviště autora neurčuje místo studie. U přehledu za šest let prohledáváme i abstrakty.", en: "An affiliation does not establish a study location. The six-year search also covers abstracts."}
+  pages: ["/dashboards/infectious-diseases-vector"]

@@ -1,0 +1,40 @@
+{{- $d := .d -}}
+{{- $en := .en -}}
+{{- $date := cond $en "2 Jan 2006" "2. 1. 2006" -}}
+{{- $short := cond $en "2 Jan" "2. 1." -}}
+{{- $labels := dict "+" (cond $en "Detected" "Záchyt") "-" (cond $en "Negative" "Negativní") "x" (cond $en "Invalid" "Neplatný") "." (cond $en "No record" "Bez záznamu") -}}
+{{- $viruses := dict "fluA" (cond $en "Influenza A" "Chřipka A") "fluB" (cond $en "Influenza B" "Chřipka B") "rsv" "RSV" "covid" "SARS-CoV-2" -}}
+<div class="eu-line eu-intro">
+  <p>{{ cond $en "One result per treatment plant and sampling week. A detection shows that the virus was found in the sample. It cannot tell us how many people were ill." "Každý řádek představuje jednu čistírnu odpadních vod. Záchyt ukazuje přítomnost viru ve vzorku. Počet nemocných z něj určit nelze." }}</p>
+  <div class="eu-selects">
+    <label class="eu-control" hidden>Virus
+      <select data-eu-virus>{{ range slice "fluA" "fluB" "rsv" "covid" }}<option value="{{ . }}">{{ index $viruses . }}</option>{{ end }}</select>
+    </label>
+    <label class="eu-control" hidden>{{ cond $en "Sample date" "Datum odběru" }}
+      <select data-eu-date>{{ range $i, $v := $d.dates }}<option value="{{ $i }}" {{ if eq (add $i 1) (len $d.dates) }}selected{{ end }}>{{ (time.AsTime $v).Format $date }}</option>{{ end }}</select>
+    </label>
+  </div>
+</div>
+<div class="eu-water-summary" aria-live="polite" aria-atomic="true" hidden></div>
+<div class="eu-key">
+  {{ range $key := slice "+" "-" "x" "." }}
+    <span><b data-result="{{ $key }}" aria-hidden="true">{{ $key }}</b> <span data-label="{{ $key }}">{{ index $labels $key }}</span></span>
+  {{ end }}
+</div>
+<p class="eu-period"><span data-eu-target>{{ index $viruses "fluA" }}</span> · {{ (time.AsTime (index $d.dates 0)).Format $date }} – {{ (time.AsTime (index (last 1 $d.dates) 0)).Format $date }}</p>
+<div class="eu-scroll" tabindex="0" role="region" aria-label="{{ cond $en "Results by site and date" "Výsledky podle místa a data" }}">
+  <table data-no-datatable class="eu-matrix eu-se">
+    <thead><tr><th scope="col">{{ cond $en "Sampling site" "Odběrné místo" }}</th>
+      {{ range $d.dates }}<th scope="col" title="{{ . }}">{{ (time.AsTime .).Format $short }}</th>{{ end }}
+    </tr></thead>
+    <tbody>{{ range $i, $site := $d.sites }}
+      <tr><th scope="row">{{ $site }}</th>
+        {{ range split (index $d.results.fluA $i) "" }}
+          <td data-result="{{ . }}" aria-label="{{ index $labels . }}">{{ . }}</td>
+        {{ end }}
+      </tr>
+    {{ end }}</tbody>
+  </table>
+</div>
+<p class="eu-note">{{ cond $en "Only valid samples enter the total. The Swedish series starts after the laboratory method changed in week 36 of 2026." "Do součtu vstupují pouze platné vzorky. Švédská řada začíná po změně laboratorní metody ve 36. týdnu roku 2026." }}</p>
+<p class="eu-credit">Székely et al. · SLU–SEEC / <a href="https://www.pathogens.se/dashboards/slu-wastewater/">Pathogens Portal Sweden</a> · <a href="https://doi.org/10.17044/scilifelab.14256317">SciLifeLab</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>

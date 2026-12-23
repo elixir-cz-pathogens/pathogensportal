@@ -79,6 +79,13 @@ reports arrives through EWS.
 
 {{< chart id="isinMonthly" src="/data/charts/isin_monthly_trend.json" type="line" period="page" breaks="true" title="Seasonal course — monthly case counts" height="380"  note="Absolute monthly counts of reported cases, whole country. Since July 2025 (dashed line) part of the reports arrives through EWS; the series “Other spirochaetal infections” (mostly Lyme disease) and “Varicella” are not comparable with earlier years from then on." >}}
 
+{{% if-data file="europe_tbe.json" %}}
+Compare the timing of [tick-borne encephalitis](../infectious-diseases-vector/#europe-tbe) in Czechia with Switzerland and Liechtenstein.
+{{% /if-data %}}
+{{% if-data file="europe_salmonellosis.json" %}}
+Compare [intestinal infections](../infectious-diseases-gastro/#europe-gastro) across the same reporting systems.
+{{% /if-data %}}
+
 ---
 
 ### Age

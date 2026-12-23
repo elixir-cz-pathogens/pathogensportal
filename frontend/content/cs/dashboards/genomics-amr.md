@@ -46,3 +46,7 @@ Portál nic nepočítá — jen z výsledků vybírá české izoláty a sčít�
   molekulárních dat neklade omezení ·
   Úpravy: výběr českých izolátů, zařazení genů do skupin a součty dělá Pathogen Portal.
 </p>
+
+### Jak Norsko zveřejňuje výsledky laboratorních testů
+
+[Atlas NORM na norském portálu](https://www.pathogens.no/dashboards/norm-atlas) ukazuje výsledky laboratorních testů citlivosti na antibiotika. Gen nalezený v genomu může být neaktivní. Obě metody proto odpovídají na různé otázky a jejich výsledky nelze přímo srovnávat.

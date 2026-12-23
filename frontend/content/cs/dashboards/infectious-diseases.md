@@ -78,6 +78,13 @@ přes EWS.
 
 {{< chart id="isinMonthly" src="/data/charts/isin_monthly_trend.json" type="line" period="page" breaks="true" title="Sezónní průběh — měsíční počty případů" height="380"  note="Absolutní měsíční počty hlášených případů, celá ČR. Od července 2025 (přerušovaná čára) přichází část hlášení přes EWS; řady „Jiné spirochetové infekce“ (převážně borelióza) a „Plané neštovice“ od té doby nejsou srovnatelné s předchozími roky." >}}
 
+{{% if-data file="europe_tbe.json" %}}
+Porovnejte sezónní průběh [klíšťové encefalitidy](../infectious-diseases-vector/#europe-tbe) v Česku a ve Švýcarsku s Lichtenštejnskem.
+{{% /if-data %}}
+{{% if-data file="europe_salmonellosis.json" %}}
+Podobné srovnání nabízíme i pro [střevní infekce](../infectious-diseases-gastro/#europe-gastro).
+{{% /if-data %}}
+
 ---
 
 ### Věk

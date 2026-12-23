@@ -1,0 +1,55 @@
+{{/* One small, validated snapshot per panel. Hugo renders usable HTML from
+     the same data the controls enhance. No third-party request at page load.
+     If a feed has not shipped yet, omit only that comparison. */}}
+{{- $part := .Get "part" -}}
+{{- $en := eq .Site.Language.Lang "en" -}}
+{{- if not (in (slice "tbe" "gastro" "flu" "sweden" "papers") $part) }}{{ errorf "Unknown European panel %q" $part }}{{ end -}}
+{{- $charts := slice -}}
+{{- range slice (.Get "src") (.Get "other") -}}
+  {{- with . -}}
+    {{- if not (findRE "^/data/charts/europe_[a-z]+[.]json$" .) }}{{ errorf "Bad European chart path %q" . }}{{ end -}}
+    {{- $path := printf "static%s" . -}}
+    {{- if os.FileExists $path }}{{ $charts = $charts | append (os.ReadFile $path | transform.Unmarshal) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $checks := dict -}}
+{{- $path := "static/data/charts/last_checked.json" -}}
+{{- if os.FileExists $path }}{{ $checks = (os.ReadFile $path | transform.Unmarshal).charts }}{{ end -}}
+{{- if or $charts (eq $part "papers") }}
+<section class="pp-card pp-eu" id="europe-{{ $part }}" data-eu="{{ $part }}" lang="{{ .Site.Language.Lang }}" aria-labelledby="europe-{{ $part }}-title">
+  <header class="eu-heading">
+    <div>
+      <span class="eu-kicker">{{ cond (eq $part "papers") (cond $en "Czech research" "Česká pracoviště") (cond $en "European context" "Evropské souvislosti") }}</span>
+      <h3 id="europe-{{ $part }}-title">{{ index (dict
+        "tbe" (cond $en "What share of tick-borne encephalitis cases falls in autumn?" "Jaký podíl případů klíšťové encefalitidy připadá na podzim?")
+        "gastro" (cond $en "When are intestinal infections recorded?" "Kdy se hlásí nejvíc střevních infekcí?")
+        "flu" (cond $en "Influenza in Czechia and its neighbours" "Chřipka v Česku a sousedních zemích")
+        "sweden" (cond $en "Respiratory viruses in Swedish wastewater" "Respirační viry v odpadních vodách ve Švédsku")
+        "papers" (cond $en "Tick-borne encephalitis in the literature" "Výzkum klíšťové encefalitidy")) $part }}</h3>
+    </div>
+    {{ if gt (len $charts) 1 }}
+      <label class="eu-control" hidden>{{ cond $en "Diagnosis" "Diagnóza" }}
+        <select data-eu-disease>{{ range $charts }}
+          <option value="{{ .code }}">{{ if eq .code "A02" }}{{ cond $en "Salmonellosis" "Salmonelóza" }}{{ else }}{{ cond $en "Shigellosis" "Shigelóza" }}{{ end }}</option>
+        {{ end }}</select>
+      </label>
+    {{ end }}
+  </header>
+  {{ range $charts }}
+    {{ $checked := (index $checks .meta.chart_id).checked }}
+    {{ $kind := cond (isset . "years") "season" $part }}
+    {{ $ctx := dict "d" . "en" $en "kind" $kind "checked" $checked }}
+    <div data-eu-panel="{{ $kind }}" {{ with .code }}data-code="{{ . }}"{{ end }}>
+      {{ partial (printf "europe/%s.html" $kind) $ctx }}
+      {{ partial "europe/sources.html" $ctx }}
+      <script type="application/json" data-eu-json>{{ . | jsonify | safeJS }}</script>
+    </div>
+  {{ end }}
+  {{ if eq $part "papers" }}
+    <p class="eu-search">
+      <a href="https://pubmed.ncbi.nlm.nih.gov/?term=%22tick-borne%20encephalitis%22%5Btiab%5D%20AND%20%28%22Czech%20Republic%22%5Bad%5D%20OR%20Czechia%5Bad%5D%29&amp;sort=date">{{ cond $en "Search all years in PubMed" "Vyhledat v PubMed za všechny roky" }} ↗</a>
+      <span>{{ cond $en "Title or abstract, Czech affiliation, most recently indexed first." "Hledá v názvu i abstraktu u článků s českou afiliací. Nejnověji přidané záznamy jsou nahoře." }}</span>
+    </p>
+  {{ end }}
+</section>
+{{- end }}

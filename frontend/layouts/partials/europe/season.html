@@ -1,0 +1,76 @@
+{{- $d := .d -}}
+{{- $en := .en -}}
+{{- $start := index $d.years 0 -}}
+{{- $end := index (last 1 $d.years) 0 -}}
+{{- $months := cond $en (split "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec" " ") (split "led úno bře dub kvě čvn čvc srp zář říj lis pro" " ") -}}
+{{- $cz := cond $en "Czechia" "Česko" -}}
+{{- $ch := cond $en "Switzerland and Liechtenstein" "Švýcarsko a Lichtenštejnsko" -}}
+<div class="eu-line eu-intro">
+  <p>
+    {{ if eq $d.code "A02" }}<strong>{{ cond $en "Salmonellosis" "Salmonelóza" }} · A02</strong><br>
+    {{ else if eq $d.code "A03" }}<strong>{{ cond $en "Shigellosis" "Shigelóza" }} · A03</strong><br>{{ end }}
+    {{ cond $en "Each month’s share of recorded cases, calculated separately for the two reporting systems." "Podíl případů v jednotlivých měsících. V každém systému počítáme podíly z jeho vlastního součtu." }}
+  </p>
+  <label class="eu-control" hidden>{{ cond $en "Period" "Období" }}
+    <select data-eu-year>
+      <option value="all">{{ $start }}–{{ $end }}</option>
+      {{ range collections.Reverse $d.years }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+    </select>
+  </label>
+</div>
+<div class="eu-summary" aria-live="polite" aria-atomic="true">
+  <div class="eu-season-label">{{ cond $en "Share in autumn" "Podíl na podzim" }}<span>{{ cond $en "September to November" "září až listopad" }}</span></div>
+  {{ range $key := slice "cz" "chfl" }}
+    {{ $n := 0 }}{{ $autumn := 0 }}
+    {{ range index $d $key }}
+      {{ $n = add $n (math.Sum .) }}
+      {{ $autumn = add $autumn (math.Sum (first 3 (after 8 .))) }}
+    {{ end }}
+    <div data-eu-share="{{ $key }}">
+      <span class="eu-label"><i aria-hidden="true"></i>{{ cond (eq $key "cz") $cz $ch }}</span>
+      <b>{{ $val := printf "%.1f" (div (mul $autumn 100.0) $n) }}{{ cond $en $val (replace $val "." ",") }}%</b>
+      <span data-eu-count>{{ $autumn }} / {{ $n }}</span>
+    </div>
+  {{ end }}
+</div>
+<div data-eu-plot hidden>
+  <div class="eu-bars" role="group" aria-label="{{ cond $en "Share by month" "Podíl podle měsíce" }}"></div>
+  <p class="eu-readout" aria-live="polite" aria-atomic="true"></p>
+</div>
+<details class="eu-values" open>
+  <summary>{{ cond $en "Monthly totals and shares" "Měsíční počty a podíly" }} · <span data-eu-period>{{ $start }}–{{ $end }}</span></summary>
+  <div class="eu-scroll" tabindex="0" role="region" aria-label="{{ cond $en "Monthly cases" "Případy podle měsíců" }}">
+    <table data-no-datatable class="eu-table">
+      <thead><tr><th scope="col">{{ cond $en "Month" "Měsíc" }}</th><th scope="col">{{ $cz }}</th><th scope="col">{{ $ch }}</th></tr></thead>
+      <tbody>{{ range $i, $month := $months }}
+        <tr><th scope="row">{{ $month }}</th>
+          {{ range $key := slice "cz" "chfl" }}
+            {{ $sum := 0 }}{{ $total := 0 }}
+            {{ range index $d $key }}{{ $sum = add $sum (index . $i) }}{{ $total = add $total (math.Sum .) }}{{ end }}
+            {{ $pct := printf "%.1f" (div (mul $sum 100.0) $total) }}
+            <td>{{ $sum }} ({{ cond $en $pct (replace $pct "." ",") }}%)</td>
+          {{ end }}
+        </tr>
+      {{ end }}</tbody>
+    </table>
+  </div>
+</details>
+<p class="eu-note">
+  {{/* Only make the all-years statement when every year supports it. */}}
+  {{ $higher := true }}
+  {{ range $i, $czYear := $d.cz }}
+    {{ $chYear := index $d.chfl $i }}
+    {{ $czAutumn := math.Sum (first 3 (after 8 $czYear)) }}
+    {{ $chAutumn := math.Sum (first 3 (after 8 $chYear)) }}
+    {{ if le (mul $czAutumn (math.Sum $chYear)) (mul $chAutumn (math.Sum $czYear)) }}
+      {{ $higher = false }}
+    {{ end }}
+  {{ end }}
+  {{ if and $higher (gt (len $d.years) 1) }}
+    <strong data-eu-all>{{ if $en }}Czechia had a larger autumn share in every year from {{ $start }} to {{ $end }}.{{ else }}V každém roce od {{ $start }} do {{ $end }} byl podíl podzimních případů v Česku vyšší.{{ end }}</strong>
+  {{ end }}
+  {{ cond $en "Czechia uses the month of notification. The Swiss system usually uses the first sample date. The chart shows timing. It cannot tell us where infection is more likely." "V Česku rozhoduje měsíc hlášení, ve švýcarském systému obvykle datum prvního odběru. Z grafu lze vyčíst rozložení v čase. Nelze z něj určit, kde je vyšší riziko nákazy." }}
+  {{ if ne $d.code "A84" }}{{ cond $en "This comparison is exploratory because case definitions differ." "Jde o orientační srovnání, protože se definice případů liší." }}{{ end }}
+  {{ if eq $d.code "A03" }}{{ cond $en "Small counts make this pattern sensitive to individual cases." "Při malých počtech ovlivní podíly i jednotlivé případy." }}{{ end }}
+</p>
+<p class="eu-credit">ÚZIS ČR · ISIN {{ $d.code }} &nbsp; / &nbsp; <a href="{{ (index $d.meta.sources 1).landing_page }}">FOPH</a> · <a href="https://pathogensportal.ch/">Swiss Pathogens Portal</a></p>

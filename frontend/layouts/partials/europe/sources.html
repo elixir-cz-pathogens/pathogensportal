@@ -1,0 +1,55 @@
+{{- $d := .d -}}
+{{- $en := .en -}}
+{{- $format := cond $en "2 Jan 2006" "2. 1. 2006" -}}
+{{- $path := printf "data/charts/%s.json" $d.meta.chart_id -}}
+<footer class="eu-foot">
+  <div class="eu-line">
+    <div class="eu-stamps">
+      {{ with $d.meta.release }}
+        <span>{{ cond $en "Source file" "Soubor zdroje" }} <time datetime="{{ . }}">{{ (time.AsTime .).Format $format }}</time></span>
+      {{ end }}
+      {{ with .checked }}
+        <span>{{ cond $en "Checked" "Ověřeno" }} <time data-eu-check datetime="{{ . }}">{{ (time.AsTime .).Format $format }}</time></span>
+      {{ end }}
+      <strong hidden data-eu-stale>{{ cond $en "Check the dates. Updates may be delayed." "Aktualizace se mohla zpozdit. Zkontrolujte datum dat." }}</strong>
+    </div>
+    <div class="eu-files">
+      <button type="button" data-eu-csv hidden>{{ cond $en "Download CSV" "Stáhnout CSV" }}</button>
+      <a href="{{ $path | relURL }}" download>{{ cond $en "Full JSON" "Úplná data JSON" }}</a>
+    </div>
+  </div>
+  <details>
+    <summary>{{ cond $en "Sources, methods and reuse" "Zdroje, metodika a podmínky užití" }}</summary>
+    {{ if eq .kind "season" }}
+      <p>{{ cond $en "For each series we add the counts for a given month across all selected years and divide by the total for those years. Only whole years covered by both systems enter the chart. Czech EWS reports are already included. Where a covered month has no row for this diagnosis, we count zero reports." "Pro každý měsíc sečteme případy za vybrané roky a výsledek vydělíme celkovým počtem případů v daném systému za stejné období. Zahrnujeme jen celé roky s daty z obou systémů. Hlášení EWS jsou už v českých počtech zahrnuta. Pokud v pokrytém měsíci chybí řádek pro danou diagnózu, počítáme nula hlášení." }}</p>
+      {{ with $d.no_report }}<p>{{ cond $en "Czech months without a diagnosis row" "Měsíce bez řádku pro danou diagnózu v Česku" }} · {{ delimit . ", " }}</p>{{ end }}
+      <p>{{ cond $en "Swiss case definition" "Švýcarská definice případu" }} ·
+        {{ if eq $d.code "A84" }}{{ cond $en "possible, probable and confirmed cases." "možné, pravděpodobné i potvrzené případy." }}
+        {{ else }}{{ cond $en "confirmed cases." "potvrzené případy." }}{{ end }}
+        {{ if eq $d.code "A02" }}{{ cond $en "The Czech series covers other salmonella infections (A02)." "Česká řada zahrnuje jiné infekce salmonelami (A02)." }}{{ end }}
+        {{ if eq $d.code "A03" }}{{ cond $en "A few cases can shift a monthly share considerably." "I několik případů může výrazně změnit měsíční podíl." }}{{ end }}
+        <a href="https://www.nzip.cz/data-hub/datove-sady/138/schema">{{ cond $en "ISIN fields" "Popis dat ISIN" }}</a> ·
+        <a href="{{ replace (index $d.meta.sources 1).landing_page "/data" "/statistic" }}">{{ cond $en "FOPH definitions" "Definice FOPH" }}</a> ·
+        <a href="https://pathogensportal.ch/">Swiss Pathogens Portal</a> · RRID:SCR_025457
+      </p>
+    {{ else if eq .kind "flu" }}
+      <p>{{ cond $en "All ages, total influenza, primary care sentinel surveillance. Identical records count once. We withhold conflicting observations and check percentages against the counts. Recent weeks can be revised." "Všechny věkové skupiny, chřipka celkem, sentinelová síť praktických lékařů. Shodné záznamy počítáme jednou. Rozporné hodnoty nezobrazujeme a procenta ověřujeme podle počtů. Údaje z posledních týdnů se mohou změnit." }}</p>
+    {{ else if eq .kind "sweden" }}
+      <p>{{ cond $en "SLU–SEEC changed methods in week 36 of 2026. We show up to 15 weeks starting after that week, with four targets and the original result categories. We restored the Swedish spelling of site names." "SLU–SEEC změnilo postup ve 36. týdnu roku 2026. Z následujícího období zobrazujeme až 15 týdnů pro čtyři viry. Zachováváme původní kategorie výsledků a doplňujeme švédskou diakritiku v názvech míst." }}
+        <a href="https://doi.org/10.17044/scilifelab.14256317">DOI 10.17044/scilifelab.14256317</a>
+      </p>
+    {{ else }}
+      <p>{{ cond $en "We use PubMed records in Europe PMC. At least one affiliation contains Czech Republic or Czechia. A data link can point to related material and does not guarantee open access to the underlying data." "V Europe PMC vybíráme záznamy z PubMed, u nichž alespoň jedna adresa pracoviště obsahuje Czech Republic nebo Czechia. Odkaz na související data nezaručuje volný přístup k původním datům." }}
+        <a href="{{ $d.window.papers.query }}">{{ cond $en "Six-year search" "Dotaz za šest let" }}</a> ·
+        <a href="{{ $d.window.linked.query }}">{{ cond $en "With data links" "S odkazem na data" }}</a>
+      </p>
+    {{ end }}
+    {{ range $d.meta.sources }}
+      <p><a href="{{ .landing_page }}">{{ .publisher }}</a>
+        · <a href="{{ .licence.url }}">{{ .licence.name }}</a><br>
+        {{ if ne .id "ecdc-sentinel" }}<span lang="{{ cond (eq .id "uzis-isin") "cs" "en" }}">{{ .citation }}</span>{{ end }}
+      </p>
+    {{ end }}
+    <a href="{{ $d.meta.input }}">{{ if eq .kind "papers" }}{{ cond $en "Query for recent titles" "Dotaz na novější články" }}{{ else if eq .kind "season" }}{{ cond $en "Latest Swiss export (ZIP)" "Poslední švýcarský soubor (ZIP)" }}{{ else }}{{ cond $en "Source file (CSV)" "Zdrojový soubor (CSV)" }}{{ end }}</a>
+  </details>
+</footer>

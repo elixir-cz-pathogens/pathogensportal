@@ -117,6 +117,32 @@ Secrets: copy `deploy/.env.example` to `deploy/.env` and fill it in (it is not c
 (cd backend/website-be && pip install -r requirements.txt && pytest)
 ```
 
+### European comparisons
+
+The `europe` shortcode on the disease, flu and wastewater dashboards reads a small
+`europe_*.json` file from `frontend/static/data/charts/`. The initial HTML, interactive controls
+and CSV export share that snapshot. The full JSON is also linked from the page and its structured
+data. No third-party requests are needed to see the results. A missing file omits its panel.
+The SZÚ map and general PubMed search work even without the European data release.
+
+After a clean Hugo build, run the bilingual checks with the existing tools dependencies.
+
+```bash
+python -m pip install -r tools/requirements.txt
+python tools/check_europe.py              # supports older or partial data releases
+python tools/check_europe.py --complete   # release check with all six files present
+```
+
+For a visual check, change year on the tick-borne page and diagnosis on the gastrointestinal
+page. Check the positive and total tests for a flu week, then select another virus and sampling
+date in the Swedish grid. Verify that downloads match the selected series. A flu CSV includes
+all displayed weeks. A wastewater CSV includes all dates for the selected virus.
+
+The companion generator is `scripts/compute_europe.py` in `pathogensportal-db`.
+Keep the existing release pin until a reviewed data release contains it. A feature-branch
+snapshot supports local review but cannot enable refresh on the server. Regenerate through
+the standard release process when promoting these changes. Never edit generated JSON by hand.
+
 ## Why the libraries are local and not from a CDN
 
 The theme's template originally loaded Bootstrap, Bootstrap Icons, DataTables, jQuery and Chart.js from

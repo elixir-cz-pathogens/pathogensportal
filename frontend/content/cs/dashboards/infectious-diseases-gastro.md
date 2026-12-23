@@ -26,6 +26,8 @@ Diagnózy této skupiny, které ÚZIS zveřejňuje po týdnech až do minulého 
 {{< isin part="weekly" group="gastrointestinal" note="Absolutní počty hlášených případů za kalendářní týden (pondělí až neděle), celá ČR, podle týdenního datového souhrnu ÚZIS. „Z hlášení EWS“ jsou záznamy založené na automatizovaném hlášení; jsou součástí celkového počtu, ne případy navíc. Počet hlášených případů není počet nemocných." note_age="Přepočet na obyvatele je výpočet portálu (jmenovatele ČSÚ), ne oficiální statistika. Věkové skupiny jsou různě široké, proto se neuvádí počet, ale přepočet na 100 tis. obyvatel dané skupiny." >}}
 {{% /if-data %}}
 
+{{< europe part="gastro" src="/data/charts/europe_salmonellosis.json" other="/data/charts/europe_shigellosis.json" >}}
+
 ---
 
 ### Roční počty

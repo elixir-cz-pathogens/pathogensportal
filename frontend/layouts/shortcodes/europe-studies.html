@@ -1,0 +1,19 @@
+{{/* Fixed study periods from the cited BioStudies records. No sample data. */}}
+{{- $en := eq .Site.Language.Lang "en" -}}
+{{- $studies := slice
+  (dict "label" (cond $en "Dead captive birds" "Uhynulí ptáci v zajetí") "author" "van den Brand" "id" "S-BSST1505" "start" 2016)
+  (dict "label" (cond $en "Live wild birds" "Živí volně žijící ptáci") "author" "van der Jeugd" "id" "S-BSST1522" "start" 2016)
+  (dict "label" (cond $en "Dead wild birds" "Uhynulí volně žijící ptáci") "author" "van den Brand" "id" "S-BSST1523" "start" 2016)
+  (dict "label" (cond $en "Mosquitoes" "Komáři") "author" "Münger" "id" "S-BSST1868" "start" 2020) -}}
+<details class="pp-card pp-eu eu-studies" id="europe-studies">
+  <summary>{{ cond $en "One Health in the Netherlands · Four studies of birds and mosquitoes" "Jedno zdraví v Nizozemsku · Čtyři studie ptáků a komárů" }}</summary>
+  <p>{{ cond $en "The bars show when each Dutch study took place. They describe the study periods only. Open a record for the investigators and methods." "Pruhy ukazují, kdy jednotlivé nizozemské studie probíhaly. Údaje o autorech a metodách najdete v záznamech studií." }}</p>
+  {{ range $studies }}
+    <div class="eu-study">
+      <span>{{ .label }}<small>{{ .author }} et al.</small></span>
+      <b class="{{ if eq .start 2020 }}eu-later{{ end }}">{{ .start }}–2022</b>
+      <a href="https://www.ebi.ac.uk/biostudies/studies/{{ .id }}">{{ .id }}</a>
+    </div>
+  {{ end }}
+  <p class="eu-credit"><a href="https://www.pathogensportal.nl/arboviruses_in_birds.html">Pathogens Portal Netherlands</a> · RRID:SCR_026710 · BioStudies (CC0) · {{ cond $en "Accessed 23 Dec 2026" "Ověřeno 23. 12. 2026" }}</p>
+</details>

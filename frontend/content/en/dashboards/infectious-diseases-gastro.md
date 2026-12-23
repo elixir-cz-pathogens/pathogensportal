@@ -26,6 +26,8 @@ The diagnoses of this group that ÚZIS publishes by week, up to the previous wee
 {{< isin part="weekly" group="gastrointestinal" note="Absolute counts of reported cases per calendar week (Monday to Sunday), whole country, from the weekly ÚZIS data summary. “From EWS reports” are records based on automated reporting; they are part of the total, not additional cases. The number of reported cases is not the number of people ill." note_age="Rates per population are computed by the portal (denominators from the Czech Statistical Office), not an official statistic. Age groups differ in width, so the rate per 100,000 population of the group is shown instead of the count." >}}
 {{% /if-data %}}
 
+{{< europe part="gastro" src="/data/charts/europe_salmonellosis.json" other="/data/charts/europe_shigellosis.json" >}}
+
 ---
 
 ### Annual counts
