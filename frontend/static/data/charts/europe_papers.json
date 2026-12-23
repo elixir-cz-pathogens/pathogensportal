@@ -203,14 +203,14 @@
   "meta": {
     "chart_id": "europe_papers",
     "title": {
-      "cs": "Klíšťová encefalitida ve výzkumu českých pracovišť",
+      "cs": "Publikace o klíšťové encefalitidě s českou afiliací",
       "en": "Tick-borne encephalitis papers with a Czech affiliation"
     },
     "metric": "recent_publications",
     "unit": "record",
     "grain": "publication",
     "region": "CZ affiliation",
-    "generated_at": "2026-12-23T15:50:30Z",
+    "generated_at": "2026-12-23T18:26:21Z",
     "source_ids": [
       "europe-pmc"
     ],
