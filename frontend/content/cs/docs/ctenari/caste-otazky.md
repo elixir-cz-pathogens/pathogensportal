@@ -23,13 +23,16 @@ Podle zdroje: některé denně, jiné týdně nebo jednou ročně. Přehled je n
 {{< /faq >}}
 
 {{< faq q="Proč Signály ukazují starý měsíc?" >}}
-Vycházejí z otevřeného exportu dat ISIN, který zatím končí prosincem 2025. Novější měsíce se
+Stránka má dva pohledy. Výchozí pohled Letos vychází z týdenního souhrnu ÚZIS pro 11 častých
+nemocí a vyhodnocuje poslední ukončený měsíc. Pohled Všechny nemoci stojí na otevřeném exportu
+dat ISIN, který vychází jednou ročně (zatím končí prosincem 2025); novější měsíce se v něm
 vyhodnotí, až ÚZIS zveřejní další data.
 {{< /faq >}}
 
 {{< faq q="Mohu data a grafy použít v publikaci nebo prezentaci?" >}}
-Ano. Texty a zpracovaná data portálu jsou pod licencí CC BY 4.0; převzatá data mají licenci
-původního zdroje. Podrobnosti jsou na stránce [Stažení dat a licence](/docs/ctenari/citace-a-data/).
+Ano, s uvedením zdroje. Texty a zpracovaná data portálu jsou pod licencí CC BY 4.0, kromě grafů
+ze zdrojů s omezujícími nebo neuvedenými podmínkami (např. SZÚ, datové souhrny ÚZIS, WHO), kde
+platí podmínky zdroje; převzatá data mají licenci původního zdroje. Podrobnosti jsou na stránce [Stažení dat a licence](/docs/ctenari/citace-a-data/).
 {{< /faq >}}
 
 {{< faq q="Proč jsou u chřipky Praha a Středočeský kraj spolu?" >}}

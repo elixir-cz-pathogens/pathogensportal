@@ -71,6 +71,12 @@
     "Výchozí výběr": "Default selection",
     "Najednou lze zobrazit nejvýš": "At most",
     "řad.": "series can be shown at once.",
+    "Posledních 12 měsíců": "Last 12 months",
+    "změna hlášení": "change in reporting",
+    "Celé období": "Whole period",
+    "V tomto období graf nemá data.": "The chart has no data in this period.",
+    "text sestavený automaticky z dat": "text composed automatically from the data",
+    "text napsal jazykový model z údajů níže": "text written by a language model from the data below",
     "Tabulka": "Table",
     "Skrýt tabulku": "Hide table",
     "Data grafu v tabulce": "Chart data as a table",
@@ -78,6 +84,10 @@
     "statický snímek dat": "static data snapshot",
     "případů": "cases",
     "Celkem nakažených": "Total cases",
+    "V nemocnici s chřipkou": "In hospital with influenza",
+    "V nemocnici s covidem-19": "In hospital with COVID-19",
+    "V nemocnici s RSV": "In hospital with RSV",
+    "V nemocnici s ARI/ILI celkem": "In hospital with ARI/ILI, total",
     "Celkem úmrtí": "Total deaths",
     "Celkem testů": "Total tests",
     "Smrtnost (CFR)": "Case fatality (CFR)",
@@ -126,6 +136,30 @@
     "na 100 000 mužů / žen": "per 100,000 men / women",
     "Signály se nepodařilo načíst": "Signals could not be loaded",
     "nelze rozhodnout": "cannot be decided",
+    "v normě": "within the usual range",
+    "nad obvyklou úrovní": "above the usual level",
+    "nehodnotí se": "not assessed",
+    "změna hlášení": "change in reporting",
+    "hlášeno dosavadním způsobem": "reported the earlier way",
+    "z hlášení EWS": "from EWS reports",
+    "obvyklé rozpětí (2022 – červen 2025)": "usual range (2022 – June 2025)",
+    " % z EWS": " % from EWS",
+    ": hlášené případy za posledních 12 měsíců, část z hlášení EWS zvlášť, šedě obvyklé rozpětí let před EWS": ": reported cases over the last 12 months, the part from EWS reports shown separately, the usual range of the years before EWS in grey",
+    "Víc než obvykle: mez normy je ": "More than usual: the usual range ends at ",
+    ", obvykle bývá ": ", the usual level is ",
+    "V krajích: ": "Regions: ",
+    ", mez ": ", limit ",
+    "V běžném rozpětí: mez normy je ": "Within the usual range, which ends at ",
+    "Nad mezí jen v krajích: ": "Above the limit only in regions: ",
+    "Nad mezí normy, ale jen díky hlášením EWS; nelze rozhodnout, jestli jde o skutečný nárůst.": "Above the usual range, but only thanks to EWS reports; whether it is a real rise cannot be decided.",
+    "Nehodnotí se. EWS zachytil případy, které se dřív nehlásily: hlášených je ": "Not assessed. EWS captures cases that used to go unreported: there are ",
+    "× víc než v minulých letech, převážně kvůli novému způsobu hlášení.": "× more reports than in previous years, mostly because of the new way of reporting.",
+    "Nehodnotí se: srovnatelné historie je zatím málo": "Not assessed: there is not enough comparable history yet",
+    " (minulé roky zkreslila epidemie)": " (an epidemic distorted the previous years)",
+    "Zobrazit čísla v tabulce": "Show the figures in a table",
+    "Měsíc ": "Month ",
+    " · data ÚZIS k ": " · ÚZIS data as of ",
+    "Stav": "State",
     ", z toho ": ", of which ",
     " nelze rozhodnout kvůli novému kanálu hlášení": " cannot be decided because of the new reporting channel",
     "Nárůst může být jen nový kanál hlášení — nelze rozhodnout": "The rise may be just the new reporting channel — cannot be decided",
@@ -356,6 +390,107 @@
     return last < 0 ? null : { first: first, last: last };
   }
 
+  /**
+   * Payload reduced to the series named in the card's `series` attribute ("1",
+   * "0,2"). Each keeps the palette slot of its position in the JSON, so a series
+   * has the same colour whether it shares a card or has one to itself. The mark
+   * comes from the card: the per-series types in the JSON suit the combined chart.
+   */
+  function pickSeries(payload, spec, chartType) {
+    if (!spec) return payload;
+    var wanted = spec.split(",").map(function (s) { return parseInt(s, 10); });
+    var datasets = [];
+    (payload.datasets || []).forEach(function (d, i) {
+      if (wanted.indexOf(i) !== -1) datasets.push(Object.assign({}, d, { type: chartType, ppFixedSlot: i }));
+    });
+    // A wrong index must not leave the card empty.
+    return datasets.length ? Object.assign({}, payload, { datasets: datasets }) : payload;
+  }
+
+  /* ---------------- Period switch ----------------
+   * One switch per page ({{< period-switch >}}) for every chart with
+   * period="page": the last 12 months (default), a calendar year, or everything.
+   * A chart is cut to the period rather than zoomed, so the Y axis, the end
+   * labels and the table all describe what is shown.
+   */
+  var ISO_DATE = /^\d{4}-\d{2}(-\d{2})?$/;   // a day (weekly series) or a month (monthly series)
+  var period = { value: "12m", charts: [] };
+
+  /** First and last label index of the period, or null when no label falls in it. */
+  function periodRange(labels, value) {
+    var first = -1;
+    var last = -1;
+    var end = labels[labels.length - 1];
+    // Twelve months back from the chart's own last date; ISO dates compare as text.
+    var after = value === "12m" ? (parseInt(end.slice(0, 4), 10) - 1) + end.slice(4) : null;
+    labels.forEach(function (label, i) {
+      var inside = value === "all" ? true
+        : after ? label > after
+        : label.slice(0, 4) === value;
+      if (!inside) return;
+      if (first < 0) first = i;
+      last = i;
+    });
+    return first < 0 ? null : { first: first, last: last };
+  }
+
+  /** Copy of the payload cut to the period; arrays keyed by series (test counts) too. */
+  function inPeriod(payload, value) {
+    var range = periodRange(payload.labels, value);
+    function cut(list) {
+      return range && Array.isArray(list) ? list.slice(range.first, range.last + 1) : [];
+    }
+    var out = Object.assign({}, payload, {
+      labels: cut(payload.labels),
+      datasets: (payload.datasets || []).map(function (d) {
+        return Object.assign({}, d, { data: cut(d.data) });
+      })
+    });
+    ["tests", "detections"].forEach(function (key) {
+      var byLabel = payload[key];
+      if (!byLabel || typeof byLabel !== "object") return;
+      out[key] = Object.keys(byLabel).reduce(function (acc, label) {
+        acc[label] = cut(byLabel[label]);
+        return acc;
+      }, {});
+    });
+    return out;
+  }
+
+  /** Buttons of the switch: built from the years the registered charts cover. */
+  function buildPeriodSwitch() {
+    var years = {};
+    period.charts.forEach(function (chart) {
+      chart.labels.forEach(function (label) { years[label.slice(0, 4)] = true; });
+    });
+    var options = [["12m", tr("Posledních 12 měsíců")]]
+      .concat(Object.keys(years).sort().reverse().map(function (y) { return [y, y]; }))
+      .concat([["all", tr("Celé období")]]);
+    document.querySelectorAll("[data-pp-period]").forEach(function (root) {
+      root.querySelector("[data-pp-period-options]").innerHTML = options.map(function (o) {
+        return '<button type="button" class="pp-period__item" data-pp-period-value="' + o[0] +
+          '" aria-pressed="' + (o[0] === period.value) + '">' + escapeHtml(o[1]) + "</button>";
+      }).join("");
+      root.hidden = false;
+    });
+  }
+
+  function initPeriodSwitch() {
+    document.querySelectorAll("[data-pp-period]").forEach(function (root) {
+      // A page whose series are worth seeing whole starts on "all" (period-switch default="all").
+      if (root.getAttribute("data-pp-period")) period.value = root.getAttribute("data-pp-period");
+      root.addEventListener("click", function (event) {
+        var btn = event.target.closest("[data-pp-period-value]");
+        if (!btn || btn.getAttribute("data-pp-period-value") === period.value) return;
+        period.value = btn.getAttribute("data-pp-period-value");
+        document.querySelectorAll("[data-pp-period-value]").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-pp-period-value") === period.value));
+        });
+        period.charts.forEach(function (chart) { chart.redraw(); });
+      });
+    });
+  }
+
   /** Sets colours and widths per the mark specs; ignores colours from the payload. */
   function styleDatasets(datasets, t, chartType) {
     return datasets.map(function (dataset, index) {
@@ -406,6 +541,49 @@
   }
 
   /* ---------------- Chart.js plugins ---------------- */
+
+  /**
+   * Marks a change in reporting on the time axis: a dashed line where a record
+   * of `meta.caveats` with action "break" takes effect. Opt-in per card
+   * (breaks="true"), because the caveats describe a whole source and not every
+   * chart of that source shows the affected series. Without the mark a step
+   * caused by a new reporting channel reads as an outbreak.
+   */
+  var breaks = {
+    id: "ppBreaks",
+    afterDatasetsDraw: function (chart, _args, opts) {
+      if (!opts || !opts.since || !opts.since.length) return;
+      var labels = chart.data.labels || [];
+      var area = chart.chartArea;
+      var ctx = chart.ctx;
+      opts.since.forEach(function (since) {
+        // First label at or after the date; ISO dates and months compare as text.
+        var index = -1;
+        for (var i = 0; i < labels.length; i++) {
+          if (String(labels[i]) >= since) { index = i; break; }
+        }
+        if (index < 1) return; // outside the period shown, or at its very start
+        var x = chart.scales.x.getPixelForValue(index);
+        if (x < area.left || x > area.right) return;
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([4, 4]);
+        ctx.moveTo(x, area.top);
+        ctx.lineTo(x, area.bottom);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = opts.color;
+        ctx.stroke();
+        ctx.font = "11px " + opts.font;
+        ctx.fillStyle = opts.color;
+        ctx.textBaseline = "top";
+        // The label goes to the side with more room.
+        var right = x - area.left < 110;
+        ctx.textAlign = right ? "left" : "right";
+        ctx.fillText(opts.label, x + (right ? 6 : -6), area.top + 2);
+        ctx.restore();
+      });
+    }
+  };
 
   /** Vertical crosshair under the cursor, for reading several series at one point. */
   var crosshair = {
@@ -563,6 +741,12 @@
           }
         },
         ppCrosshair: { color: t.grid },
+        ppBreaks: {
+          since: payload && payload.ppBreaks,
+          label: tr("změna hlášení"),
+          color: t.textSecondary,
+          font: getComputedStyle(document.body).fontFamily
+        },
         ppEndLabels: {
           enabled: lineCount > 0 && lineCount <= 4,
           color: t.textMuted,
@@ -734,20 +918,31 @@
     var initial = null;
     var picker = null;
 
+    var followsPeriod = false; // set once the data is known to have ISO date labels
+    var emptyNote = null;
+
+    /** Palette slot of a switched-on series; a series picked by `series` keeps its own. */
+    function colourSlot(payload, i) {
+      var fixed = payload.datasets[i].ppFixedSlot;
+      return typeof fixed === "number" ? fixed : slots[i];
+    }
+
     function shown(payload, t, chartType) {
       var on = (payload.datasets || []).map(function (d, i) {
-        return slots[i] < 0 ? null : Object.assign({}, d, { ppSlot: slots[i] });
+        return slots[i] < 0 ? null : Object.assign({}, d, { ppSlot: colourSlot(payload, i) });
       }).filter(Boolean);
       return styleDatasets(on, t, chartType);
     }
 
     /** `rebuild` recreates the chart (theme change); otherwise it is updated in place. */
-    function draw(payload, rebuild) {
+    function draw(full, rebuild) {
       var t = tokens();
       var chartType = root.dataset.type || "line";
+      var payload = followsPeriod ? inPeriod(full, period.value) : full;
       var datasets = shown(payload, t, chartType);
       var options = baseOptions(t, datasets, chartType, payload);
       if (instance && !rebuild) {
+        instance.data.labels = payload.labels;
         instance.data.datasets = datasets;
         instance.options = options;
         instance.update();
@@ -757,20 +952,31 @@
           type: chartType,
           data: { labels: payload.labels, datasets: datasets },
           options: options,
-          plugins: [crosshair, endLabels]
+          plugins: [crosshair, endLabels, breaks]
         });
       }
 
+      // A year the series does not reach: say so instead of showing bare axes.
+      var empty = followsPeriod && !payload.labels.length;
+      if (empty && !emptyNote) {
+        emptyNote = document.createElement("p");
+        emptyNote.className = "pp-card__empty";
+        emptyNote.textContent = tr("V tomto období graf nemá data.");
+        root.querySelector(".pp-card__plot").appendChild(emptyNote);
+      }
+      if (emptyNote) emptyNote.hidden = !empty;
+
       var tableWrap = root.querySelector(".pp-table-wrap");
       if (tableWrap) tableWrap.innerHTML = buildTable(payload, datasets);
-      if (picker) syncPicker(t);
+      if (picker) syncPicker(full, t);
     }
 
-    function syncPicker(t) {
+    function syncPicker(payload, t) {
       var count = slots.filter(function (s) { return s >= 0; }).length;
       picker.querySelectorAll("[data-pp-series]").forEach(function (btn) {
-        var slot = slots[+btn.getAttribute("data-pp-series")];
-        var on = slot >= 0;
+        var index = +btn.getAttribute("data-pp-series");
+        var on = slots[index] >= 0;
+        var slot = colourSlot(payload, index);
         btn.setAttribute("aria-pressed", on ? "true" : "false");
         btn.style.setProperty("--pp-series-color", on ? t.series[slot % t.series.length] : "transparent");
         // A ninth series has no colour left in the palette.
@@ -795,12 +1001,27 @@
 
     var done = loadChartData(src)
       .then(function (result) {
-        var payload = result.payload;
+        var payload = pickSeries(result.payload, root.dataset.series, root.dataset.type || "line");
+        if (root.dataset.breaks === "true") {
+          payload = Object.assign({}, payload, {
+            ppBreaks: ((payload.meta || {}).caveats || [])
+              .filter(function (c) { return c.action === "break" && c.since; })
+              .map(function (c) { return String(c.since); })
+          });
+        }
         var skeleton = root.querySelector(".pp-skeleton");
         if (skeleton) skeleton.remove();
         setOrigin(root, result.origin);
         initial = defaultSlots(payload.datasets || []);
         slots = initial.slice();
+        // Without a switch on the page the chart would be stuck on the default period.
+        followsPeriod = root.dataset.period === "page" && !!document.querySelector("[data-pp-period]") &&
+          Array.isArray(payload.labels) && payload.labels.length > 0 &&
+          payload.labels.every(function (label) { return ISO_DATE.test(label); });
+        if (followsPeriod) {
+          period.charts.push({ labels: payload.labels, redraw: function () { draw(payload); } });
+          buildPeriodSwitch();
+        }
         if ((payload.datasets || []).length > 1) {
           picker = seriesPicker(root, payload);
           picker.addEventListener("click", function (event) {
@@ -836,13 +1057,55 @@
     return done;
   }
 
+  /* ---------------- Comment above a chart ----------------
+   * {{< comment >}}: a short text on the latest data, shown as it arrives from
+   * pathogensportal-db — nothing is worded or computed here. `comment.origin`
+   * says whether a template or a language model wrote it; the list under the
+   * text gives the facts behind each sentence. Same data shape and markup as the
+   * comments of the respiratory blocks (pp-resp.js), which draw theirs from the
+   * block's own JSON.
+   */
+  function renderComment(root) {
+    var lang = EN ? "en" : "cs";
+    function field(name) { return root.querySelector('[data-f="' + name + '"]'); }
+    return loadChartData(root.dataset.src)
+      .then(function (result) {
+        var block = ((result.payload || {}).blocks || {})[root.getAttribute("data-pp-comment")];
+        // An older data release without this block: the page looks as it did before.
+        if (!block || !block.comment || !block.facts) { root.remove(); return; }
+        var comment = block.comment;
+        var values = block.facts.values || {};
+        var byId = {};
+        (block.facts.facts || []).forEach(function (f) { byId[f.id] = f; });
+        function filled(text) {
+          return text.replace(/\{(\w+)\}/g, function (_match, key) { return values[key] ? values[key][lang] : ""; });
+        }
+        field("eyebrow").textContent = block.period ? block.period[lang] : "";
+        field("badge").textContent = tr(comment.origin === "template"
+          ? "text sestavený automaticky z dat" : "text napsal jazykový model z údajů níže");
+        field("comment").textContent = comment[lang];
+        field("sources").innerHTML = (comment.sentences || []).map(function (s) {
+          return "<li><span>" + escapeHtml(s[lang]) + "</span><ul>" + (s.facts || []).map(function (id) {
+            return byId[id] ? "<li>" + escapeHtml(filled(byId[id][lang])) + "</li>" : "";
+          }).join("") + "</ul></li>";
+        }).join("");
+        root.hidden = false;
+      })
+      .catch(function () { root.remove(); });
+  }
+
   /* ---------------- Stat tiles ---------------- */
 
   var STAT_FIELDS = [
     { key: "celkem_nakazenych", label: "Celkem nakažených", slot: 1 },
     { key: "celkem_umrti", label: "Celkem úmrtí", slot: 8 },
     { key: "celkem_testu", label: "Celkem testů", slot: 3 },
-    { key: "cfr_pct", label: "Smrtnost (CFR)", slot: 2, suffix: " %" }
+    { key: "cfr_pct", label: "Smrtnost (CFR)", slot: 2, suffix: " %" },
+    // esurv_summary.json — daily ÚZIS e-surveillance: patients in hospital on the day
+    { key: "hosp_aktualne_chripka", label: "V nemocnici s chřipkou", slot: 1 },
+    { key: "hosp_aktualne_covid19", label: "V nemocnici s covidem-19", slot: 2 },
+    { key: "hosp_aktualne_rsv", label: "V nemocnici s RSV", slot: 3 },
+    { key: "hosp_aktualne_ari_ili", label: "V nemocnici s ARI/ILI celkem", slot: 8 }
   ];
 
   function renderStats(root) {
@@ -887,64 +1150,91 @@
   function renderMap(root) {
     var svg = root.querySelector("svg");
     var tooltip = root.querySelector(".pp-tooltip");
+    var card = root.parentNode;
+    var current = null;   // what the regions show now: { regions, labels, unit, year }
+    var wired = false;
 
-    return loadChartData(root.dataset.src)
-      .then(function (result) {
-        var data = result.payload;
-        var regions = data.regions || {};
-        var labels = data.labels || {};
-        // What is being counted. Incidence maps carry "unit" in the JSON; without it
-        // the original wording is kept so older data files behave the same.
-        var unit = data.unit || tr("případů");
-        var values = Object.keys(regions).map(function (code) { return regions[code]; })
-          .filter(function (v) { return v > 0; });
-        var min = Math.min.apply(null, values);
-        var max = Math.max.apply(null, values);
-        var t = tokens();
+    function paint(result) {
+      var data = result.payload;
+      var regions = data.regions || {};
+      // What is being counted. Incidence maps carry "unit" in the JSON; without it
+      // the original wording is kept so older data files behave the same.
+      current = { regions: regions, labels: data.labels || {}, unit: data.unit || tr("případů"), year: data.year };
+      var values = Object.keys(regions).map(function (code) { return regions[code]; })
+        .filter(function (v) { return v > 0; });
+      var min = Math.min.apply(null, values);
+      var max = Math.max.apply(null, values);
+      var t = tokens();
 
-        Object.keys(regions).forEach(function (code) {
-          var path = svg.querySelector('[data-region="' + code + '"]');
-          if (!path) return;
-          var value = regions[code] || 0;
-          var ratio = max === min ? 0.5 : (value - min) / (max - min);
-          path.style.fill = mixHex(t.seqLow, t.seqHigh, ratio);
+      Object.keys(regions).forEach(function (code) {
+        var path = svg.querySelector('[data-region="' + code + '"]');
+        if (!path) return;
+        var value = regions[code] || 0;
+        var ratio = max === min ? 0.5 : (value - min) / (max - min);
+        path.style.fill = mixHex(t.seqLow, t.seqHigh, ratio);
 
-          // The label sits inside the fill, so the text colour is chosen by its luminance;
-          // otherwise dark regions would get dark text on a dark background.
-          var label = svg.querySelector('[data-region-label="' + code + '"]');
-          if (label) label.style.fill = ratio > 0.5 ? t.surface : t.textSecondary;
-          path.setAttribute("tabindex", "0");
-          path.setAttribute("role", "img");
-          path.setAttribute("aria-label", (labels[code] || code) + ": " + fmt(value) + " " + unit);
+        // The label sits inside the fill, so the text colour is chosen by its luminance;
+        // otherwise dark regions would get dark text on a dark background.
+        var label = svg.querySelector('[data-region-label="' + code + '"]');
+        if (label) label.style.fill = ratio > 0.5 ? t.surface : t.textSecondary;
+        path.setAttribute("tabindex", "0");
+        path.setAttribute("role", "img");
+        path.setAttribute("aria-label", (current.labels[code] || code) + ": " + fmt(value) + " " + current.unit);
+        if (wired) return;
 
-          function show(event) {
-            tooltip.style.display = "block";
-            tooltip.textContent = (labels[code] || code) + ": " + fmt(value) +
-              " " + unit + " (" + data.year + ")";
-            var rect = root.getBoundingClientRect();
-            var x = event.clientX !== undefined ? event.clientX : rect.left + rect.width / 2;
-            var y = event.clientY !== undefined ? event.clientY : rect.top;
-            tooltip.style.left = (x - rect.left + 12) + "px";
-            tooltip.style.top = (y - rect.top - 32) + "px";
-          }
-          path.addEventListener("mouseenter", show);
-          path.addEventListener("mousemove", show);
-          path.addEventListener("focus", show);
-          path.addEventListener("mouseleave", function () { tooltip.style.display = "none"; });
-          path.addEventListener("blur", function () { tooltip.style.display = "none"; });
-        });
-
-        var legend = root.parentNode.querySelector(".pp-map__legend");
-        if (legend) {
-          legend.querySelector("[data-pp-min]").textContent = fmt(min);
-          legend.querySelector("[data-pp-max]").textContent = fmt(max);
+        // Listeners are attached once and read `current`, so switching the
+        // measure repaints the map without stacking handlers.
+        function show(event) {
+          tooltip.style.display = "block";
+          tooltip.textContent = (current.labels[code] || code) + ": " + fmt(current.regions[code] || 0) +
+            " " + current.unit + " (" + current.year + ")";
+          var rect = root.getBoundingClientRect();
+          var x = event.clientX !== undefined ? event.clientX : rect.left + rect.width / 2;
+          var y = event.clientY !== undefined ? event.clientY : rect.top;
+          tooltip.style.left = (x - rect.left + 12) + "px";
+          tooltip.style.top = (y - rect.top - 32) + "px";
         }
-        setOrigin(root.parentNode, result.origin);
-      })
-      .catch(function () {
-        root.innerHTML = '<div class="pp-error"><span aria-hidden="true">⚠</span>' +
-          "<span>" + tr("Data mapy se nepodařilo načíst.") + "</span></div>";
+        path.addEventListener("mouseenter", show);
+        path.addEventListener("mousemove", show);
+        path.addEventListener("focus", show);
+        path.addEventListener("mouseleave", function () { tooltip.style.display = "none"; });
+        path.addEventListener("blur", function () { tooltip.style.display = "none"; });
       });
+      wired = true;
+
+      var legend = card.querySelector(".pp-map__legend");
+      if (legend) {
+        legend.querySelector("[data-pp-min]").textContent = fmt(min);
+        legend.querySelector("[data-pp-max]").textContent = fmt(max);
+      }
+      setOrigin(card, result.origin);
+    }
+
+    function fail() {
+      root.innerHTML = '<div class="pp-error"><span aria-hidden="true">⚠</span>' +
+        "<span>" + tr("Data mapy se nepodařilo načíst.") + "</span></div>";
+    }
+
+    // Two measures of one map (per 100,000 / counts): the switch in the card head
+    // swaps the data file, the legend unit and the note under the map.
+    card.querySelectorAll("[data-pp-map-measure]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (btn.getAttribute("aria-pressed") === "true") return;
+        card.querySelectorAll("[data-pp-map-measure]").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        card.querySelectorAll("[data-pp-map-unit]").forEach(function (el) {
+          el.textContent = btn.getAttribute("data-unit");
+        });
+        var which = btn.getAttribute("data-pp-map-measure");
+        card.querySelectorAll("[data-pp-map-note]").forEach(function (el) {
+          el.hidden = el.getAttribute("data-pp-map-note") !== which;
+        });
+        loadChartData(btn.getAttribute("data-src")).then(paint).catch(fail);
+      });
+    });
+
+    return loadChartData(root.dataset.src).then(paint).catch(fail);
   }
 
   /* ---------------- Anomaly detection signals ---------------- */
@@ -1061,6 +1351,177 @@
    */
   function isUndecided(sig) {
     return !!(sig && sig.reporting_channel && !sig.reporting_channel.robust);
+  }
+
+  /* ---------------- Signals from the weekly ÚZIS summary ---------------- */
+
+  var MONTHS_CS = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen",
+                   "září", "říjen", "listopad", "prosinec"];
+  var MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August",
+                   "September", "October", "November", "December"];
+
+  function monthName(period) {
+    var m = /^(\d{4})-(\d{2})$/.exec(period || "");
+    if (!m) return period || "—";
+    return (EN ? MONTHS_EN : MONTHS_CS)[parseInt(m[2], 10) - 1] + " " + m[1];
+  }
+
+  function isoDay(stamp) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(stamp || "");
+    if (!m) return "—";
+    var d = parseInt(m[3], 10), mo = parseInt(m[2], 10);
+    return EN ? d + " " + MONTHS_EN[mo - 1].slice(0, 3) + " " + m[1] : d + ". " + mo + ". " + m[1];
+  }
+
+  /**
+   * Eleven diagnoses up to the last complete month, one tile each: state badge,
+   * the month's count, twelve months as bars against the usual range of the years
+   * before EWS, and one sentence. Diagnoses whose series EWS changed are shown
+   * but not scored — the chart says why better than a table row would.
+   * Colours as in pp-isin.js: slot 1 = reported the earlier way, slot 2 = EWS.
+   */
+  function renderSignalsWeekly(root) {
+    var body = root.querySelector("[data-pp-signals-body]");
+    var ORDER = { signal: 0, nelze_rozhodnout: 1, v_norme: 2, nehodnoceno: 3, zmena_hlaseni: 4 };
+    var BADGE = {
+      signal:           ["pp-sigw-badge--alert", "nad obvyklou úrovní"],
+      v_norme:          ["pp-sigw-badge--ok", "v normě"],
+      nelze_rozhodnout: ["pp-sigw-badge--muted", "nelze rozhodnout"],
+      nehodnoceno:      ["pp-sigw-badge--muted", "nehodnotí se"],
+      zmena_hlaseni:    ["pp-sigw-badge--muted", "změna hlášení"]
+    };
+
+    function name(r) {
+      return escapeHtml((EN && r.diagnoza_nazev_en) || r.diagnoza_nazev || r.diagnoza || "?");
+    }
+    function region(s) {
+      return escapeHtml((EN && s.kraj_nazev_en) || s.kraj_nazev || s.kraj_kod || "?");
+    }
+    function shortMonth(period) {
+      var m = /^(\d{4})-(\d{2})$/.exec(period || "");
+      return m ? parseInt(m[2], 10) + "/" + m[1].slice(2) : "";
+    }
+    /* A limit of 36.5 against 37 reported must not read as "37, limit 37". */
+    function limit(v) {
+      if (typeof v !== "number") return "—";
+      return v < 100 ? fmt(Math.round(v * 10) / 10) : fmtInt(v);
+    }
+    function cases(n) {
+      if (EN) return n === 1 ? "case" : "cases";
+      return n === 1 ? "případ" : (n >= 2 && n <= 4 && Number.isInteger(n) ? "případy" : "případů");
+    }
+
+    /* Bars: earlier way + EWS stacked; behind them a grey box per month = usual range. */
+    function chart(r) {
+      var months = r.months || [];
+      var W = 240, H = 70, pad = 2, n = months.length || 1, slot = W / n, bw = Math.max(4, slot * 0.6);
+      var max = 1;
+      months.forEach(function (m) { max = Math.max(max, m.n, m.hi || 0); });
+      function y(v) { return H - pad - (H - 2 * pad) * v / max; }
+      var parts = months.map(function (m, i) {
+        var x = i * slot + (slot - bw) / 2, out = "";
+        if (m.lo !== null && m.hi !== null) {
+          var top = y(m.hi), bot = y(m.lo);
+          out += '<rect class="pp-sigw-range" x="' + (i * slot + 1).toFixed(1) + '" y="' + top.toFixed(1) +
+            '" width="' + (slot - 2).toFixed(1) + '" height="' + Math.max(1.5, bot - top).toFixed(1) + '"></rect>';
+        }
+        var old = m.n - m.ews;
+        out += '<rect class="pp-sigw-old" x="' + x.toFixed(1) + '" y="' + y(old).toFixed(1) + '" width="' + bw.toFixed(1) +
+          '" height="' + (H - pad - y(old)).toFixed(1) + '"></rect>';
+        out += '<rect class="pp-sigw-ews" x="' + x.toFixed(1) + '" y="' + y(m.n).toFixed(1) + '" width="' + bw.toFixed(1) +
+          '" height="' + (y(old) - y(m.n)).toFixed(1) + '"></rect>';
+        return out;
+      }).join("");
+      var first = months[0] ? shortMonth(months[0].period) : "", last = months.length ? shortMonth(months[months.length - 1].period) : "";
+      return '<svg class="pp-sigw-chart" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" role="img" aria-label="' +
+        escapeHtml(name(r) + tr(": hlášené případy za posledních 12 měsíců, část z hlášení EWS zvlášť, šedě obvyklé rozpětí let před EWS")) +
+        '">' + parts + "</svg>" +
+        '<div class="pp-sigw-axis"><span>' + first + "</span><span>" + last + "</span></div>";
+    }
+
+    function sentence(r, regional) {
+      switch (r.status) {
+        case "signal":
+          return tr("Víc než obvykle: mez normy je ") + limit(r.threshold) + tr(", obvykle bývá ") + limit(r.expected) + "." +
+            (regional.length ? " " + tr("V krajích: ") + regional.map(function (s) {
+              return region(s) + " (" + fmt(s.observed) + tr(", mez ") + limit(s.threshold) + ")";
+            }).join(", ") + "." : "");
+        case "v_norme":
+          return tr("V běžném rozpětí: mez normy je ") + limit(r.threshold) + "." +
+            (regional.length ? " " + tr("Nad mezí jen v krajích: ") + regional.map(function (s) {
+              return region(s) + " (" + fmt(s.observed) + ")";
+            }).join(", ") + "." : "");
+        case "nelze_rozhodnout":
+          return tr("Nad mezí normy, ale jen díky hlášením EWS; nelze rozhodnout, jestli jde o skutečný nárůst.");
+        case "zmena_hlaseni":
+          return tr("Nehodnotí se. EWS zachytil případy, které se dřív nehlásily: hlášených je ") +
+            fmt(r.level_ratio) + tr("× víc než v minulých letech, převážně kvůli novému způsobu hlášení.");
+        default:
+          return tr("Nehodnotí se: srovnatelné historie je zatím málo") +
+            (r.epidemic_months && r.epidemic_months.length ? tr(" (minulé roky zkreslila epidemie)") : "") + ".";
+      }
+    }
+
+    function draw(data) {
+      var national = (data.national || []).slice().sort(function (a, b) {
+        return (ORDER[a.status] - ORDER[b.status]) || (b.observed - a.observed);
+      });
+      var regionalBy = {};
+      (data.signals || []).forEach(function (s) {
+        if (s.kraj_kod === "CZ" || isUndecided(s)) return;
+        (regionalBy[s.diagnoza] = regionalBy[s.diagnoza] || []).push(s);
+      });
+      var input = data.input || {};
+
+      var html = '<p class="pp-card__subtitle">' + tr("Měsíc ") + "<strong>" + escapeHtml(monthName(data.target_period)) +
+        "</strong>" + tr(" · data ÚZIS k ") + isoDay(input.data_as_of) + "</p>" +
+        '<div class="pp-sigw-legend" aria-hidden="true">' +
+        '<span><i class="pp-sigw-sw pp-sigw-old"></i>' + tr("hlášeno dosavadním způsobem") + "</span>" +
+        '<span><i class="pp-sigw-sw pp-sigw-ews"></i>' + tr("z hlášení EWS") + "</span>" +
+        '<span><i class="pp-sigw-sw pp-sigw-range"></i>' + tr("obvyklé rozpětí (2022 – červen 2025)") + "</span></div>" +
+        '<div class="pp-sigw-grid">';
+
+      national.forEach(function (r) {
+        var b = BADGE[r.status] || BADGE.nehodnoceno;
+        var ews = r.ews_share !== null && r.ews_share !== undefined ? fmtInt(r.ews_share * 100) + tr(" % z EWS") : "";
+        html += '<article class="pp-sigw-tile pp-sigw-tile--' + r.status + '">' +
+          '<div class="pp-sigw-head"><h3 class="pp-sigw-name">' + name(r) + "</h3>" +
+          '<span class="pp-sigw-badge ' + b[0] + '">' + tr(b[1]) + "</span></div>" +
+          '<p class="pp-sigw-value"><strong>' + fmt(r.observed) + "</strong> " + cases(r.observed) +
+          (ews ? ' <span class="pp-sigw-ewsshare">' + ews + "</span>" : "") + "</p>" +
+          chart(r) +
+          '<p class="pp-sigw-text">' + sentence(r, regionalBy[r.diagnoza] || []) + "</p></article>";
+      });
+      html += "</div>";
+
+      /* Figures behind the tiles, for those who want them. */
+      html += '<details class="mt-3"><summary>' + tr("Zobrazit čísla v tabulce") + "</summary>" +
+        '<div style="overflow-x:auto"><table class="pp-table mt-2"><thead><tr>' +
+        '<th scope="col">' + tr("Diagnóza") + '</th><th scope="col">' + tr("Stav") + "</th>" +
+        '<th scope="col" class="text-end">' + tr("Nahlášeno") + "</th>" +
+        '<th scope="col" class="text-end">' + tr("Z toho novým kanálem") + "</th>" +
+        '<th scope="col" class="text-end">' + tr("Obvykle bývá") + "</th>" +
+        '<th scope="col" class="text-end">' + tr("Ještě v normě do") + "</th></tr></thead><tbody>" +
+        national.map(function (r) {
+          return "<tr><td>" + name(r) + "</td><td>" + tr((BADGE[r.status] || BADGE.nehodnoceno)[1]) + "</td>" +
+            '<td class="text-end">' + fmt(r.observed) + "</td>" +
+            '<td class="text-end">' + fmt(r.ews) + "</td>" +
+            '<td class="text-end">' + fmtInt(r.expected) + "</td>" +
+            '<td class="text-end">' + fmtInt(r.threshold) + "</td></tr>";
+        }).join("") + "</tbody></table></div></details>";
+
+      body.innerHTML = html;
+    }
+
+    return loadChartData(root.dataset.src)
+      .then(function (result) {
+        setOrigin(root, result.origin);
+        draw(result.payload);
+      })
+      .catch(function (err) {
+        body.innerHTML = '<div class="pp-error"><span aria-hidden="true">⚠</span><span>' +
+          tr("Signály se nepodařilo načíst") + " (" + escapeHtml(err.message) + ").</span></div>";
+      });
   }
 
   /* ---------------- Recolouring on theme switch ---------------- */
@@ -1306,7 +1767,43 @@
     });
   }
 
+  /* ---------------- Views: switch between whole sections of a page ---------------- */
+
+  /**
+   * One button per [data-pp-view]; the chosen view is shown, the others hidden.
+   * The URL hash names the view, so a link can open it and the back button is not
+   * polluted (replaceState). Runs before the renderers: a chart created inside a
+   * hidden view is sized by Chart.js's ResizeObserver once the view is shown.
+   */
+  function initViews() {
+    var bar = document.querySelector("[data-pp-views]");
+    var views = Array.prototype.slice.call(document.querySelectorAll("[data-pp-view]"));
+    if (!bar || views.length < 2) return;
+    var box = bar.querySelector("[data-pp-views-options]");
+    box.innerHTML = views.map(function (v) {
+      return '<button type="button" class="pp-period__item" data-pp-view-id="' + escapeHtml(v.id) + '" aria-controls="' +
+        escapeHtml(v.id) + '">' + escapeHtml(v.getAttribute("data-pp-view-title") || v.id) + "</button>";
+    }).join("");
+    function show(id, push) {
+      views.forEach(function (v) { v.hidden = v.id !== id; });
+      box.querySelectorAll("button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-pp-view-id") === id));
+      });
+      if (push && window.history && history.replaceState) history.replaceState(null, "", "#" + id);
+      // Maps and charts that measure their box need a nudge after leaving display:none.
+      window.dispatchEvent(new Event("resize"));
+    }
+    var fromHash = (location.hash || "").slice(1);
+    show(views.some(function (v) { return v.id === fromHash; }) ? fromHash : views[0].id, false);
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-pp-view-id]");
+      if (b) show(b.getAttribute("data-pp-view-id"), true);
+    });
+    bar.hidden = false;
+  }
+
   function init() {
+    initViews();
     var pending = [];
     function run(selector, render) {
       document.querySelectorAll(selector).forEach(function (el) { pending.push(render(el)); });
@@ -1315,11 +1812,14 @@
       Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
       Chart.defaults.font.size = 12;
       Chart.defaults.color = tokens().textSecondary;
+      initPeriodSwitch();
       run("[data-pp-chart]", renderChart);
     }
+    run("[data-pp-comment]", renderComment);
     run("[data-pp-stats]", renderStats);
     run("[data-pp-map]", renderMap);
     run("[data-pp-signals]", renderSignals);
+    run("[data-pp-signals-weekly]", renderSignalsWeekly);
     run("[data-pp-signalmap]", renderSignalMap);
 
     // Equivalent of Promise.allSettled without depending on it: the rejection is

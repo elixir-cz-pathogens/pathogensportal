@@ -14,6 +14,15 @@
 #     to mark modifications, what is forbidden); `licence.verified` = the day
 #     the terms were read on the linked page. The technical twin of this record
 #     is pathogensportal-db/sources.yaml — keep the licence the same on both.
+#   - `licence.open: true` = OUR reading that the terms let anyone reuse and
+#     modify the data for any purpose with at most an attribution. It decides
+#     what the portal may publish as its own open data: a dataset goes into
+#     the DCAT-AP-CZ catalogue (data/dcat.yaml) only when every source it is
+#     built on carries the flag. A source without it counts as restricted, so
+#     a forgotten flag errs on the safe side. Set it when the terms at
+#     `licence.url` say so, never to make a catalogue record validate. The
+#     same flag is in pathogensportal-db/sources.yaml, where it decides
+#     `meta.licence` of each chart — keep the two the same.
 #   - `citation` = the citation / attribution sentence the source asks for,
 #     verbatim (plain text when the source gives it in one language only).
 #   - Text shown on the page (`publisher`, `licence.name`, `format`, …) is a
@@ -31,6 +40,7 @@
   download: "https://datanzis.uzis.gov.cz/data/NR-27-ISIN/NR-27-01/Otevrena-data-NR-27-01-infekcni-nemoci.csv"
   licence:
     name: "CC BY 4.0"
+    open: true
     url: "https://creativecommons.org/licenses/by/4.0/"
     note:
       cs: "Při dalším užití uveďte doporučenou citaci ÚZIS ČR."
@@ -55,6 +65,56 @@
           "/dashboards/infectious-diseases-vector",
           "/dashboards/infectious-diseases-other"]
 
+- id: uzis-isin-weekly
+  name: { cs: "Infekční nemoci v ČR po týdnech (datový souhrn ÚZIS)", en: "Infectious diseases in Czechia by week (ÚZIS data summary)" }
+  publisher: { cs: "ÚZIS ČR", en: "ÚZIS CZ" }
+  url: "https://www.nzip.cz/data/2620-infekcni-nemoci-mezirocni-srovnani-datovy-souhrn"
+  licence:
+    name: { cs: "neuvedena", en: "not stated" }
+    url: "https://www.nzip.cz/data/2620-infekcni-nemoci-mezirocni-srovnani-datovy-souhrn"
+    note:
+      cs: "Datový souhrn, ne otevřená datová sada: stránka souhrnu ani metodický popis licenci neuvádějí, uvádějí jen citaci. Portál data přebírá s touto citací; do katalogu otevřených dat portálu se nezařazují."
+      en: "A data summary, not an open dataset: neither its page nor the methodological description states a licence, only a citation. The portal uses the data with that citation; they are not part of the portal's open data catalogue."
+    verified: "2026-11-16"
+  citation: "Šanca O., Májek T., Davidová H., Rázková K., Klimeš D., Kubát J., Blaha M., Jarkovský J. Meziroční srovnání počtu infekčních nemocí po týdnech v ČR. Národní zdravotnický informační portál [online]. Praha: Ministerstvo zdravotnictví ČR a Ústav zdravotnických informací a statistiky ČR, 2026. Dostupné z: https://www.nzip.cz/data/2620-infekcni-nemoci-mezirocni-srovnani-datovy-souhrn. ISSN 2695-0340."
+  format: "XLSX"
+  coverage: { cs: "posledních pět let, do minulého týdne", en: "the last five years, up to the previous week" }
+  grain: { cs: "týden (ISO) × kraj × věková skupina, 11 diagnóz; zvlášť záznamy z hlášení EWS", en: "ISO week × region × age group, 11 diagnoses; records from EWS reports counted separately" }
+  frequency: { cs: "týdně (pondělí)", en: "weekly (Monday)" }
+  limits:
+    cs: "Jen jedenáct diagnóz. Od července 2025 vzniká část záznamů z hlášení EWS a jejich podíl dál roste, počty proto nejsou srovnatelné s předchozími roky. V běžícím roce nemá část záznamů přiřazený kraj; portál kreslí jen celostátní počty."
+    en: "Eleven diagnoses only. Since July 2025 part of the records is created from EWS reports and their share keeps growing, so counts are not comparable with earlier years. In the running year some records have no region yet; the portal draws national counts only."
+  pages:
+    - "/dashboards/infectious-diseases"
+    - "/dashboards/infectious-diseases-childhood"
+    - "/dashboards/infectious-diseases-gastro"
+    - "/dashboards/infectious-diseases-skin"
+    - "/dashboards/infectious-diseases-vector"
+    - "/dashboards/infectious-diseases-hepatitis"
+
+- id: uzis-esurveillance
+  name: { cs: "Respirační infekce – denní reporting e-surveillance (datový souhrn ÚZIS)", en: "Respiratory infections – daily e-surveillance reporting (ÚZIS data summary)" }
+  publisher: { cs: "ÚZIS ČR", en: "ÚZIS CZ" }
+  url: "https://www.nzip.cz/data/2860-respiracni-infekce-denni-reporting-esurveillance-datovy-souhrn"
+  licence:
+    name: { cs: "neuvedena", en: "not stated" }
+    url: "https://www.nzip.cz/data/2860-respiracni-infekce-denni-reporting-esurveillance-datovy-souhrn"
+    note:
+      cs: "Datový souhrn, ne otevřená datová sada: stránka souhrnu ani soubory licenci neuvádějí, uvádějí jen citaci. Portál data přebírá s touto citací; do katalogu otevřených dat portálu se nezařazují. Reporty vznikají v projektu SCOPE IS, spolufinancovaném z programu EU4Health."
+      en: "A data summary, not an open dataset: neither its page nor the files state a licence, only a citation. The portal uses the data with that citation; they are not part of the portal's open data catalogue. The reports are produced within the SCOPE IS project, co-funded by the EU4Health programme."
+    verified: "2026-11-26"
+  citation: "Šanca O., Blaha M., Zelinková H., Jarkovský J., Klimeš D., Kundrát M., Krejčí J., Klika P., Mužík J., Komenda M., Dušek L. Respirační infekce – denní reporting e-surveillance. Národní zdravotnický informační portál [online]. Praha: Ministerstvo zdravotnictví ČR a Ústav zdravotnických informací a statistiky ČR, 2026. Dostupné z: https://www.nzip.cz/data/2860-respiracni-infekce-denni-reporting-esurveillance-datovy-souhrn. ISSN 2695-0340."
+  format: "XLSX"
+  coverage: { cs: "hlášené případy od 26. 5. 2025, očkování a laboratoře od 1. 9. 2026; do včerejška", en: "reported cases since 26 May 2025, vaccination and laboratories since 1 September 2026; up to the previous day" }
+  grain: { cs: "den × kraj × věková skupina; chřipka, COVID-19, RSV a ARI/ILI: hlášené případy, hospitalizace, JIP, úmrtí za hospitalizace, podané dávky očkování, laboratorně potvrzené infekce", en: "day × region × age group; influenza, COVID-19, RSV and ARI/ILI: reported cases, hospitalisations, intensive care, deaths during a hospital stay, vaccine doses given, laboratory-confirmed infections" }
+  frequency: { cs: "denně (ráno, stav k předchozímu dni)", en: "daily (in the morning, state as of the previous day)" }
+  limits:
+    cs: "Automatizovaná hlášení lékařů a nemocnic, ne sentinelová nemocnost: s prahy intenzity chřipky ani s řadami ECDC se nesrovnávají. Silný týdenní rytmus a svátky, poslední dny se doplňují. Hospitalizace s infekcí neznamená hospitalizaci kvůli ní. Počet zapojených nemocnic a laboratoří se v čase mění. Laboratoře hlásí jen pozitivní výsledky. Očkování jsou dávky, ne osoby."
+    en: "Automated reports of physicians and hospitals, not sentinel rates: not comparable with the influenza intensity thresholds or with the ECDC series. Strong weekly rhythm and holiday effects; the last days are still being completed. In hospital with the infection does not mean because of it. The number of connected hospitals and laboratories changes over time. Laboratories report positive results only. Vaccination counts doses, not people."
+  pages:
+    - "/dashboards/respiratory-daily"
+    - "/dashboards/influenza-surveillance"
+
 - id: uzis-rpn
   name: { cs: "Registr pohlavních nemocí", en: "Register of Sexually Transmitted Diseases" }
   publisher: { cs: "ÚZIS ČR", en: "ÚZIS CZ" }
@@ -62,6 +122,7 @@
   download: "https://datanzis.uzis.gov.cz/data/NR-29-RPN/NR-29-01/Otevrena-data-NR-29-01-pohlavni-nemoci.csv"
   licence:
     name: "CC BY 4.0"
+    open: true
     url: "https://creativecommons.org/licenses/by/4.0/"
     note:
       cs: "Při dalším užití uveďte doporučenou citaci ÚZIS ČR."
@@ -84,6 +145,7 @@
   download: "https://datanzis.uzis.gov.cz/data/NR-30-RTBC/NR-30-01/Otevrena-data-NR-30-01-tuberkuloza-epidemiologie.csv"
   licence:
     name: "CC BY 4.0"
+    open: true
     url: "https://creativecommons.org/licenses/by/4.0/"
     note:
       cs: "Při dalším užití uveďte doporučenou citaci ÚZIS ČR."
@@ -105,6 +167,7 @@
   url: "https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19"
   licence:
     name: { cs: "neobsahuje autorská díla, databáze není chráněná (podmínky užití v NKOD)", en: "no copyrighted works, database not protected (terms of use in the Czech open data catalogue NKOD)" }
+    open: true
     url: "https://data.gov.cz/zdroj/datové-sady/00024341/9c7c00c45a83021ea370be94fe1b4ca1"
     note:
       cs: "Stránka API licenci neuvádí; podmínky užití jsou shodně u všech sad COVID-19 v Národním katalogu otevřených dat."
@@ -115,8 +178,8 @@
   grain: { cs: "den; podle sady věk, kraj, stav očkování", en: "day; by dataset age, region, vaccination status" }
   frequency: { cs: "denně", en: "daily" }
   limits:
-    cs: "Testovací strategie se v čase měnila, takže počty případů z různých období nejsou srovnatelné. Část sad je archivní. Od poloviny srpna 2026 se hlásí jen desítky PCR testů týdně; většina pozitivních případů pochází z antigenních testů."
-    en: "Testing strategy changed over time, so case counts from different periods are not comparable. Some datasets are archival. Since mid-August 2026 only tens of PCR tests a week are reported; most positive cases come from antigen tests."
+    cs: "Testovací strategie se v čase měnila, takže počty případů z různých období nejsou srovnatelné. Část sad je archivní. Od poloviny srpna 2026 se hlásí mnohem méně PCR testů než dřív (koncem srpna kolem 70 týdně, od září zhruba 100–330); většina pozitivních případů pochází z antigenních testů."
+    en: "Testing strategy changed over time, so case counts from different periods are not comparable. Some datasets are archival. Since mid-August 2026 far fewer PCR tests are reported than before (around 70 a week in late August, roughly 100–330 since September); most positive cases come from antigen tests."
   pages: ["/dashboards/covid19-surveillance", "/dashboards/covid-demographics"]
 
 - id: szu-respiratory
@@ -209,6 +272,7 @@
   url: "https://data.csu.gov.cz/"
   licence:
     name: { cs: "CC BY 4.0 (podmínky ČSÚ)", en: "CC BY 4.0 (ČSÚ terms)" }
+    open: true
     url: "https://csu.gov.cz/podminky_pro_vyuzivani_a_dalsi_zverejnovani_statistickych_udaju_csu"
     note:
       cs: "Incidence na 100 000 obyvatel jsou odvozené údaje portálu, ne oficiální statistika ČSÚ."
@@ -257,6 +321,70 @@
     cs: "Provozuje je třetí strana; portál neodpovídá za jejich obsah ani dostupnost. Fylogenetické stromy nejsou specifické pro ČR. Odpadní vody SZÚ nemají strojově čitelný export."
     en: "Run by third parties; the portal is not responsible for their content or availability. The phylogenetic trees are not specific to Czechia. SZÚ wastewater data have no machine-readable export."
   pages: ["/dashboards/nextstrain-sarscov2", "/dashboards/nextstrain-influenza", "/dashboards/wastewater-monitoring"]
+
+- id: ena
+  name: { cs: "Evropský archiv nukleotidových sekvencí (ENA)", en: "European Nucleotide Archive (ENA)" }
+  publisher: "EMBL-EBI"
+  url: "https://www.ebi.ac.uk/ena/browser/home"
+  download: "https://www.ebi.ac.uk/ena/portal/api"
+  licence:
+    name: { cs: "INSDC — sekvenční záznamy bez omezení užití", en: "INSDC — no use restrictions on sequence records" }
+    url: "https://www.insdc.org/policy/"
+    note:
+      cs: "Politika INSDC: „no use restrictions or licensing requirements will be included in any sequence data records“. EMBL-EBI nad rámec původců dat další omezení neklade."
+      en: "INSDC policy: \"no use restrictions or licensing requirements will be included in any sequence data records\". EMBL-EBI places no restrictions beyond those of the data owners."
+    verified: "2026-11-13"
+  format: "API (TSV, JSON)"
+  coverage: { cs: "české záznamy od roku 1999", en: "Czech records since 1999" }
+  grain: { cs: "záznam (vzorek, sekvenační běh, sestavená sekvence)", en: "record (sample, sequencing run, assembled sequence)" }
+  frequency: { cs: "průběžně; portál počty obnovuje při každém běhu pipeline", en: "continuously; the portal refreshes the counts on every pipeline run" }
+  limits:
+    cs: "Počet záznamů není nemocnost — vzniká tím, že někdo vzorek sekvenoval a data zveřejnil. Zemi odběru vyplňuje vkladatel a je nepovinná, takže záznam z českého vzorku bez ní se nezapočítá a čísla jsou spodní odhad. Značka „patogen“ zahrnuje i viry rostlin a zvířat."
+    en: "The number of records is not an illness count — a record exists because someone sequenced a specimen and published the data. The country of collection is optional and filled in by the submitter, so a Czech record without it is not counted and the figures are a lower bound. The pathogen tag also covers viruses of plants and animals."
+  pages: ["/dashboards/genomics", "/dashboards/genomics-amr"]
+
+- id: nextstrain
+  name: { cs: "Nextstrain — veřejné stromy příbuznosti", en: "Nextstrain — public phylogenetic trees" }
+  publisher: "Nextstrain"
+  url: "https://nextstrain.org/"
+  download: "https://data.nextstrain.org/"
+  licence:
+    name: { cs: "kód AGPL-3.0 nebo MIT, snímky CC BY 4.0; podkladová data podle jednotlivých stromů", en: "code AGPL-3.0 or MIT, screenshots CC BY 4.0; underlying data per individual tree" }
+    url: "https://docs.nextstrain.org/en/latest/learn/about-nextstrain.html"
+    note:
+      cs: "Stromy chřipky, covidu a ptačí chřipky stojí na datech z GISAID, jehož podmínky zakazují data šířit a zpřístupňovat přes jiný portál. Portál proto přebírá jen souhrnné počty českých kmenů a odkaz; sekvence nestahuje."
+      en: "The influenza, COVID-19 and avian influenza trees rest on GISAID data, whose terms forbid distributing the data or making them available through a separate portal. The portal therefore takes only aggregate counts of Czech strains and a link; it downloads no sequences."
+    verified: "2026-11-13"
+  citation: "Hadfield et al., Nextstrain: real-time tracking of pathogen evolution, Bioinformatics (2018)."
+  format: "JSON (Auspice v2)"
+  coverage: { cs: "podle stromu; většina pokrývá poslední dva roky", en: "per tree; most cover the last two years" }
+  grain: { cs: "kmen (list stromu) × linie", en: "strain (tree tip) × lineage" }
+  frequency: { cs: "podle stromu — chřipkové denně až týdně, některé stojí", en: "per tree — influenza daily to weekly, some are not updated" }
+  limits:
+    cs: "Z několika desítek kmenů nelze usuzovat na zastoupení linií v populaci; počty ukazují, co se z Česka do stromu dostalo. Stáří stromu se u každého liší a je uvedené zvlášť. U ptačí chřipky nepochází žádný český vzorek od člověka."
+    en: "A few dozen strains cannot show how common lineages are in the population; the counts show what reached the tree from Czechia. Tree age differs and is stated for each one. In avian influenza no Czech specimen comes from a human."
+  pages: ["/dashboards/genomics-lineages"]
+
+- id: ncbi-pathogen-detection
+  name: { cs: "NCBI Pathogen Detection — geny rezistence", en: "NCBI Pathogen Detection — resistance genes" }
+  publisher: { cs: "NCBI (National Library of Medicine)", en: "NCBI (National Library of Medicine)" }
+  url: "https://www.ncbi.nlm.nih.gov/pathogens/"
+  download: "https://ftp.ncbi.nlm.nih.gov/pathogen/Results/"
+  licence:
+    name: { cs: "bez omezení užití ze strany NCBI", en: "no use restrictions from NCBI" }
+    url: "https://www.ncbi.nlm.nih.gov/home/about/policies/"
+    note:
+      cs: "Politika NCBI pro molekulární data: „NCBI itself places no restrictions on the use or distribution of the data contained therein.“ Původci jednotlivých záznamů si práva nárokovat mohou, NCBI je neposuzuje."
+      en: "NCBI policy for molecular data: \"NCBI itself places no restrictions on the use or distribution of the data contained therein.\" Submitters of individual records may claim rights, which NCBI does not assess."
+    verified: "2026-11-13"
+  format: "TSV"
+  coverage: { cs: "izoláty podle druhu; české odběry od roku 2000", en: "isolates per species; Czech collections since 2000" }
+  grain: { cs: "izolát × nalezené geny rezistence", en: "isolate × resistance genes found" }
+  frequency: { cs: "NCBI přepočítává průběžně (nové vydání každých pár dní)", en: "NCBI recomputes continuously (a new release every few days)" }
+  limits:
+    cs: "Sekvenované izoláty nejsou náhodný vzorek: sekvenují se přednostně kmeny vybrané kvůli rezistenci a část vzorků pochází z odpadních vod. Z počtů se proto nepočítají procenta. Nález genu není totéž co laboratorně změřená citlivost kmene."
+    en: "Sequenced isolates are not a random sample: strains selected because of resistance are sequenced preferentially and some specimens come from wastewater. Percentages are therefore not computed. Finding a gene is not the same as a laboratory measurement of susceptibility."
+  pages: ["/dashboards/genomics-amr"]
 
 - id: insp-drc-bdbv-sitreps
   spatial: &drc_spatial

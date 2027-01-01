@@ -16,7 +16,7 @@ weight: 10
 ## Tok dat
 
 ```
-zdroje (ÚZIS, SZÚ, MZČR, WHO, ECDC, ČSÚ)
+zdroje (ÚZIS, SZÚ, MZČR, WHO, ECDC, ČSÚ, ENA, NCBI, Nextstrain)
   → pathogensportal-db: stažení, kontrola, zpracování
   → soubory JSON ve frontend/static/data/charts/ (součást repozitáře webu)
   → Hugo sestaví statický web
@@ -26,6 +26,16 @@ zdroje (ÚZIS, SZÚ, MZČR, WHO, ECDC, ČSÚ)
 Web je **statický**: data pro grafy jsou soubory JSON přímo v repozitáři webu a web funguje
 i bez jakéhokoli backendu. Nová data se do webu dostávají jako změny v repozitáři; web se pak
 znovu sestaví a nasadí.
+
+Testovací a produkční web dostávají data dvěma různými cestami:
+
+- **Testovací web (větev `dev`):** datovou pipeline spouští na serveru každý push do větve `dev`
+  repozitáře `pathogensportal-db` (workflow `trigger-datapipeline.yml`) a server ji pouští
+  i pravidelně sám. Pipeline běží nad aktuální větví `dev`, ne nad submodulem, a nová data
+  commituje do větve `dev` webu (commity „refresh generated data from pathogensportal-db@…“).
+- **Produkce (větev `main`):** data se obnovují jen ručně workflow `release-data-candidate.yml`.
+  Ten přegeneruje data z poslední vydané verze `pathogensportal-db` a otevře PR do `main`.
+  Produkce proto může mít data o týdny starší než testovací web.
 
 ## Backend
 
