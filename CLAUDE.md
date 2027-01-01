@@ -1,7 +1,7 @@
 # CLAUDE.md — Pathogen Portal CZ
 
 Technical orientation for AI coding assistants (and humans) working on this repository.
-Process and conventions are in `CONTRIBUTING.md`; CI/CD is in `.github/workflows/WORKFLOWS_GUIDE.md`.
+Process and conventions are in `CONTRIBUTING.md`; CI/CD is in `.github/WORKFLOWS_GUIDE.md`.
 
 ## What this is
 
@@ -163,12 +163,12 @@ a local branch goes stale quickly.
 
 - `dev` — integration branch, pushed to directly, **autodeploys to staging**.
 - `main` — production, protected; changes only via PR with one approval and the required checks
-  (`commit-message-check`, `hugo-build`, `backend-tests / pytest`, `content-sanitizer`). Merged by
-  rebase (linear history); a push to `main` **autodeploys to production**.
+  (`commit-message-check`, `hugo-build`, `backend-tests / pytest`, `content-sanitizer`). Releases from
+  `dev` are merged with a **merge commit**, other PRs by rebase; a push to `main` **autodeploys to production**.
 - Commits: `PP-<issue>: summary` or `no-issue: summary`. Branches: `feature|bugfix|docs/PP-<n>_desc`,
   `content/…`, `no-issue/…`.
-- `main` is merged back into `dev` automatically after each push; a failed sync run means `dev` needs a
-  manual merge of `origin/main`.
+- `main` is merged back into `dev` automatically after each push; conflicts in generated chart JSON
+  keep `dev`'s version, any other conflict fails the run and `dev` needs a manual merge of `origin/main`.
 - The `pathogensportal-db` submodule pin is bumped in a PR after each data release.
 
 ## Rules

@@ -22,4 +22,4 @@ Data pro grafy mají vlastní cestu. Do `dev` je commituje serverová pipeline s
 „refresh generated data…“), do produkce se dostanou jen přes PR, který otevře ručně spuštěný
 workflow `release-data-candidate.yml`. Podrobnosti v [Architektuře](/docs/vyvojari/architektura/).
 
-Podrobný popis workflow je v repozitáři v `.github/workflows/WORKFLOWS_GUIDE.md`.
+Podrobný popis workflow je v repozitáři v `.github/WORKFLOWS_GUIDE.md`.

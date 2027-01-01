@@ -22,4 +22,4 @@ Chart data take their own path. The server pipeline commits them to `dev` by its
 "refresh generated data…"); they reach production only through a PR opened by the manually run
 workflow `release-data-candidate.yml`. Details in [Architecture](/en/docs/developers/architecture/).
 
-A detailed description of the workflows is in the repository in `.github/workflows/WORKFLOWS_GUIDE.md`.
+A detailed description of the workflows is in the repository in `.github/WORKFLOWS_GUIDE.md`.
