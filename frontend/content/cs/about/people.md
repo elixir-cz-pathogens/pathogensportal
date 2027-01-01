@@ -8,7 +8,7 @@ layout: about_navbar
 ---
 
 {{< person name="Mgr. Jan Pačes, Ph.D." photo="/images/people/paces.jpg" >}}
-Správce portálu a kontaktní osoba projektu ELIXIR IMPACT2 za IMG AV ČR.
+Správce portálu a kontaktní osoba projektu ELIXIR IMPACT2 — IMG AV ČR.
 Kontakt: [hpaces@img.cas.cz](mailto:hpaces@img.cas.cz)
 {{< /person >}}
 

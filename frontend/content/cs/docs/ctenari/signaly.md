@@ -11,9 +11,10 @@ hladinu.
 
 ## Vyhodnocovaný měsíc
 
-Signály vycházejí z otevřených dat ISIN. Vyhodnocovaný měsíc je uveden na stránce Signály hned
-pod úvodem a může být o mnoho měsíců starší než datum poslední aktualizace, protože otevřený
-export ISIN vychází se zpožděním.
+Signály mají dva pohledy. Výchozí pohled Letos vychází z týdenního souhrnu ÚZIS pro 11 častých
+nemocí a vyhodnocuje poslední ukončený měsíc. Pohled Všechny nemoci vychází z otevřených dat ISIN;
+vyhodnocovaný měsíc je uveden hned pod jeho úvodem a může být o mnoho měsíců starší než datum
+poslední aktualizace, protože otevřený export ISIN vychází jednou ročně.
 
 ## Skóre překročení
 

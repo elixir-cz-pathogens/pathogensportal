@@ -11,6 +11,11 @@ name: "CHECK: Commit Message"
 # Commits taken from upstream (the repo variable UPSTREAM_URL) are not validated — we
 # cannot rewrite their messages without breaking the merge, and it would fail on every sync.
 # So the convention applies only to commits we write ourselves.
+#
+# EXEMPT_COMMITS: our own commits that landed on `dev` with a bad message before anyone
+# noticed. `dev` is shared and pushed to by the data pipeline, so rewriting its history
+# is not an option; every release PR would otherwise fail on them. Full SHAs only, and
+# never add a commit that is not on `dev` yet: fix the message instead.
 on:
   pull_request:
     branches: [main]
@@ -22,6 +27,10 @@ jobs:
       ISSUE_PREFIX: ${{ vars.PROJECT_PREFIX }}
       IGNORE_PREFIX: ${{ vars.IGNORE_PREFIX }}
       UPSTREAM_URL: ${{ vars.UPSTREAM_URL }}
+      EXEMPT_COMMITS: >-
+        7dfe895bed125edeb75d0bd3ca86e8152ddf2f6f
+        98f5ff4b284a8cbda92756f37619e7e0817ba646
+        e74249c1607b61c46471648586f100f63b6299f8
     steps:
       - uses: actions/checkout@v5
         with:
@@ -43,7 +52,10 @@ jobs:
             fi
           fi
 
-          invalid=$(git log --no-merges --format="%s" main..HEAD --not $upstream_refs \
+          exempt_re=$(echo $EXEMPT_COMMITS | tr ' ' '|')
+          invalid=$(git log --no-merges --format="%H %s" main..HEAD --not $upstream_refs \
+            | grep -vE "^(${exempt_re:-x^}) " \
+            | cut -d' ' -f2- \
             | grep -vE "^(${IGNORE_PREFIX}|${ISSUE_PREFIX}-[0-9]+: .+|content: .+)" || true)
           if [ -n "$invalid" ]; then
             echo "🚨 Invalid commit messages:"

@@ -29,5 +29,6 @@ původní zdroj.
 ## Licence
 
 Texty a zpracovaná data portálu jsou pod licencí
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs). Převzatá data mají licenci
-původního zdroje, uvedenou v [katalogu zdrojů](/about/data/). Kód portálu je pod licencí MIT.
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs), kromě grafů a řad ze zdrojů, které volné
+další užití nedovolují nebo licenci neuvádějí (např. SZÚ, datové souhrny ÚZIS, WHO) — u nich platí
+podmínky zdroje. Převzatá data mají licenci původního zdroje, uvedenou v [katalogu zdrojů](/about/data/). Kód portálu je pod licencí MIT.

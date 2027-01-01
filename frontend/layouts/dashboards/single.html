@@ -40,6 +40,12 @@
       {{ $u := partial "update-stamp.html" . }}
       {{ if $u }}
       <span class="pp-meta__item"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> {{ $u.text }}</span>
+      {{/* A separate item on purpose: when the data changed and when the source
+           was last asked are two statements (see update-stamp.html). Absent
+           until the pipeline delivers last_checked.json. */}}
+      {{ with $u.checked }}
+      <span class="pp-meta__item" title="{{ cond $en "The day the portal last asked the data source and found nothing newer than this dashboard shows." "Den, kdy se portál naposledy dotázal zdroje dat a nenašel nic novějšího, než co panel ukazuje." }}"><i class="bi bi-check2-circle" aria-hidden="true"></i> {{ .label }}: <time datetime="{{ .iso }}">{{ .date }}</time></span>
+      {{ end }}
       {{ else }}{{ with .Params.update_freq }}
       <span class="pp-meta__item"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> {{ cond $en "Updated" "Aktualizace" }}: {{ . }}</span>
       {{ end }}{{ end }}
@@ -68,6 +74,51 @@
   {{ end }}
   {{ end }}
 
+  {{/* Warning when the source has not been checked for too long. The site is
+       static: when the pipeline stops, nothing is rebuilt, so the age is
+       computed in the browser against today, not at build time. The ÚZIS
+       e-surveillance stood for three weeks (11–12/2026) with only the dates
+       in the header to show it.
+
+       Date used: "source last checked" when shown, otherwise the day the
+       pipeline ran (update_read "stamp"). Data dates of weekly or annual
+       series are NOT used — those are old by nature. Threshold in days:
+       front matter `stale_after` (default 7; daily sources set 3). */}}
+  {{ $fresh := "" }}
+  {{ with $u }}
+    {{ with .checked }}{{ $fresh = .iso }}{{ else }}{{ if eq ($.Params.update_read | default "stamp") "stamp" }}{{ $fresh = $u.iso }}{{ end }}{{ end }}
+  {{ end }}
+  {{ if findRE `^\d{4}-\d{2}-\d{2}$` $fresh }}
+  <div class="alert alert-warning pp-stale" role="status" hidden
+       data-pp-fresh="{{ $fresh }}" data-pp-stale-after="{{ .Params.stale_after | default 7 }}">
+    {{ if $en -}}
+    <strong>The data on this dashboard may not be current.</strong> The portal last managed to check
+    the data source on <span data-pp-fresh-date></span>. The source or the processing on the portal may
+    be having an outage; the figures below are as of the date in the header.
+    {{- else -}}
+    <strong>Data na tomto panelu nemusí být aktuální.</strong> Zdroj dat se portálu naposledy podařilo
+    zkontrolovat <span data-pp-fresh-date></span>. Zdroj nebo zpracování na portálu může mít výpadek;
+    čísla níže platí k datu uvedenému v záhlaví.
+    {{- end }}
+  </div>
+  <script>
+  (function () {
+    var el = document.currentScript.previousElementSibling;
+    var iso = el.getAttribute("data-pp-fresh");
+    var limit = parseInt(el.getAttribute("data-pp-stale-after"), 10) || 7;
+    var then = Date.parse(iso + "T00:00:00Z");
+    if (isNaN(then)) return;
+    var days = Math.floor((Date.now() - then) / 86400000);
+    if (days <= limit) return;
+    var p = iso.split("-");
+    el.querySelector("[data-pp-fresh-date]").textContent = {{ $en }}
+      ? new Date(then).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+      : (+p[2]) + ". " + (+p[1]) + ". " + p[0];
+    el.hidden = false;
+  })();
+  </script>
+  {{ end }}
+
   <div class="pp-dash-body{{ if .Params.report }} pp-report{{ end }}">
     {{ .Content }}
   </div>
@@ -81,4 +132,10 @@
 <script src="{{ "js/pp-charts.js" | relURL }}"></script>
 {{/* Pages with influenza intensity have their own script — it is not loaded elsewhere. */}}
 {{ if .HasShortcode "flu" }}<script src="{{ "js/pp-flu.js" | relURL }}"></script>{{ end }}
+{{/* Respiratory blocks (overview, age, influenza types) — same rule. */}}
+{{ if .HasShortcode "resp" }}<script src="{{ "js/pp-resp.js" | relURL }}"></script>{{ end }}
+{{/* Genomics blocks (archive, lineages, resistance) — same rule. */}}
+{{ if .HasShortcode "genomics" }}<script src="{{ "js/pp-genomics.js" | relURL }}"></script>{{ end }}
+{{/* Infectious-disease overview blocks (this year by week, top diagnoses, age) — same rule. */}}
+{{ if .HasShortcode "isin" }}<script src="{{ "js/pp-isin.js" | relURL }}"></script>{{ end }}
 {{ end }}

@@ -11,9 +11,10 @@ expected level.
 
 ## Month evaluated
 
-Signals are based on open ISIN data. The month evaluated is stated on the Signals page right below
-the introduction and may be many months older than the date of the last update, because the open
-ISIN export is published with a delay.
+Signals have two views. The default This year view uses the weekly ÚZIS summary for 11 frequent
+diseases and evaluates the last completed month. The All diseases view uses the open ISIN data; the
+month evaluated is stated right below its introduction and may be many months older than the date
+of the last update, because the open ISIN export is published once a year.
 
 ## Exceedance score
 

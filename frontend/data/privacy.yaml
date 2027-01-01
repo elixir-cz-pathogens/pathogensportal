@@ -18,7 +18,7 @@
 # stored on the device would be inaccurate on exactly the point people ask about.
 cs:
   banner: >-
-    Portál si o návštěvě ukládá provozní záznam (IP adresa, čas, stránka)
+    Portál si o návštěvě ukládá provozní záznam (IP adresa, čas, stránka, prohlížeč, odkud jste přišli)
     a používá vlastní statistiku návštěvnosti. Portál nepoužívá cookies ani sledování napříč weby.
   more: Podrobnosti
   dismiss: Rozumím
@@ -29,7 +29,7 @@ cs:
         - "**Provozní záznam webového serveru** — IP adresa, čas, adresa stránky, typ prohlížeče a odkud jste přišli. Maže se po **14 dnech**."
         - "**Počty návštěv podle organizace** — IP adresa se zpětným dotazem DNS přeloží na organizaci (například „Univerzita Karlova“) a **zahodí**. Uchovávají se jen počty. Nejsou to osobní údaje."
         - "**Které stránky se čtou** — vlastní statistika běžící na našem serveru, bez cookies a bez identifikátoru zařízení. Data se nepředávají třetím stranám."
-        - "**Do vašeho zařízení** se ukládá jediná položka, a jen proto, aby se tohle upozornění nezobrazovalo při každé návštěvě. Nejde o identifikátor a nikam se neodesílá."
+        - "**Do vašeho zařízení** se ukládají nejvýš dvě položky: že jste tohle upozornění už viděli (aby se nezobrazovalo při každé návštěvě) a případně volba tmavého režimu. Nejde o identifikátor a nikam se neodesílají."
     - h: Žadatelé a poskytovatelé dat
       intake: true
       p:
@@ -44,7 +44,7 @@ cs:
         - "Správcem je **Ústav molekulární genetiky AV ČR**. Kontakt: [hpaces@img.cas.cz](mailto:hpaces@img.cas.cz)"
 en:
   banner: >-
-    This portal keeps a server access log of your visit (IP address, time, page)
+    This portal keeps a server access log of your visit (IP address, time, page, browser, referring page)
     and runs its own visitor statistics. No cookies, no cross-site tracking.
   more: Details
   dismiss: Got it
@@ -55,7 +55,7 @@ en:
         - "**Web server access log** — IP address, time, page address, browser type and referring page. Deleted after **14 days**."
         - "**Visit counts by organisation** — the IP address is resolved to an organisation by a reverse DNS lookup (for example “Charles University”) and **discarded**. Only counts are kept. They are not personal data."
         - "**Which pages are read** — our own analytics running on our server, with no cookies and no device identifier. The data does not go to third parties."
-        - "**On your device** we store a single item, and only so that this notice does not appear on every visit. It is not an identifier and it goes nowhere."
+        - "**On your device** we store at most two items: that you have seen this notice (so that it does not appear on every visit) and, if you chose it, dark mode. Neither is an identifier and neither goes anywhere."
     - h: Applicants and data providers
       intake: true
       p:

@@ -6,11 +6,14 @@ image: "/images/cards/covid.webp"
 highlight: false
 tags: ["SARS-CoV-2", "genomics", "phylogeny", "Nextstrain"]
 data_source: '<a href="https://nextstrain.org" target="_blank">Nextstrain</a> · sequences from <a href="https://gisaid.org" target="_blank">GISAID</a>'
-update_freq: "Daily (Nextstrain server)"
+update_freq: "Irregular (Nextstrain server)"
 redirect_url: "https://nextstrain.org/ncov/gisaid/europe"
 ---
 
 This dashboard opens **Nextstrain**, a widely used platform for ongoing phylogenetic analysis of pathogens. Nextstrain is an open-source project founded by Trevor Bedford (Fred Hutch) and Richard Neher (University of Basel).
+
+Nextstrain has lately refreshed the European tree built from GISAID data only now and then.
+The date of the last update is on the [Lineages in phylogenetic trees](/en/dashboards/genomics-lineages/) page.
 
 ### What Nextstrain shows
 
