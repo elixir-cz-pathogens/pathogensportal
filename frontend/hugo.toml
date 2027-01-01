@@ -53,13 +53,6 @@ enableGitInfo = true
 
 [params]
   mail = "hpaces@img.cas.cz"
-  # Before registering the catalogue in NKOD (National Open Data Catalogue),
-  # set this to the publisher IRI from the Register of Rights and Obligations:
-  #   https://rpp-opendata.egon.gov.cz/odrpp/zdroj/orgán-veřejné-moci/<IČO>
-  # While empty, the catalogue is still generated as plain DCAT (usable on its
-  # own), but NKOD harvesting rejects it — `poskytovatel` is mandatory.
-  [params.dcat]
-    publisher = ""
   # Default preview image for sharing (og:image / twitter:image).
   # The file name carries a version date on purpose: Discord and similar services
   # cache previews by image URL and cannot refresh them — rename the file when
@@ -72,6 +65,17 @@ enableGitInfo = true
   # No underscore, deliberately: Hugo treats `_` in an env variable name as a level
   # separator, so HUGO_PARAMS_API_BASE would become params.api.base.
   apibase = ""
+
+  # Before registering the catalogue in NKOD (National Open Data Catalogue),
+  # set this to the publisher IRI from the Register of Rights and Obligations:
+  #   https://rpp-opendata.egon.gov.cz/odrpp/zdroj/orgán-veřejné-moci/<IČO>
+  # While empty, the catalogue is still generated as plain DCAT (usable on its
+  # own), but NKOD harvesting rejects it — `poskytovatel` is mandatory.
+  #
+  # Keep this table below the plain [params] keys: a TOML sub-table header
+  # captures every key after it, so a key added below would become params.dcat.*.
+  [params.dcat]
+    publisher = ""
 
   # ── Visitor statistics ─────────────────────────────────────────────────────
   # Self-hosted Umami. The tracker is emitted only when website_id is non-empty
