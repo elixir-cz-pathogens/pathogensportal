@@ -1,6 +1,6 @@
 # Contribution Guidelines — Pathogensportal
 
-Project conventions. Detailed workflow description: `.github/workflows/WORKFLOWS_GUIDE.md`.
+Project conventions. Detailed workflow description: `.github/WORKFLOWS_GUIDE.md`.
 
 Project prefix: **`PP`** · escape hatch: **`no-issue`** (set in repo variables
 `PROJECT_PREFIX` / `IGNORE_PREFIX`).
@@ -86,4 +86,6 @@ git config commit.template .gitmessage
 - Required checks: `commit-message-check`, `hugo-build`, `backend-tests / pytest`, `content-sanitizer`.
 - One approving review is required.
 - The PR title should contain `PP-<number>` (so automation can identify the issue).
-- Merge into `main` by **rebase**: squash merges are disabled and linear history is enforced on `main`.
+- Merge a release (`dev` → `main`) with a **merge commit**, never as a single squashed or rebuilt commit:
+  `main` then shares history with `dev` and the sync back into `dev` has nothing to conflict on.
+  Other PRs (content, hotfixes) can be merged by rebase. Squash merges are disabled.

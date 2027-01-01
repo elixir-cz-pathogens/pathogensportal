@@ -18,7 +18,7 @@ incoming/<report>/         ──tools/ingest_report.py──>  frontend/content
 1. The generator creates the report folder and opens a **PR** into this repo.
 2. The ingest (manually for now, eventually in CI) turns it into portal pages and commits them into the same PR.
 3. A **subject-matter approver** checks the diff — for content, not technically — and merges.
-4. The production deploy runs automatically after the merge into `main` (see `.github/workflows/WORKFLOWS_GUIDE.md`).
+4. The production deploy runs automatically after the merge into `main` (see `.github/WORKFLOWS_GUIDE.md`).
 
 If nobody approves, the site simply stays on yesterday's version. Nothing breaks — but a forgotten PR means
 silent staleness, which is why it needs a reminder.

@@ -22,7 +22,7 @@ backend/             FastAPI services — one directory = one container
   llm-agent-be/        the AI core (semantic queries, reasoning)
   mcp/                 Model Context Protocol adapter
 deploy/              docker-compose (production + dev override) + .env.example
-.github/workflows/   CI and automations (see WORKFLOWS_GUIDE.md)
+.github/workflows/   CI and automations (see .github/WORKFLOWS_GUIDE.md)
 ```
 
 The scrapers and DB schema live in a separate repo, **`pathogensportal-db`**, attached as a **git
@@ -133,7 +133,7 @@ CORS request elsewhere and fails on an untrusted certificate.
 
 ## Conventions and deployment
 
-Commit/branch conventions and workflows: see `CONTRIBUTING.md` and `.github/workflows/WORKFLOWS_GUIDE.md`.
+Commit/branch conventions and workflows: see `CONTRIBUTING.md` and `.github/WORKFLOWS_GUIDE.md`.
 In production, Apache serves the static Hugo build (TLS: Let's Encrypt) and is the reverse proxy in front
 of the BE services. Pushes to `dev` deploy to staging and merges into `main` deploy to production
 automatically; see the deploy section of `WORKFLOWS_GUIDE.md`.
